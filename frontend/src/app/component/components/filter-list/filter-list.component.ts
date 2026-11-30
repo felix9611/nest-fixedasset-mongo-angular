@@ -49,7 +49,7 @@ export interface ListOption {
           }
         </div>
       }
-      @if (expanded) {
+      @if (expanded && !disabled) {
         <app-filter-list-popover
           [label]="label"
           [anchor]="filterTrigger"
