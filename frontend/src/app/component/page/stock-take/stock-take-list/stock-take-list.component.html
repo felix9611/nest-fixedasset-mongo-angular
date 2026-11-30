@@ -24,76 +24,81 @@
                 Create
             </div>
         </div>
-        <nz-table
-            [nzData]="dataLists"
-            #dataTable
-            nzFrontPagination="false"
+        <div
+            class="py-2 overflow-auto [&::-webkit-scrollbar]:w-0 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-thumb]:bg-gray-400 [&::-webkit-scrollbar-thumb]:rounded-full  [&_h3]:text-[1rem] [&_h3]:m-[0_0_5px] [&_h3_small]:[margin-left:8px] [&_h3_small]:text-[#aaa] [&_h3_small]:text-[11px] max-[760px]:p-[20px_16px]"
         >
-            <thead>
-                <tr>
-                    <th>Action Name</th>
-                    <th>Place Code</th>
-                    <th>Place Name</th>
-                    <th>Created Time</th>
-                    <th>Created By</th>
-                    <th>Status</th>
-                    <th class="text-center">Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let data of dataTable.data">
-                    <td>{{data.actionName}}</td>
-                    <td>{{data.location.placeCode}}</td>
-                    <td>{{data.location.placeName}}</td>
-                    <td>{{ dateFormat(data.createdTime)}}</td>
-                    <td>{{data.createBy}}</td>
-                    <td>
-                        <div *ngIf="data.status === 2">
-                            Finish
-                        </div>
-                        <div *ngIf="data.status === 1">
-                            Active
-                        </div>
-                        <div *ngIf="data.status === 0">
-                            Cancel
-                        </div>
-                    </td>
-                    <td>
-                        <div class="flex gap-3">
-                            @if (userRightInside.update) {
-                                <div 
-                                    (click)="getToDetail(data._id)"
-                                    class="w-[100px] hover:bg-[#90E975] bg-[#B7FFA1] border-1 border-[#3AB713] text-[#3AB713] text-center p-1 rounded-lg">
-                                    Detail
-                                </div>
-                            }
-                            @if (data.status === 1 && userRightInside.delete) {
-                                <div
-                                    (click)="openCancelDialog(data._id)"
-                                    class="w-[100px] bg-[#ffba5e] hover:bg-[#eca13c] border-1 border-[#c47000] text-[#c47000] text-center p-1 rounded-lg">
-                                    Cancel
-                                </div>
-                            }
-                            @if (data.status === 1 && userRightInside.update) {
-                                <div 
-                                    (click)="openFinishDialog(data._id)"
-                                    class="w-[100px] bg-[#FFA8A8] hover:bg-[#EC7272] border-1 border-[#CB0000] text-[#CB0000] text-center p-1 rounded-lg">
-                                    Finished
-                                </div>
-                            }
-                        </div>
-                    </td>
-                </tr>
-            </tbody>
-        </nz-table>
-        <nz-pagination 
-            [nzPageIndex]="searchForm.page" 
-            [nzTotal]="totals" 
-            nzShowSizeChanger 
-            [nzPageSize]="searchForm.limit"
-            (nzPageIndexChange)="searchForm.page = $event; loadStockTakeLists()"
-            (nzPageSizeChange)="searchForm.limit = $event; loadStockTakeLists()"
-        ></nz-pagination>
+            <nz-table
+                [nzData]="dataLists"
+                #dataTable
+                nzFrontPagination="false"
+            >
+                <thead>
+                    <tr>
+                        <th>Action Name</th>
+                        <th>Place Code</th>
+                        <th>Place Name</th>
+                        <th>Created Time</th>
+                        <th>Created By</th>
+                        <th>Status</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let data of dataTable.data">
+                        <td>{{data.actionName}}</td>
+                        <td>{{data.location.placeCode}}</td>
+                        <td>{{data.location.placeName}}</td>
+                        <td>{{ dateFormat(data.createdTime)}}</td>
+                        <td>{{data.createBy}}</td>
+                        <td>
+                            <div *ngIf="data.status === 2">
+                                Finish
+                            </div>
+                            <div *ngIf="data.status === 1">
+                                Active
+                            </div>
+                            <div *ngIf="data.status === 0">
+                                Cancel
+                            </div>
+                        </td>
+                        <td>
+                            <div class="flex gap-3">
+                                @if (userRightInside.update) {
+                                    <div 
+                                        (click)="getToDetail(data._id)"
+                                        class="w-[100px] hover:bg-[#90E975] bg-[#B7FFA1] border-1 border-[#3AB713] text-[#3AB713] text-center p-1 rounded-lg">
+                                        Detail
+                                    </div>
+                                }
+                                @if (data.status === 1 && userRightInside.delete) {
+                                    <div
+                                        (click)="openCancelDialog(data._id)"
+                                        class="w-[100px] bg-[#ffba5e] hover:bg-[#eca13c] border-1 border-[#c47000] text-[#c47000] text-center p-1 rounded-lg">
+                                        Cancel
+                                    </div>
+                                }
+                                @if (data.status === 1 && userRightInside.update) {
+                                    <div 
+                                        (click)="openFinishDialog(data._id)"
+                                        class="w-[100px] bg-[#FFA8A8] hover:bg-[#EC7272] border-1 border-[#CB0000] text-[#CB0000] text-center p-1 rounded-lg">
+                                        Finished
+                                    </div>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </nz-table>
+            <nz-pagination 
+                [nzPageIndex]="searchForm.page" 
+                [nzTotal]="totals" 
+                nzShowSizeChanger 
+                [nzPageSize]="searchForm.limit"
+                (nzPageIndexChange)="searchForm.page = $event; loadStockTakeLists()"
+                (nzPageSizeChange)="searchForm.limit = $event; loadStockTakeLists()"
+            ></nz-pagination>
+        </div>
+        
 
         <nz-modal 
             nzWidth="700px"
