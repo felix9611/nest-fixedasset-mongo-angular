@@ -92,7 +92,7 @@
                             <div class="form-grid gap-[0_12px]">
                                 <label>Asset Code
                                     <input
-                                        class="[font:inherit]"
+                                        class="[font:inherit] h-[36px]"
                                         [(ngModel)]="itemForm.assetCode"
                                         placeholder="Asset Code"
                                         (ngModelChange)="assetCodeChanged($event)"
@@ -100,7 +100,7 @@
                                 </label>
                                 <label>Asset Name
                                     <input
-                                        class="[font:inherit]"
+                                        class="[font:inherit] h-[36px]"
                                         [(ngModel)]="itemForm.assetName"
                                         placeholder="Asset Name"
                                         disabled
@@ -108,6 +108,7 @@
                                 </label>
                                 <label>Location
                                     <app-filter-list-api
+                                        class="h-[36px]"
                                         label="Location"
                                         [apiUrl]="'/base/location/filter/list'"
                                         [requestBody]="placeSearchForm"
@@ -121,7 +122,7 @@
                                 </label>
                                 <label>Status
                                     <input
-                                        class="[font:inherit]"
+                                        class="[font:inherit] h-[36px]"
                                         [(ngModel)]="itemForm.status"
                                         placeholder="Status"
                                         disabled
@@ -129,7 +130,7 @@
                                 </label>
                                 <label>Remark
                                     <input
-                                        class="[font:inherit]"
+                                        class="[font:inherit] h-[36px]"
                                         [(ngModel)]="itemForm.remark"
                                         placeholder="Remark"
                                     />
