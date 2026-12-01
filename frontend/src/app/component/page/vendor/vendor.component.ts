@@ -166,6 +166,19 @@ export class VendorComponent {
 
     closeDialog() {
         this.editFormDialog = false
+        this.editForm = {
+            _id: '',
+            vendorCode: '',
+            vendorName: '',
+            vendorOtherName: '',
+            type: '',
+            email: '',
+            phone: '',
+            fax: '',
+            address: '',
+            contactPerson: '',
+            remark: '',
+        }
     }
 
     handleRomeve(id: string) {
