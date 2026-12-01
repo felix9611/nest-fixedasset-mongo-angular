@@ -104,42 +104,47 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr *ngFor="let data of dataTable.data">
-                            <td>{{data.assetCode}}</td>
-                            <td>{{data.assetName}}</td>
-                            <td>{{ dateFormat(data.purchaseDate) }}</td>
-                            <td>{{data.assettype.typeName}}</td>
-                            <td>{{data.department.deptName}}</td>
-                            <td>{{data.location.placeName}}</td>
-                            <td>{{  dateFormat(data.createdAt)  }}</td>
-                            <td>{{  dateFormat(data.updatedAt)  }}</td>
-                            <td>
-                                <div class="flex gap-3">
-                                    <div 
-                                        *ngIf="userRightInside.update"
-                                        (click)="openRepairRecordDialog(data)"
-                                        class="w-[100px] hover:bg-[#90E975] bg-[#B7FFA1] border-1 border-[#3AB713] text-[#3AB713] text-center p-1 rounded-lg">
-                                        Repair
+                        @for (data of dataTable.data; track data) {
+                            <tr>
+                                <td>{{data.assetCode}}</td>
+                                <td>{{data.assetName}}</td>
+                                <td>{{ dateFormat(data.purchaseDate) }}</td>
+                                <td>{{data.assettype.typeName}}</td>
+                                <td>{{data.department.deptName}}</td>
+                                <td>{{data.location.placeName}}</td>
+                                <td>{{  dateFormat(data.createdAt)  }}</td>
+                                <td>{{  dateFormat(data.updatedAt)  }}</td>
+                                <td>
+                                    <div class="flex gap-3">
+                                        @if (userRightInside.update) {
+                                            <div 
+                                                (click)="openRepairRecordDialog(data)"
+                                                class="w-[100px] hover:bg-[#90E975] bg-[#B7FFA1] border-1 border-[#3AB713] text-[#3AB713] text-center p-1 rounded-lg">
+                                                Repair
+                                            </div>
+                                        }
+                                        
+                                        <div 
+                                            (click)="openQrCodeDialog(data)"
+                                            class="w-[100px] bg-[#8ee0ff] hover:bg-[#87d3ef] border-1 border-[#408eab] text-[#408eab] text-center p-1 rounded-lg">
+                                            QR Tag
+                                        </div>
+                                        <div 
+                                            (click)="openEdit(data._id)"
+                                            class="w-[100px] hover:bg-[#90E975] bg-[#B7FFA1] border-1 border-[#3AB713] text-[#3AB713] text-center p-1 rounded-lg">
+                                            Detail
+                                        </div>
+                                        @if (userRightInside.delete) {
+                                            <div 
+                                                (click)="handleRomeve(data._id)"
+                                                class="w-[100px] bg-[#FFA8A8] hover:bg-[#EC7272] border-1 border-[#CB0000] text-[#CB0000] text-center p-1 rounded-lg">
+                                                Write Off
+                                            </div>
+                                        }
                                     </div>
-                                    <div 
-                                        (click)="openQrCodeDialog(data)"
-                                        class="w-[100px] bg-[#8ee0ff] hover:bg-[#87d3ef] border-1 border-[#408eab] text-[#408eab] text-center p-1 rounded-lg">
-                                        QR Tag
-                                    </div>
-                                    <div 
-                                        (click)="openEdit(data._id)"
-                                        class="w-[100px] hover:bg-[#90E975] bg-[#B7FFA1] border-1 border-[#3AB713] text-[#3AB713] text-center p-1 rounded-lg">
-                                        Detail
-                                    </div>
-                                    <div 
-                                        *ngIf="userRightInside.delete"
-                                        (click)="handleRomeve(data._id)"
-                                        class="w-[100px] bg-[#FFA8A8] hover:bg-[#EC7272] border-1 border-[#CB0000] text-[#CB0000] text-center p-1 rounded-lg">
-                                        Write Off
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
+                                </td>
+                            </tr>
+                        }
                     </tbody>
             </nz-table>
             <nz-pagination 
