@@ -22,18 +22,19 @@ import { DownloadExcelTemplateComponent } from '../../components/download-templa
 import { UploadDialogComponent } from '../../components/upload-dialog-component/upload-dialog-component.component'
 import { DownloadExcelDataComponent } from '../../components/download-excel-component/download-excel-data-component.component'
 import { FilterListApiSmall, ListOption } from '../../components/filter-list-small/filter-list.component'
+import { FilterListApi } from '../../components/filter-list/filter-list.component';
 
 @Component({
     // selector: 'app-footer',
     standalone: true,
     imports: [
-        CommonModule, 
-        NzFormModule, 
-        NzButtonModule, 
-        FormsModule, 
-        NzModalModule, 
-        NzTableModule, 
-        NzInputModule, 
+        CommonModule,
+        NzFormModule,
+        NzButtonModule,
+        FormsModule,
+        NzModalModule,
+        NzTableModule,
+        NzInputModule,
         NzPaginationModule,
         NzSelectModule,
         NzDatePickerModule,
@@ -41,7 +42,8 @@ import { FilterListApiSmall, ListOption } from '../../components/filter-list-sma
         DownloadExcelTemplateComponent,
         UploadDialogComponent,
         DownloadExcelDataComponent,
-        FilterListApiSmall
+        FilterListApiSmall,
+        FilterListApi
     ],
     templateUrl: './budget.component.html',
     styleUrl: './budget.component.css',
@@ -103,6 +105,7 @@ export class BudgetComponent {
         budgetTo: '',
         budgetStatus: '',
         remark: '',
+        status: ''
     }
 
     okText: string = 'Create'
@@ -153,6 +156,7 @@ export class BudgetComponent {
                 budgetTo: '',
                 budgetStatus: '',
                 remark: '',
+                status: ''
             }
             
             this.okText = 'Create'
@@ -171,6 +175,21 @@ export class BudgetComponent {
 
     closeDialog() {
         this.editFormDialog = false
+        this.editForm = {
+            _id: '',
+            deptId: '',
+            placeId: '',
+            budgetNo: '',
+            budgetName: '',
+            year: '',
+            month: '',
+            budgetAmount: 0,
+            budgetFrom: '',
+            budgetTo: '',
+            budgetStatus: '',
+            remark: '',
+            status: ''
+        }
     }
 
     handleRomeve(id: string) {
@@ -200,6 +219,10 @@ export class BudgetComponent {
         return data ? moment(data).format('DD-MM-YYYY HH:mm') : null
     }
 
+    dateFieldFormat(data: string) {
+        return data ? moment(data).format(`yyyy-MM-DDTHH:mm:ss`) : null
+    }
+
     async getOneData(id:string) {
         const res = await getApiWithAuth(`/base/budget/one/${id}`)
         if (res.error) {
@@ -207,6 +230,8 @@ export class BudgetComponent {
         } else {
             this.editForm = res
             this.department = res.department
+            this.editForm.budgetFrom = this.dateFieldFormat(res.budgetFrom) || ''
+            this.editForm.budgetTo = this.dateFieldFormat(res.budgetTo) || ''
             this.okText = 'Update'
             this.showDialog()
         }

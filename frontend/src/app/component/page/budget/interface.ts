@@ -10,5 +10,6 @@ export interface BudgetForm {
     budgetFrom: string
     budgetTo: string
     budgetStatus: string
-    remark?: string
+    remark: string
+    status: string
 }
