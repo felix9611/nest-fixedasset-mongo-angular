@@ -1,7 +1,7 @@
 <div class="bg-white px-[2rem]">
     <div class="p-1  lg:p-6"  *ngIf="userRightInside.read">
-        <div class="flex gap-2 py-5">
-            <div>
+        <div class="grid lg:grid-cols-8 gap-2 py-5">
+            <div class="lg:col-span-2">
                 <nz-range-picker
                     class="h-full"
                     name="dateRange" 
@@ -10,7 +10,7 @@
                     [(ngModel)]="searchForm.dateRange"
                 ></nz-range-picker>
             </div>
-            <div class="w-[200px] h-full">
+            <div class="lg:col-span-3 h-full">
                 <app-filter-list-small
                     label="Location"
                     [apiUrl]="'/base/location/filter/list'"
@@ -23,11 +23,11 @@
                 />
             </div>
 
-            <div (click)="loadWriteOffLists()" class="w-[100px]  border-1 border-[#54A4FF] hover:bg-[#2E7FDB] text-center px-1 py-2 rounded-lg">
+            <div (click)="loadWriteOffLists()" class="border-1 border-[#54A4FF] hover:bg-[#2E7FDB] text-center px-1 py-2 rounded-lg">
                 Search
             </div>
 
-            <div class="w-[150px] bg-[#ffac69] hover:bg-[#f0944a] text-white text-center px-1 py-2 rounded-lg">
+            <div class="bg-[#ffac69] hover:bg-[#f0944a] text-white text-center px-1 py-2 rounded-lg">
                 <app-download-excel-data 
                     [dataFieldList]="dbFieldList"
                     buttonLabel="Download Excel Data"
@@ -39,7 +39,10 @@
                 />
             </div>
         </div>
-        <nz-table
+        <div
+            class="py-2 overflow-auto [&::-webkit-scrollbar]:w-0 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-thumb]:bg-gray-400 [&::-webkit-scrollbar-thumb]:rounded-full  [&_h3]:text-[1rem] [&_h3]:m-[0_0_5px] [&_h3_small]:[margin-left:8px] [&_h3_small]:text-[#aaa] [&_h3_small]:text-[11px] max-[760px]:p-[20px_16px]"
+        >
+            <nz-table
                 [nzData]="dataLists"
                 #dataTable
                 nzFrontPagination="false"
@@ -80,14 +83,15 @@
                         </td>-->
                     </tr>
                 </tbody>
-        </nz-table>
-        <nz-pagination 
-            [nzPageIndex]="searchForm.page" 
-            [nzTotal]="totals" 
-            nzShowSizeChanger 
-            [nzPageSize]="searchForm.limit"
-            (nzPageIndexChange)="searchForm.page = $event;loadWriteOffLists()"
-            (nzPageSizeChange)="searchForm.limit = $event; loadWriteOffLists()"
-        ></nz-pagination>
+            </nz-table>
+            <nz-pagination 
+                [nzPageIndex]="searchForm.page" 
+                [nzTotal]="totals" 
+                nzShowSizeChanger 
+                [nzPageSize]="searchForm.limit"
+                (nzPageIndexChange)="searchForm.page = $event;loadWriteOffLists()"
+                (nzPageSizeChange)="searchForm.limit = $event; loadWriteOffLists()"
+            ></nz-pagination>
+        </div>
     </div>
 </div>
