@@ -295,7 +295,6 @@
               ></textarea>
             </label>
           </div>
-          
       </div>
       <div class="flex gap-5 px-5 py-6">
         @if (userRightInside.write || userRightInside.update) {
@@ -304,7 +303,7 @@
               Reset
             </div>
           }
-          <div *ngIf="userRightInside.write || userRightInside.update" (click)="submitForm()" class="rounded-lg border-2 text-[#32c244] border-[#32c244] bg-[#a2ff80] hover:bg-[#91e274] p-1 w-[100px] text-center ">
+          <div (click)="submitForm()" class="rounded-lg border-2 text-[#32c244] border-[#32c244] bg-[#a2ff80] hover:bg-[#91e274] p-1 w-[100px] text-center ">
             {{ editForm._id ? 'Update' : 'Create' }}
           </div>
         }
