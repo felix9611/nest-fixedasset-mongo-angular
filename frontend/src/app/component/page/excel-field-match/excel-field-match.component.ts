@@ -133,6 +133,13 @@ export class ExcelFieldMatchComponent {
 
     closeDialog() {
         this.editFormDialog = false
+        this.editForm = {
+            _id: '',
+            functionCode: '',
+            functionName: '',
+            functionType: '',
+            fieldLists: []
+        }
     }
 
     handleRomeve(id: string) {
