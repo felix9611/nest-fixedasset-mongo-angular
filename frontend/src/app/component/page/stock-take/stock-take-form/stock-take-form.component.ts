@@ -41,7 +41,6 @@ import { FilterListApi } from '../../../components/filter-list/filter-list.compo
     NzDatePickerModule,
     MatIconModule,
     MatButtonModule,
-    FilterListApiSmall,
     FilterListApi
 ],
     templateUrl: './stock-take-form.component.html',
