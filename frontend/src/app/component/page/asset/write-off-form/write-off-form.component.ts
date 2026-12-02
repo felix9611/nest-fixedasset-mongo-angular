@@ -168,13 +168,19 @@ export class WriteOffFormComponent implements OnInit {
 
         const todayValue = (this.editForm.cost * typeData.depreciationRate) / yearGap
         this.editForm.remainingValue = todayValue
+    }
 
-        
+    dateFieldFormat(data: string) {
+        return data ? moment(data).format(`yyyy-MM-DDTHH:mm:ss`) : null
     }
 
     async getOne() {
-        this.editForm = await getApiWithAuth(`/asset/asset-list/one/${ this.theId}`)
-        
+        const result = await getApiWithAuth(`/asset/asset-list/one/${ this.theId}`)
+        this.editForm = result
+        this.editForm.invoiceDate = this.dateFieldFormat(result.repairInvoiceDate) || ''
+        this.editForm.voucherUsedDate = this.dateFieldFormat(result.voucherUsedDate) || ''
+        this.editForm.maintenancePeriodStart = this.dateFieldFormat(result.maintenancePeriodStart) || ''
+        this.editForm.maintenancePeriodEnd = this.dateFieldFormat(result.maintenancePeriodEnd) || ''
     }
 
     typeLists: any[] = []
