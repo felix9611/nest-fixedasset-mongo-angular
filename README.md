@@ -3,7 +3,7 @@
 <h1>Fixed Asset Management System</h1>
 <p><strong>Nest.js & Angular SSR | Cloud-based Web Application for Asset Management</strong></p>
 <p>NCPL（Non-Commercial Public License）</p>
-<p>Current version: V2.1 Main or V1.9 branch </p>
+<p>Current version: V2.15 Main or V1.9 branch </p>
 <p>Next version function: Unit test</p>
 <p>If you find this project helpful, please click ⭐ Star! This helps more people discover it.</p>
 
@@ -141,5 +141,5 @@ http://localhost:4200
 <ul>
   <li><strong>Node updated to version 24 at 27 October 2026</strong></li>
   <li><strong>Please remove package lock files and folder node_modules both Backend & Frontend folder, and reinstall node_modules</li>
-  <li><strong>Added Task Module for tracking regular tasks.</li>
+  <li><strong>Improve full UI & update all form style</li>
 </ul>
