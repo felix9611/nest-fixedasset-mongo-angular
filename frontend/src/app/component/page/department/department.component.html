@@ -1,20 +1,20 @@
 <div class="bg-white px-[2rem]">
     @if (userRightInside.read) {
         <div class="p-1  lg:p-6">
-            <div class="flex gap-2 py-5">
-                <div class="w-[150px]">
-                    <input class="h-full" nz-input type="text" id="name" name="name" placeholder="Input Name/Code" [(ngModel)]="searchForm.name" />
+            <div class="grid lg:grid-cols-12 gap-2 py-5">
+                <div class="lg:col-span-2">
+                    <input class="h-full w-full" nz-input type="text" id="name" name="name" placeholder="Input Name/Code" [(ngModel)]="searchForm.name" />
                 </div>
-                <div (click)="loadDepartmentLists()" class="w-[100px]  border-1 border-[#54A4FF] hover:bg-[#2E7FDB] text-center px-1 py-2 rounded-lg">
+                <div (click)="loadDepartmentLists()" class="border-1 border-[#54A4FF] hover:bg-[#2E7FDB] text-center px-1 py-2 rounded-lg">
                     Search
                 </div>
                 @if (userRightInside.write) {
-                    <div (click)="showDialog()" class="w-[100px] bg-[#54A4FF] hover:bg-[#2E7FDB] text-white text-center px-1 py-2 rounded-lg">
+                    <div (click)="showDialog()" class="bg-[#54A4FF] hover:bg-[#2E7FDB] text-white text-center px-1 py-2 rounded-lg">
                         Create
                     </div>
                 }
                 @if (userRightInside.upload) {
-                    <div class="w-[200px] border-1 border-[#D17600] text-center px-1 py-2 rounded-lg">
+                    <div class="lg:col-span-2 border-1 border-[#D17600] text-center px-1 py-2 rounded-lg">
                         <app-download-excel-template 
                             class="text-[#D17600] hover:text-[#B06400]" 
                             buttonLabel="Download Excel Template" 
@@ -22,7 +22,7 @@
                             [excelFieldList]="excelFieldList" 
                         />
                     </div>
-                    <div class="w-[100px] bg-[#54A4FF] hover:bg-[#2E7FDB] text-white text-center px-1 py-2 rounded-lg">
+                    <div class="bg-[#54A4FF] hover:bg-[#2E7FDB] text-white text-center px-1 py-2 rounded-lg">
                         <app-upload-dialog
                             uploadButtonLabel="Upload"
                             uploadApiUrl="/sys/department/batch-create"
@@ -31,7 +31,7 @@
                         />
                     </div>
                 }
-                <div class="w-[150px] bg-[#ffac69] hover:bg-[#f0944a] text-white text-center px-1 py-2 rounded-lg">
+                <div class="lg:col-span-2 bg-[#ffac69] hover:bg-[#f0944a] text-white text-center px-1 py-2 rounded-lg">
                     <app-download-excel-data 
                         [dataFieldList]="dbFieldList"
                         buttonLabel="Download Excel Data"
