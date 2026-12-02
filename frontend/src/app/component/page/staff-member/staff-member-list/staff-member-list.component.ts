@@ -18,21 +18,23 @@ import { NzSelectModule } from 'ng-zorro-antd/select'
 import { deleteApiWithAuth, postApiWithAuth } from '../../../../../tool/httpRequest-auth'
 import moment from 'moment'
 import { StaffMemberDetailComponent } from '../staff-member-detail/staff-member-detail.component'
+import { FilterListApi } from '../../../components/filter-list/filter-list.component';
 
 @Component({
     standalone: true,
-    imports: [ 
-        NzSelectModule, 
-        CommonModule, 
-        NzFormModule, 
-        NzButtonModule, 
-        FormsModule, 
-        NzModalModule, 
-        NzTableModule, 
-        NzInputModule, 
+    imports: [
+        NzSelectModule,
+        CommonModule,
+        NzFormModule,
+        NzButtonModule,
+        FormsModule,
+        NzModalModule,
+        NzTableModule,
+        NzInputModule,
         NzPaginationModule,
         NzDatePickerModule,
         FilterListApiSmall,
+        FilterListApi
     ],
     templateUrl: './staff-member-list.component.html',
 })

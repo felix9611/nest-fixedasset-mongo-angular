@@ -119,9 +119,6 @@ export class TaxInformationComponent {
 
     ngOnInit() {
         this.loadTaxInfoLists()
-        this.loadDeptLists()
-        this.loadPlaceLists()
-        
     }
 
     excelFileSetting: any = {
@@ -133,14 +130,6 @@ export class TaxInformationComponent {
         const res = await getApiWithAuth(`/sys/excel-field-match/code/${this.excelFileSetting.code}`)
         this.dbFieldList = res.fieldLists.map((item: any) => item.dbFieldName)
         this.excelFieldList = res.fieldLists.map((item: any) => item.excelFieldName)
-    }
-
-    async loadPlaceLists() {
-        this.placeLists = await getApiWithAuth('/base/location/getAll')
-    }
-
-    async loadDeptLists() {
-        this.deptLists = await getApiWithAuth('/base/budget/getBudgetSummary')
     }
 
     async submitForm() {
@@ -158,22 +147,6 @@ export class TaxInformationComponent {
             this.message.success('Save successful!')
             this.closeDialog()
             this.loadTaxInfoLists()
-
-            this.editForm = {
-                _id: '',
-                nationCode: '',
-                nationName: '',
-                countryCode: '',
-                countryName: '',
-                taxType: '',
-                taxCode: '',
-                taxName: '',
-                taxRate: 0,
-                importRate: 0,
-                remark:  ''
-            }
-
-            this.okText = 'Create'
         }
     }
 
@@ -201,6 +174,8 @@ export class TaxInformationComponent {
             importRate: 0,
             remark:  ''
         }
+
+        this.okText = 'Create'
         this.editFormDialog = false
     }
 

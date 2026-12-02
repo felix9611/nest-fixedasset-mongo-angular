@@ -136,6 +136,12 @@ export class LocationComponent {
 
     closeDialog() {
         this.editFormDialog = false
+        this.editForm = {
+            _id: '',
+            placeCode: '',
+            placeName: '',
+            remark: ''
+        }
     }
 
     handleRomeve(id: string) {

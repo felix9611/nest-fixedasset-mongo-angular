@@ -134,6 +134,12 @@ export class CodeTypeComponent {
 
     closeDialog() {
         this.editFormDialog = false
+        this.editForm = {
+            _id: '',
+            valueCode: '',
+            valueName: '',
+            type: ''
+        }
     }
 
     handleRomeve(id: string) {

@@ -26,6 +26,7 @@ import { FileViewComponent } from '../../../components/file-view-dialog/file-vie
 import { findMenuItem } from '../../../tool-function'
 import { UserStoreService } from '../../../../../state/user.service'
 import { FilterListApiSmall, ListOption } from '../../../components/filter-list-small/filter-list.component'
+import { FilterListApi } from '../../../components/filter-list/filter-list.component'
 // import { UploadComponentComponent } from '../../../components/upload-component/upload-component.component'
 
 @Component({
@@ -51,7 +52,8 @@ import { FilterListApiSmall, ListOption } from '../../../components/filter-list-
         NzIconModule,
         NzModalModule,
         FileViewComponent,
-        FilterListApiSmall
+        FilterListApiSmall,
+        FilterListApi
     ],
     templateUrl: './asset-form.component.html',
     styleUrl: './asset-form.component.css',
@@ -391,6 +393,12 @@ export class AssetFormComponent implements OnInit {
             this.message.error(result.error)
         } else {
             this.editForm = result
+
+            this.editForm.purchaseDate = this.dateFieldFormat(result.purchaseDate) || ''
+            this.editForm.invoiceDate = this.dateFieldFormat(result.invoiceDate) || ''
+            this.editForm.voucherUsedDate = this.dateFieldFormat(result.voucherUsedDate) || ''
+            this.editForm.maintenancePeriodStart = this.dateFieldFormat(result.maintenancePeriodStart) || ''
+            this.editForm.maintenancePeriodEnd = this.dateFieldFormat(result.maintenancePeriodEnd) || ''
         }
     }
     
@@ -485,4 +493,7 @@ export class AssetFormComponent implements OnInit {
         this.fileDialogVisible = false
     }
 
+    dateFieldFormat(data: string) {
+        return data ? moment(data).format(`yyyy-MM-DDTHH:mm:ss`) : null
+    }
 }

@@ -145,6 +145,10 @@ export class RepairRecordListComponent {
         return data ? moment(data).format('DD-MM-YYYY HH:mm') : null
     }
 
+    dateFieldFormat(data: string) {
+        return data ? moment(data).format(`yyyy-MM-DDTHH:mm:ss`) : null
+    }
+
     editTitle: string = ''
     async openEdit(data: any) {
         const id = data._id
@@ -158,6 +162,11 @@ export class RepairRecordListComponent {
             this.okText = 'Update'
             this.editFormDialog = true
             this.editTitle = `Edit Repair Record (Code: ${data.assetlist.assetCode})`
+
+            this.editForm.repairInvoiceDate = this.dateFieldFormat(res.repairInvoiceDate) || ''
+            this.editForm.maintenanceDate = this.dateFieldFormat(res.maintenanceDate) || ''
+            this.editForm.maintenanceFinishDate = this.dateFieldFormat(res.maintenanceFinishDate) || ''
+            this.editForm.repairInvoiceDate = this.dateFieldFormat(res.repairInvoiceDate) || ''
         }
     }
 

@@ -22,26 +22,27 @@ import { UserStoreService } from '../../../../../state/user.service'
 import { findMenuItem } from '../../../tool-function'
 import { Subscription } from 'rxjs'
 import { FilterListApiSmall, ListOption } from '../../../components/filter-list-small/filter-list.component'
+import { FilterListApi } from '../../../components/filter-list/filter-list.component';
 
 @Component({
     standalone: true,
     imports: [
-        NzSelectModule, 
-        NzCheckboxModule, 
-        CommonModule, 
-        NzFormModule, 
-        NzButtonModule, 
-        FormsModule, 
-        NzModalModule, 
-        NzTableModule, 
-        NzInputModule, 
-        NzPaginationModule, 
-        FormsModule,
-        NzDatePickerModule,
-        MatIconModule, 
-        MatButtonModule,
-        FilterListApiSmall
-    ],
+    NzSelectModule,
+    NzCheckboxModule,
+    CommonModule,
+    NzFormModule,
+    NzButtonModule,
+    FormsModule,
+    NzModalModule,
+    NzTableModule,
+    NzInputModule,
+    NzPaginationModule,
+    FormsModule,
+    NzDatePickerModule,
+    MatIconModule,
+    MatButtonModule,
+    FilterListApi
+],
     templateUrl: './stock-take-form.component.html',
     styleUrl: './stock-take-form.component.css',
 })
@@ -129,6 +130,7 @@ export class StockTakeFormComponent implements OnInit {
             this.message.error(res.error)
         } else {
             this.editForm = res
+            this.editForm.createdTime = res.createdTime.split('T')[0]
         }
     }
 
