@@ -59,31 +59,33 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr *ngFor="let data of dataTable.data">
-                            <td>{{data.username}}</td>
-                            <td>{{data.email}}</td>
-                            <td>{{data.department && data.department.deptName}}</td>
-                            <td>{{  dateFormat(data.createdAt)  }}</td>
-                            <td>{{  dateFormat(data.updatedAt)  }}</td>
-                            <td>
-                                <div class="flex gap-3">
-                                    @if (userRightInside.update) {
-                                        <div
-                                            (click)="getOneData(data._id)" 
-                                            class="w-[100px] hover:bg-[#90E975] bg-[#B7FFA1] border-1 border-[#3AB713] text-[#3AB713] text-center p-1 rounded-lg">
-                                            Edit
-                                        </div>
-                                    }   
-                                    @if (data.username !== 'admin' && userRightInside.delete) {
-                                        <div
-                                            (click)="handleRomeve(data._id)"
-                                            class="w-[100px] bg-[#FFA8A8] hover:bg-[#EC7272] border-1 border-[#CB0000] text-[#CB0000] text-center p-1 rounded-lg">
-                                            Delete
-                                        </div>
-                                    }
-                                </div>
-                            </td>
-                        </tr>
+                        @for (data of dataTable.data; track data) {
+                            <tr>
+                                <td>{{data.username}}</td>
+                                <td>{{data.email}}</td>
+                                <td>{{data.department && data.department.deptName}}</td>
+                                <td>{{  dateFormat(data.createdAt)  }}</td>
+                                <td>{{  dateFormat(data.updatedAt)  }}</td>
+                                <td>
+                                    <div class="flex gap-3">
+                                        @if (userRightInside.update) {
+                                            <div
+                                                (click)="getOneData(data._id)" 
+                                                class="w-[100px] hover:bg-[#90E975] bg-[#B7FFA1] border-1 border-[#3AB713] text-[#3AB713] text-center p-1 rounded-lg">
+                                                Edit
+                                            </div>
+                                        }   
+                                        @if (data.username !== 'admin' && userRightInside.delete) {
+                                            <div
+                                                (click)="handleRomeve(data._id)"
+                                                class="w-[100px] bg-[#FFA8A8] hover:bg-[#EC7272] border-1 border-[#CB0000] text-[#CB0000] text-center p-1 rounded-lg">
+                                                Delete
+                                            </div>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
                     </tbody>
                 </nz-table>
                 <nz-pagination 
