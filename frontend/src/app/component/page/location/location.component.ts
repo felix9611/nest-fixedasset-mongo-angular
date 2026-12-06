@@ -104,7 +104,10 @@ export class LocationComponent {
     }
 
     async submitForm() {
-        const res = await postApiWithAuth('/base/staff-member/create', this.editForm)
+        const res = await postApiWithAuth(
+            this.editForm._id ? '/base/location/update' : '/base/location/create', 
+            this.editForm
+        )
 
         if (res.error) {
             this.message.error(res.error)
