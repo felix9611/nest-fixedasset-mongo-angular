@@ -68,8 +68,6 @@ export class LocationComponent {
             this.rightSubscription.unsubscribe()
         }
     }
-    
-    
 
     userRightInside: any = {
         read: false,
@@ -169,7 +167,6 @@ export class LocationComponent {
         }
     }
 
-
     dateFormat(data: string) {
         return data ? moment(data).format('DD-MM-YYYY HH:mm') : null
     }
@@ -197,5 +194,4 @@ export class LocationComponent {
         this.dbFieldList = res.fieldLists.map((item: any) => item.dbFieldName)
         this.excelFieldList = res.fieldLists.map((item: any) => item.excelFieldName)
     }
-
 }
