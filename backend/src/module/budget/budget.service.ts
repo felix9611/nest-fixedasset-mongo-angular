@@ -25,7 +25,7 @@ export class BudgetService {
     async create(createData: UpdateBudgetDto) {
         const { _id, budgetName, year, month, ..._data } = createData
 
-        const checkData = await this.budgetModel.findOne({ budgetName, year, month, status: 1}).exec()
+        const checkData = Boolean(await this.budgetModel.exists({ budgetName, year, month, status: 1}))
 
         if (checkData) {
             await this.actionRecordService.saveRecord({
@@ -69,9 +69,9 @@ export class BudgetService {
     async update(updateData: UpdateBudgetDto) {
         const { _id, ...data } = updateData
 
-        const checkData: any = await this.budgetModel.findOne({ _id }).exec()
+        const checkData = Boolean(await this.budgetModel.exists({ _id, status: 1 }))
 
-        if (checkData.status === 1) {
+        if (checkData) {
 
             const finalData = {
                 ...data,
@@ -119,9 +119,9 @@ export class BudgetService {
     }
 
     async invalidate(_id: string) {
-        const checkData = await this.budgetModel.findOne({ _id }).exec()
+        const checkData = Boolean(await this.budgetModel.exists({ _id, status: 0 }))
 
-        if (checkData?.status === 0) {
+        if (checkData) {
             await this.actionRecordService.saveRecord({
                 actionName: 'Void Budget',
                 actionMethod: 'GET',
