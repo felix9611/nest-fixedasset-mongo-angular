@@ -60,7 +60,7 @@ export class AssetListService {
     async create(data: UpdateAssetDto, username?: string) {
         const {  assetName, _id, assetCode, ..._data  } = data
 
-        const check = await this.assetListModel.findOne({ assetName, status: 1})
+        const check = Boolean(await this.assetListModel.exists({ assetName, status: 1}))
 
         if (check) {
             await this.actionRecordService.saveRecord({
@@ -124,9 +124,9 @@ export class AssetListService {
     async update(data: UpdateAssetDto) {
         const { _id, ..._data } = data
 
-        const check = await this.assetListModel.findOne({ _id, status: 1})
+        const check = await this.assetListModel.findOne({ _id, status: 1}).exec()
 
-        if (check?.status === 1) {
+        if (check) {
 
             const finalData = {
                 ..._data,
@@ -182,9 +182,9 @@ export class AssetListService {
     }
 
     async invalidate(_id: string) {
-        const checkData = await this.assetListModel.findOne({ _id })
+        const check = Boolean(await this.assetListModel.exists({ _id, status: 0}))
 
-        if (checkData?.status === 0) {
+        if (check) {
             await this.actionRecordService.saveRecord({
                 actionName: 'Void Asset',
                 actionMethod: 'GET',
@@ -559,7 +559,7 @@ export class AssetListService {
     }
 
     async voidFileById(_id: string) {
-        const check = await this.assetListFileModel.findOne({ _id })
+        const check = Boolean(await this.assetListFileModel.findOne({ _id }))
 
         if (check) {
             const res = await this.assetListFileModel.updateOne({ _id}, {
