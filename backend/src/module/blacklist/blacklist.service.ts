@@ -34,10 +34,11 @@ export class BlacklsitService {
 
     async create(data: BlackListCreateDto) {
         const { ipAddress, asn, networkProvider, ...__data } = data
-        const get = await this.blackListModel.findOne({
+        const get = await this.blackListModel.exists({
             ipAddress,
             asn,
-            networkProvider
+            networkProvider,
+            status: 1
         })
 
         if (get) {
