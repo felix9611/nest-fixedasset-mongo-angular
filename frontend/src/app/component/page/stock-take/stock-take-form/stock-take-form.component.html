@@ -159,14 +159,16 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr *ngFor="let data of editForm.stockTakeItems">
-                                        <td>{{data.assetCode}}</td>
-                                        <td>{{data.assetlist.assetName}}</td>
-                                        <td>{{data.location.placeName}}</td>
-                                        <td>{{data.status}}</td>
-                                        <td>{{ dateFormat(data.checkTime) }}</td>
-                                        <td>{{ data.remark }}</td>
-                                    </tr>
+                                    @for (data of editForm.stockTakeItems; track data) {
+                                        <tr>
+                                            <td>{{data.assetCode}}</td>
+                                            <td>{{data.assetlist.assetName}}</td>
+                                            <td>{{data.location.placeName}}</td>
+                                            <td>{{data.status}}</td>
+                                            <td>{{ dateFormat(data.checkTime) }}</td>
+                                            <td>{{ data.remark }}</td>
+                                        </tr>
+                                    }
                                 </tbody>
                             </nz-table>
                         </div>

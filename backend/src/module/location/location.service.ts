@@ -21,7 +21,7 @@ export class LocationService {
     async create(createData: UpdateLocationDto) {
         const { _id, placeCode, placeName, ..._data } = createData
 
-        const checkData = await this.locationModel.findOne({ placeCode, placeName, status: 1}).exec()
+        const checkData = Boolean(await this.locationModel.exists({ placeCode, placeName, status: 1}))
 
         if (checkData) {
             await this.actionRecordService.saveRecord({
@@ -62,9 +62,9 @@ export class LocationService {
     async update(updateData: UpdateLocationDto) {
         const { _id, ...data } = updateData
 
-        const checkData: any = await this.locationModel.findOne({ _id }).exec()
+        const checkData = Boolean(await this.locationModel.exists({ _id, status: 1}))
 
-        if (checkData.status === 1) {
+        if (checkData) {
 
             const finalData: any = {
                 ...data,
@@ -112,9 +112,9 @@ export class LocationService {
     }
 
     async invalidate(_id: string) {
-        const checkData = await this.locationModel.findOne({ _id })
+        const checkData = Boolean(await this.locationModel.exists({ _id, status: 0}))
 
-        if (checkData?.status === 0) {
+        if (checkData) {
             await this.actionRecordService.saveRecord({
                 actionName: 'Void Location',
                 actionMethod: 'GET',

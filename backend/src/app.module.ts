@@ -30,6 +30,7 @@ import { SysUserSchema } from './module/sys-user/sysUser.schame'
 import { JobDashboardModule } from './module/job-dashboard/job-dashboard.module'
 import { AssignmentMoudule } from './module/assignment/assignment.module'
 import { StaffMemberMoudule } from './module/staff-member/staff-member.module'
+import { BlacklistMoudule } from './module/blacklist/blacklist.module'
 
 @Module({
   imports: [
@@ -57,6 +58,7 @@ import { StaffMemberMoudule } from './module/staff-member/staff-member.module'
     JobDashboardModule,
     AssignmentMoudule,
     StaffMemberMoudule,
+    BlacklistMoudule,
     // MongooseModule.forRoot(`${env.MONGODB_CONFIG?.toString()}`),
     MongooseModule.forRootAsync({
       imports: [ConfigModule],
