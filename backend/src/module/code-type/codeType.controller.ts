@@ -95,7 +95,7 @@ export class CodeTypeController {
     @UseGuards(AuthGuard)
     async listAndPage(@Body() req: ListCodeTypeRequestDto, @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === true) {
-            return this.codeTypeService.listPageRole(req)
+            return this.codeTypeService.listPage(req)
         } else {
             throw new HttpException({message: 'Access denied'}, HttpStatus.FORBIDDEN)
         }
