@@ -1,4 +1,5 @@
 export interface BlackListCreateDto {
+    _id: string
     ipAddress: string
     userAgent: string
     reason: string
