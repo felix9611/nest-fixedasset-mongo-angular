@@ -92,8 +92,6 @@ export class AssetTypeService {
             return {
                 error: 'This asset type not exist!'
             }
-            
-
         }
     }
 

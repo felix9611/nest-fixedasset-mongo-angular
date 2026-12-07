@@ -71,7 +71,41 @@ export class BlacklsitService {
                 }
             }
         }
+    }
 
+    async update(data: BlackList) {
+        const { _id, ipAddress, ..._data } = data
+
+        const get = await this.blackListModel.exists({
+            ipAddress,
+            _id,
+            status: 1
+        })
+
+        if (get) {
+            const finalData = {
+                ..._data,
+                ipAddress,
+                updatedAt: new Date()
+            }
+
+            const update = await this.blackListModel.updateOne({ _id }, finalData)
+
+            if (update.acknowledged) {
+                await this.actionRecordRecord('Update Blacklist Record', 'POST', data, 'Sussess')
+                return update
+            } else {
+                await this.actionRecordRecord('Update Blacklist Record', 'POST', data, 'FAILURE')
+                return {
+                    error: 'Oooops! Something wrong, please try again!'
+                }
+            }
+        } else {
+            await this.actionRecordRecord('Update Blacklist Record', 'POST', data, 'FAILURE')
+            return {
+                error: 'This record not exist!'
+            }
+        }
     }
 
     async getOneById(_id: string) {
