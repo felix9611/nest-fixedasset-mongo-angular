@@ -1,23 +1,23 @@
 import { Component } from '@angular/core'
 import { CommonModule } from '@angular/common'
 import { FormsModule } from '@angular/forms'
-import { getApiWithAuth, postApiWithAuth } from '../../../../tool/httpRequest-auth'
+import { deleteApiWithAuth, getApiWithAuth, postApiWithAuth } from '../../../../tool/httpRequest-auth'
 import { NzTableModule } from 'ng-zorro-antd/table'
 import { NzButtonModule } from 'ng-zorro-antd/button'
 import { NzModalModule, NzModalService } from 'ng-zorro-antd/modal'
 import { NzInputModule } from 'ng-zorro-antd/input'
 import { NzFormModule } from 'ng-zorro-antd/form'
 import moment from 'moment'
-import { CodeTypeForm } from './interface'
+import { BlacklistForm } from './interface'
 import { NzMessageService } from 'ng-zorro-antd/message'
 import { NzPaginationModule } from 'ng-zorro-antd/pagination'
 import { findMenuItem } from '../../tool-function'
 import { UserStoreService } from '../../../../state/user.service'
 import { Subscription } from 'rxjs'
 import { NzUploadModule } from 'ng-zorro-antd/upload'
-import { DownloadExcelTemplateComponent } from '../../components/download-template-component/download-template-component.component'
-import { UploadDialogComponent } from '../../components/upload-dialog-component/upload-dialog-component.component'
-import { DownloadExcelDataComponent } from '../../components/download-excel-component/download-excel-data-component.component'
+//import { DownloadExcelTemplateComponent } from '../../components/download-template-component/download-template-component.component'
+//import { UploadDialogComponent } from '../../components/upload-dialog-component/upload-dialog-component.component'
+//import { DownloadExcelDataComponent } from '../../components/download-excel-component/download-excel-data-component.component'
 
 @Component({
     // selector: 'app-footer',
@@ -32,9 +32,9 @@ import { DownloadExcelDataComponent } from '../../components/download-excel-comp
         NzInputModule, 
         NzPaginationModule, 
         NzUploadModule,
-        DownloadExcelTemplateComponent,
-        UploadDialogComponent,
-        DownloadExcelDataComponent
+      //  DownloadExcelTemplateComponent,
+     //   UploadDialogComponent,
+     //   DownloadExcelDataComponent
     ],
     templateUrl: './blacklist.component.html',
     styleUrl: './blacklist.component.css',
@@ -47,7 +47,7 @@ export class BlacklistComponent {
         private userStoreService: UserStoreService
     ) {
         this.rightSubscription = this.userStoreService.menuRole$.subscribe((data: any) => {
-            const answer = findMenuItem(data, 'Code Type', 'code-type')
+            const answer = findMenuItem(data, 'Blacklist', 'blacklist')
             this.userRightInside = {
                 read: answer?.read ?? false,
                 write: answer.write ?? false,
@@ -79,11 +79,16 @@ export class BlacklistComponent {
         limit: 10
     }
 
-    editForm: CodeTypeForm = {
+    editForm: BlacklistForm  = {
         _id: '',
-        valueCode: '',
-        valueName: '',
-        type: ''
+        ipAddress: '',
+        userAgent: '',
+        reason: '',
+        asn: '',
+        networkProvider: '',
+        evidenceRef: '',
+        location: '',
+        remark: '',
     }
 
     okText: string = 'Create'
@@ -95,11 +100,11 @@ export class BlacklistComponent {
     handleRemoveId: string = ''
 
     ngOnInit() {
-        this.loadCodeTypeLists()
+        this.loadBlacklistLists()
     }
 
     async submitForm() {
-        const url = this.editForm._id === '' ? '/base/code-type/create' : `/base/code-type/update`
+        const url = this.editForm._id !== '' ? '/base/blacklist/update': '/base/blacklist/create'
 
         const res = await postApiWithAuth(url, this.editForm)
 
@@ -108,21 +113,12 @@ export class BlacklistComponent {
         } else if (res.matchedCount === 1 || !res.error) {
             this.message.success('Save successful!')
             this.closeDialog()
-            this.loadCodeTypeLists()
-
-            this.editForm = {
-                _id: '',
-                valueCode: '',
-                valueName: '',
-                type: ''
-            }
-
-            this.okText = 'Create'
+            this.loadBlacklistLists()
         }
     }
 
-    async loadCodeTypeLists() {
-        const res = await postApiWithAuth('/base/code-type/list', this.searchForm)
+    async loadBlacklistLists() {
+        const res = await postApiWithAuth('/base/blacklist/list', this.searchForm)
         this.dataLists = res.lists
         this.totals = res.total
     }
@@ -133,11 +129,17 @@ export class BlacklistComponent {
 
     closeDialog() {
         this.editFormDialog = false
+        this.okText = 'Create'
         this.editForm = {
             _id: '',
-            valueCode: '',
-            valueName: '',
-            type: ''
+            ipAddress: '',
+            userAgent: '',
+            reason: '',
+            asn: '',
+            networkProvider: '',
+            evidenceRef: '',
+            location: '',
+            remark: '',
         }
     }
 
@@ -151,13 +153,13 @@ export class BlacklistComponent {
     }
 
     async handleRemove() {
-        const url = `/base/code-type/remove/${this.handleRemoveId}`
+        const url = `/base/blacklist/remove/${this.handleRemoveId}`
 
-        const res: any = await getApiWithAuth(url)
+        const res: any = await deleteApiWithAuth(url)
 
-        if (res.message) {
-            this.message.info(res.message)
-            this.loadCodeTypeLists()
+        if (res.acknowledged) {
+            this.message.info('Remove success')
+            this.loadBlacklistLists()
             this.closeRemoveDialog()
         } else {
             this.message.error(res.error)
@@ -170,7 +172,7 @@ export class BlacklistComponent {
     }
 
     async getOneData(id:string) {
-        const res = await getApiWithAuth(`/base/code-type/one/${id}`)
+        const res = await getApiWithAuth(`/base/blacklist/one/${id}`)
         if (res.error) {
             this.message.error(res.error)
         } else if (!res.error) {

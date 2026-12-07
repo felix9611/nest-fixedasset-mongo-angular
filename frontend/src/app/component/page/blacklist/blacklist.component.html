@@ -2,10 +2,16 @@
     @if (userRightInside.read) {
         <div class="p-1  lg:p-6">
             <div class="grid lg:grid-cols-9 gap-2 py-5">
-                <div class="lg:col-span-2">
-                    <input class="h-full" nz-input type="text" id="name" name="name" placeholder="Input Name/Code" [(ngModel)]="searchForm.name" />
+                <div class="lg:col-span-1">
+                    <input class="h-full" nz-input type="text" id="ipAddress" name="ipAddress" placeholder="IP Address" [(ngModel)]="searchForm.ipAddress" />
                 </div>
-                <div (click)="loadCodeTypeLists()" class="border-1 border-[#54A4FF] hover:bg-[#2E7FDB] text-center px-1 py-2 rounded-lg">
+                <div class="lg:col-span-1">
+                    <input class="h-full" nz-input type="text" id="asn" name="asn" placeholder="ASN" [(ngModel)]="searchForm.ipAddress" />
+                </div>
+                <div class="lg:col-span-2">
+                    <input class="h-full" nz-input type="text" id="name" name="name" placeholder="Input Location/Network Service Provider" [(ngModel)]="searchForm.name" />
+                </div>
+                <div (click)="loadBlacklistLists()" class="border-1 border-[#54A4FF] hover:bg-[#2E7FDB] text-center px-1 py-2 rounded-lg">
                     Search
                 </div>
                 @if (userRightInside.write) {
@@ -13,7 +19,7 @@
                         Create
                     </div>
                 }
-                @if (userRightInside.upload) {
+                <!--@if (userRightInside.upload) {
                     <div class="lg:col-span-2 border-1 border-[#D17600] text-center px-1 py-2 rounded-lg">
                         <app-download-excel-template 
                             class="text-[#D17600] hover:text-[#B06400]" 
@@ -41,7 +47,7 @@
                         dataMode="post"
                         [filterSet]="searchForm"
                     />
-                </div>
+                </div>-->
             </div>
             <div class="py-2 overflow-auto">
                 <nz-table
@@ -51,9 +57,10 @@
                 >
                     <thead>
                         <tr>
-                            <th>Type</th>
-                            <th>Value Code</th>
-                            <th>Value Name</th>
+                            <th>IP Address</th>
+                            <th>User Agent</th>
+                            <th>Network Service Provider</th>
+                            <th>Location</th>
                             <th>Created At</th>
                             <th>Updated At</th>
                             <th class="text-center">Action</th>
@@ -62,9 +69,10 @@
                     <tbody>
                         @for (data of dataTable.data; track data) {
                             <tr>
-                                <td>{{data.type}}</td>
-                                <td>{{data.valueCode}}</td>
-                                <td>{{data.valueName}}</td>
+                                <td>{{data.ipAddress}}</td>
+                                <td>{{data.userAgent}}</td>
+                                <td>{{data.networkProvider}}</td>
+                                <td>{{data.location}}</td>
                                 <td>{{  dateFormat(data.createdAt)  }}</td>
                                 <td>{{  dateFormat(data.updatedAt)  }}</td>
                                 <td>
@@ -95,17 +103,17 @@
                     [nzTotal]="totals" 
                     nzShowSizeChanger 
                     [nzPageSize]="searchForm.limit"
-                    (nzPageIndexChange)="searchForm.page = $event; loadCodeTypeLists()"
-                    (nzPageSizeChange)="searchForm.limit = $event; loadCodeTypeLists()"
+                    (nzPageIndexChange)="searchForm.page = $event; loadBlacklistLists()"
+                    (nzPageSizeChange)="searchForm.limit = $event; loadBlacklistLists()"
                 ></nz-pagination>
             </div>
 
             <nz-modal 
-                nzWidth="400px"
+                nzWidth="700px"
                 [(nzVisible)]="editFormDialog" 
                 (nzOnCancel)="closeDialog()"
                 (nzOnOk)="submitForm()"
-                nzTitle="Code Type Form"
+                nzTitle="Blacklist Form"
                 [nzOkText]="okText"
             >
                 <ng-container *nzModalContent>
@@ -115,27 +123,66 @@
                         <div
                             class="overflow-y-auto [&_h3]:text-[1rem] [&_h3]:m-[0_0_5px] [&_h3_small]:[margin-left:8px] [&_h3_small]:text-[#aaa] [&_h3_small]:text-[11px]"
                         >
-                            <label>Type
-                                <input
-                                    class="[font:inherit]"
-                                    [(ngModel)]="editForm.type"
-                                    placeholder="Type"
-                                />
-                            </label>
-                            <label>Value Code
-                                <input
-                                    class="[font:inherit]"
-                                    [(ngModel)]="editForm.valueCode"
-                                    placeholder="Value Code"
-                                />
-                            </label>
-                            <label>Value Code
-                                <input
-                                    class="[font:inherit]"
-                                    [(ngModel)]="editForm.valueName"
-                                    placeholder="Value Name"
-                                />
-                            </label>
+                            <div class="form-grid grid lg:grid-cols-2 gap-[0_12px]">
+                                <label>IP Address*
+                                    <input
+                                        class="[font:inherit]"
+                                        [(ngModel)]="editForm.ipAddress"
+                                        placeholder="IP Address"
+                                    />
+                                </label>
+                                <label>Location
+                                    <input
+                                        class="[font:inherit]"
+                                        [(ngModel)]="editForm.location"
+                                        placeholder="Location"
+                                    />
+                                </label>
+                                <label class="lg:col-span-2">Ban Reason*
+                                    <textarea
+                                        class="[font:inherit]"
+                                        [(ngModel)]="editForm.reason"
+                                        rows="3"
+                                        placeholder="Additional details..."
+                                    ></textarea>
+                                </label>
+                                <label>ASN
+                                    <input
+                                        class="[font:inherit]"
+                                        [(ngModel)]="editForm.asn"
+                                        placeholder="ASN"
+                                    />
+                                </label>
+                                <label>User Agent
+                                    <input
+                                        class="[font:inherit]"
+                                        [(ngModel)]="editForm.userAgent"
+                                        placeholder="ASN"
+                                    />
+                                </label>
+                                <label>Network Service Provider
+                                    <input
+                                        class="[font:inherit]"
+                                        [(ngModel)]="editForm.networkProvider"
+                                        placeholder="ASN"
+                                    />
+                                </label>
+                                <label>Evidence Ref No.
+                                    <input
+                                        class="[font:inherit]"
+                                        [(ngModel)]="editForm.evidenceRef"
+                                        placeholder="ASN"
+                                    />
+                                </label>
+                                <label class="lg:col-span-2">Remark
+                                    <textarea
+                                        class="[font:inherit]"
+                                        [(ngModel)]="editForm.remark"
+                                        rows="3"
+                                        placeholder="Additional details..."
+                                    ></textarea>
+                                </label>
+                            </div>
                         </div>
                     </section>
                 </ng-container>
