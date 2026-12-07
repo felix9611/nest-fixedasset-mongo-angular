@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common'
 import { Model } from 'mongoose'
 import { BlackList } from './blacklist.schema'
 import { InjectModel } from '@nestjs/mongoose'
-import { BlackListCreateDto } from './blacklist.dto'
+import { BlackListCreateDto, ListBlacklistRequestDto } from './blacklist.dto'
 import { ActionRecordService } from '../action-record/actionRecord.service'
 
 @Injectable()
@@ -147,6 +147,37 @@ export class BlacklsitService {
             return {
                 error: 'This record not exist or already voided!'
             }
+        }
+    }
+
+    async listPage(request: ListBlacklistRequestDto) {
+        const { page, limit, ipAddress, asn, name } = request
+
+        const skip = (page - 1) * limit
+
+        const filters = {
+            ipAddress: { $regex: ipAddress, $options: 'i' },
+            asn: { $regex: asn, $options: 'i' },
+            ...name ? {
+                $or: [
+                    { userAgent: { $regex: name, $options: 'i' }},
+                    { networkProvider: { $regex: name, $options: 'i' }},
+                    { location: { $regex: name, $options: 'i' }}
+                ]
+            } : {}
+        }
+
+        const lists = await this.blackListModel.find(filters).skip(skip)
+            .limit(limit)
+            .exec()
+        const total = await this.blackListModel.find(filters).countDocuments().exec()
+    
+        return {
+            total,
+            page,
+            limit,
+            totalPages: Math.ceil(total / limit),
+            lists,
         }
     }
 }

@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, HttpException, HttpStatus, Param, Post, Req, UseGuards } from '@nestjs/common'
 import { BlacklsitService } from './blacklist.service';
-import { BlackListCreateDto } from './blacklist.dto';
+import { BlackListCreateDto, ListBlacklistRequestDto } from './blacklist.dto';
 import { JwtPayload } from '../auth/auth.dto';
 import { AuthGuard } from '../auth/AuthGuard';
 import { ApiOperation, ApiResponse } from '@nestjs/swagger';
@@ -54,4 +54,15 @@ export class BlacklistController {
         throw new HttpException({ message: 'Access denied' }, HttpStatus.FORBIDDEN)
       }
    }
+
+  @ApiOperation({ summary: 'Page and list'})
+  @Post('list')
+  @UseGuards(AuthGuard)
+  async listAndPage(@Body() req: ListBlacklistRequestDto, @Req() { user }: { user: JwtPayload }) {
+    if (user.superAdmin === true) {
+      return this.blacklsitService.listPage(req)
+    } else {
+       throw new HttpException({message: 'Access denied'}, HttpStatus.FORBIDDEN)
+    }
+  }
 }

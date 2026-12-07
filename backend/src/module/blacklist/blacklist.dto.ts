@@ -8,3 +8,11 @@ export interface BlackListCreateDto {
     location: string
     remark?: string
 }
+
+export interface ListBlacklistRequestDto {
+    page: number
+    limit: number
+    ipAddress?: string
+    asn?: string
+    name?: string
+}
