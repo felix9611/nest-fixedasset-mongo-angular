@@ -1,14 +1,15 @@
-import { Body, Controller, Get, HttpException, HttpStatus, Param, Post, Req, UseGuards } from '@nestjs/common'
+import { Body, Controller, Delete, Get, HttpException, HttpStatus, Param, Post, Req, UseGuards } from '@nestjs/common'
 import { BlacklsitService } from './blacklist.service';
 import { BlackListCreateDto } from './blacklist.dto';
 import { JwtPayload } from '../auth/auth.dto';
 import { AuthGuard } from '../auth/AuthGuard';
-import { ApiOperation } from '@nestjs/swagger';
+import { ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { BlackList } from './blacklist.schema';
+import { ReturnMsg } from 'src/tool/open-api-body';
 
 @Controller('base/backlist')
 export class BlacklistController {
-    constructor(private readonly blacklsitService: BlacklsitService) {}
+  constructor(private readonly blacklsitService: BlacklsitService) {}
     
     @ApiOperation({ summary: 'Create Blacklist' })
     @Post('create')
@@ -42,5 +43,15 @@ export class BlacklistController {
         }
     }
 
-
+    @ApiOperation({ summary: 'Void data by Id'})
+    @ApiResponse({ description: 'Return message only', status: 200, type: ReturnMsg })
+    @Delete('remove/:id')
+    @UseGuards(AuthGuard)
+    async remove(@Param('id') id: string, @Req() { user }: { user: JwtPayload }) {
+      if (user.superAdmin) {
+        return this.blacklsitService.voidOne(id)
+      } else {
+        throw new HttpException({ message: 'Access denied' }, HttpStatus.FORBIDDEN)
+      }
+   }
 }

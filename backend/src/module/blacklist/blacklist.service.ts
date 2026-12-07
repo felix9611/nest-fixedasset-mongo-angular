@@ -92,10 +92,10 @@ export class BlacklsitService {
             const update = await this.blackListModel.updateOne({ _id }, finalData)
 
             if (update.acknowledged) {
-                await this.actionRecordRecord('Update Blacklist Record', 'POST', data, 'Sussess')
+                await this.actionRecordRecord('Update Blacklist Record', 'POST', finalData, 'Sussess')
                 return update
             } else {
-                await this.actionRecordRecord('Update Blacklist Record', 'POST', data, 'FAILURE')
+                await this.actionRecordRecord('Update Blacklist Record', 'POST', finalData, 'FAILURE')
                 return {
                     error: 'Oooops! Something wrong, please try again!'
                 }
@@ -118,6 +118,34 @@ export class BlacklsitService {
         } else {
             return {
                 error: 'This record not exist!'
+            }
+        }
+    }
+ 
+    async voidOne(_id: string) {
+        const check = await this.blackListModel.exists({ _id, status: 1 })
+
+        if (check) {
+            const finalData = {
+                status: 0,
+                updatedAt: new Date()
+            }
+
+            const update = await this.blackListModel.updateOne({ _id }, finalData)
+
+            if (update.acknowledged) {
+                await this.actionRecordRecord('Update Blacklist Record', 'POST', finalData, 'Sussess')
+                return update
+            } else {
+                await this.actionRecordRecord('Update Blacklist Record', 'POST', finalData, 'FAILURE')
+                return {
+                    error: 'Oooops! Something wrong, please try again!'
+                }
+            }
+        } else {
+            await this.actionRecordRecord('Update Blacklist Record', 'POST', { _id }, 'FAILURE')
+            return {
+                error: 'This record not exist or already voided!'
             }
         }
     }
