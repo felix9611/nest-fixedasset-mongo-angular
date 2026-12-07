@@ -23,6 +23,12 @@ export class BlacklsitService {
         })
     }
 
+    async blacklistLength() {
+        return Number(
+            await this.blackListModel.find().countDocuments().exec()
+        )
+    }
+
     async isBlocked(ipAddress: string): Promise<boolean> {
         return Boolean(
             await this.blackListModel.exists({
