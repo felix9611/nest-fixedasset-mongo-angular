@@ -7,7 +7,7 @@ import { ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { BlackList } from './blacklist.schema';
 import { ReturnMsg } from 'src/tool/open-api-body';
 
-@Controller('base/backlist')
+@Controller('base/blacklist')
 export class BlacklistController {
   constructor(private readonly blacklsitService: BlacklsitService) {}
     
