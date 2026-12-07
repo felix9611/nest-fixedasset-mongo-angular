@@ -25,10 +25,10 @@ export class BlackList extends BaseSchema {
     @Prop({ type: SchemaTypes.String, required: true })
     reason!: string
 
-    @Prop({ type: SchemaTypes.String, required: true })
+    @Prop({ type: SchemaTypes.String, required: false })
     asn!: string
 
-    @Prop({ type: SchemaTypes.String, required: true })
+    @Prop({ type: SchemaTypes.String, required: false })
     networkProvider!: string
 
     @Prop({ type: SchemaTypes.String, required: false })
