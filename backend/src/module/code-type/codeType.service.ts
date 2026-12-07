@@ -194,7 +194,7 @@ export class CodeTypeService {
         return lists
     }
 
-    async listPageRole(request: ListCodeTypeRequestDto) {
+    async listPage(request: ListCodeTypeRequestDto) {
             const { page, limit, name } = request
     
             const skip = (page - 1) * limit

@@ -6,9 +6,11 @@ import {  SysUserMoudule }from '../sys-user/sysUser.module'
 import { JwtModule } from '@nestjs/jwt'
 import { jwtConstants } from './constants'
 import { ConfigModule, ConfigService } from '@nestjs/config'
+import { BlacklistMoudule } from '../blacklist/blacklist.module'
 
 @Module({
   imports: [
+    BlacklistMoudule,
     SysUserMoudule, 
     JwtModule.registerAsync({
       imports: [ConfigModule],

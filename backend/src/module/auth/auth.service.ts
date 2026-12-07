@@ -5,11 +5,13 @@ import { hashPassword, salt } from '../../tool/password-tools'
 import { InvalidApiAddress } from './auth.dto'
 import { env } from 'process'
 import { isIP } from 'net'
+import { BlacklsitService } from '../blacklist/blacklist.service'
 
 @Injectable()
 export class AuthService {
     constructor(
         private usersService: SysUserService,
+        private blacklistService: BlacklsitService,
         private jwtService: JwtService
     ) {}
 
@@ -21,8 +23,15 @@ export class AuthService {
   ): Promise<any> {
     const ip = typeof ipAddress === 'string'? ipAddress.trim(): ''
 
+    let banIP: boolean = false
+    const banIPcount: number = await this.blacklistService.blacklistLength()
+
+    if (banIPcount > 0) {
+      banIP = await this.blacklistService.isBlocked(ipAddress)
+    }
+
     // Validate IP address and Ray ID
-    if (!ip || !isIP(ip) || InvalidApiAddress.includes(ip) || (process.env.PROD === 'YES' ? !ray?.trim() : ray)) {
+    if (!ip || !isIP(ip) || banIP || (process.env.PROD === 'YES' ? !ray?.trim() : ray)) {
       await this.usersService.saveLoginRecord(username, ip, 'Failed', ray)
 
       throw new UnauthorizedException(

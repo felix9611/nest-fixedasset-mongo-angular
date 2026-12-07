@@ -3,7 +3,7 @@
 <h1>Fixed Asset Management System</h1>
 <p><strong>Nest.js & Angular SSR | Cloud-based Web Application for Asset Management</strong></p>
 <p>NCPL（Non-Commercial Public License）</p>
-<p>Current version: V2.15 Main or V1.9 branch </p>
+<p>Current version: V2.16 Main</p>
 <p>Next version function: Unit test</p>
 <p>If you find this project helpful, please click ⭐ Star! This helps more people discover it.</p>
 
@@ -72,6 +72,7 @@
   <li><strong>Secure Authentication & RBAC:</strong> Unit by per role with menu page permission, customization user group(s) to actionable functions</li>
   <li><strong>Excel Data Import:</strong> Batch upload data increases efficiency</li>
   <li><strong>Excel Data Export:</strong> Auto batch to report data increases efficiency</li>
+  <li><strong>Security:</strong> IP blocking is the API backend's last castle</li>
 </ul>
 
 <h2>📋 How to Run the Project</h2>

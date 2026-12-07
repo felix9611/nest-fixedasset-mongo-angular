@@ -13,9 +13,13 @@ import { BlacklistController } from './blacklist.controller'
     ])],
     providers: [
         ActionRecordService,
-        BlacklsitService
+        BlacklsitService,
+        BlackList
     ],
-    exports: [],
+    exports: [
+        BlacklsitService,
+        BlackList
+    ],
     controllers: [
         BlacklistController
     ]
