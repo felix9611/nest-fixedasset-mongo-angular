@@ -162,8 +162,9 @@ export class BlacklsitService {
         const skip = (page - 1) * limit
 
         const filters = {
-            ipAddress: { $regex: ipAddress, $options: 'i' },
-            asn: { $regex: asn, $options: 'i' },
+            status: 1,
+            ...ipAddress ? { ipAddress: { $regex: ipAddress, $options: 'i' }} : {},
+            ...asn ? { asn: { $regex: asn, $options: 'i' }} : {},
             ...name ? {
                 $or: [
                     { userAgent: { $regex: name, $options: 'i' }},
