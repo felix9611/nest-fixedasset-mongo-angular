@@ -142,24 +142,6 @@ export class BudgetComponent {
             this.message.success('Save successful!')
             this.closeDialog()
             this.loadBudgetLists()
-
-            this.editForm = {
-                _id: '',
-                deptId: '',
-                placeId: '',
-                budgetNo: '',
-                budgetName: '',
-                year: '',
-                month: '',
-                budgetAmount: 0,
-                budgetFrom: '',
-                budgetTo: '',
-                budgetStatus: '',
-                remark: '',
-                status: ''
-            }
-            
-            this.okText = 'Create'
         }
     }
 
