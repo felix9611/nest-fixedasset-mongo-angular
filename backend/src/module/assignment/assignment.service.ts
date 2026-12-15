@@ -130,6 +130,9 @@ export class AssignmentService {
                 staffId,
                 assetId,
                 assignByUser: user.username,
+                createdAt: new Date(),
+                updatedAt: new Date(),
+                status: 1,
                 ..._data
             }
 
