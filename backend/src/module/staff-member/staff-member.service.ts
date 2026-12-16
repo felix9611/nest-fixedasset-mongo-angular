@@ -139,34 +139,23 @@ export class StaffMemberService {
                     error: 'The department id or location id must be filled!'
                 }
             } else {
-                const checkSysUser = await this.sysUserService.getUserInfo(sysUserId.toString())
+                const finalData = {
+                    ..._data,
+                    deptId,
+                    sysUserId,
+                    updatadAt: new Date(),
+                }
 
-                if (checkSysUser) {
-                    const staffNumber = await this.createNewNumber()
+                const update = await this.staffMemberModel.updateOne({ _id }, finalData)
 
-                    const finalData = {
-                        ..._data,
-                        deptId,
-                        sysUserId,
-                        updatadAt: new Date(),
-                    }
+                if (update.acknowledged) {
+                    await this.actionRecordRecord('Update  Staff Member', 'POST', data, 'Sussess')
 
-                    const update = await this.staffMemberModel.updateOne({ _id }, finalData)
-
-                    if (update.acknowledged) {
-                        await this.actionRecordRecord('Update  Staff Member', 'POST', data, 'Sussess')
-
-                        return update
-                    } else {
-                        await this.actionRecordRecord('Update Staff Member', 'POST', data, 'FAILURE')
-                        return {
-                            error: 'Oooops! Something wrong, please try again!'
-                        }
-                    }
+                    return update
                 } else {
                     await this.actionRecordRecord('Update Staff Member', 'POST', data, 'FAILURE')
                     return {
-                        error: 'Not found the system user account!'
+                        error: 'Oooops! Something wrong, please try again!'
                     }
                 }
             }
