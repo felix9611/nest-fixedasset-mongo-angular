@@ -14,8 +14,12 @@ export class WriteOffController {
     @ApiResponse({ description: 'If save successful', status: 201, type: WriteOffRecordBody })
     @ApiResponse({ description: 'If not save successful', status: 200, type: ReturnMsg })
     @Post('create')
-    async create(@Body() createData: CreateWriteOffRecrod) {
-        return await this.writeOffService.create(createData)
+    async create(@Body() createData: CreateWriteOffRecrod, @Req() { user }: { user: JwtPayload }) {
+        if (!(user.superAdmin || user.manager)) {
+            return await this.writeOffService.create(createData)
+        } else {
+            throw new HttpException({ message: 'Access denied' }, HttpStatus.FORBIDDEN)
+        }
     }
 
     @ApiOperation({ summary: 'List with filter'})
