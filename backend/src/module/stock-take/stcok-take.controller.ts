@@ -1,6 +1,5 @@
-import { Body, Controller, Get, HttpException, HttpStatus, Param, Post, Req, UseGuards } from '@nestjs/common'
+import { Body, Controller, Get, HttpException, HttpStatus, Param, Post, Req } from '@nestjs/common'
 import { StockTakeService } from './stock-take.service'
-import { AuthGuard } from '../auth/AuthGuard'
 import { CreateStockTakeFormBody, FullStockTakeBody, ListRecordReqBody, ListStockTakeBody, ListStockTakeDto, StockTakeBody, StockTakeForm, StockTakeItemBody, StockTakeItemDto, StockTakeItemDtoSubmit, SubmitStockTakeItemBody, UpdateStockTakeForm, UpdateStockTakeFormBody } from './stock-take.dto'
 import { ReturnMsg } from 'src/tool/open-api-body'
 import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger'
@@ -17,7 +16,6 @@ export class StockTakeController {
     @ApiResponse({ description: 'If save successful', status: 201, type: FullStockTakeBody })
     @ApiResponse({ description: 'If not save successful', status: 200, type: ReturnMsg })
     @Get('one/:id')
-    @UseGuards(AuthGuard)
     async getOneById(@Param('id') id: string, @Req() { user }: { user: JwtPayload }) {
         const data = await this.stockTakeService.getOneStockTake(id)
         if (user.superAdmin === false) {
@@ -36,7 +34,6 @@ export class StockTakeController {
     @ApiResponse({ description: 'If save successful', status: 201, type: StockTakeBody })
     @ApiResponse({ description: 'If not save successful', status: 200, type: ReturnMsg })
     @Post('create-form')
-    @UseGuards(AuthGuard)
     async create(@Body() createBody: StockTakeForm, @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin == false) {
             if (!user.placeIds.includes(createBody.actionPlaceId)) {
@@ -53,7 +50,6 @@ export class StockTakeController {
     @ApiBody({ type: UpdateStockTakeFormBody })
     @ApiResponse({ description: 'Return message only', status: 200, type: ReturnMsg })
     @Post('update-form')
-    @UseGuards(AuthGuard)
     async update(@Body() createBody: UpdateStockTakeForm, @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin == false) {
             if (!user.placeIds.includes(createBody.actionPlaceId)) {
@@ -69,7 +65,6 @@ export class StockTakeController {
     @ApiOperation({ summary: 'Void One by Id' })
     @ApiResponse({  description: 'Return message only', status: 200, type: ReturnMsg })
     @Get('void/:id')
-    @UseGuards(AuthGuard)
     async voidById(@Param('id') id: string) {
         return await this.stockTakeService.finishOrVoid(id, 0)
     }
@@ -77,7 +72,6 @@ export class StockTakeController {
     @ApiOperation({ summary: 'Finish One by Id' })
     @ApiResponse({  description: 'Return message only', status: 200, type: ReturnMsg })
     @Get('finish/:id')
-    @UseGuards(AuthGuard)
     async finishById(@Param('id') id: string, @Req() req: any) {
         return await this.stockTakeService.finishOrVoid(id, 2, req.user.username)
     }
@@ -86,16 +80,21 @@ export class StockTakeController {
     @ApiBody({ type: ListRecordReqBody })
     @ApiResponse({ description: 'If not save successful', status: 200, type: ListStockTakeBody })
     @Post('list')
-    @UseGuards(AuthGuard)
     async listStockTakeForm(@Body() query: ListStockTakeDto, @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === true) {
             return await this.stockTakeService.listStockTakeForm(query)
         } else {
-            if ((query.placeIds ?? []).some(placeId => !user.placeIds.includes(placeId))) {
-                throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
-            } else {
-                return await this.stockTakeService.listStockTakeForm(query)
+            const allowedPlaceIds = user.placeIds ?? []
+            if (allowedPlaceIds.length === 0) {
+                throw new HttpException({ message: 'Access denied' }, HttpStatus.FORBIDDEN)
             }
+            if (query.placeIds?.length && query.placeIds.some(id => !allowedPlaceIds.includes(id))) {
+                throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
+            }
+            return await this.stockTakeService.listStockTakeForm({
+                ...query,
+                placeIds: query.placeIds?.length ? query.placeIds : allowedPlaceIds,
+            })
         }
     }
 
@@ -103,7 +102,6 @@ export class StockTakeController {
     @ApiBody({ type: SubmitStockTakeItemBody })
     @ApiResponse({ description: 'If save successful', status: 201, type: StockTakeItemBody })
     @Post('item-submit')
-    @UseGuards(AuthGuard)
     async stockTakeItemSubmit(@Body() data: StockTakeItemDtoSubmit) {
         return await this.stockTakeService.stockTakeItemSubmit(data)
     }

@@ -21,7 +21,7 @@ export class WriteOffService {
         
         const checkAsset: any = await this.assetListService.getById(assetId)
 
-        if (checkAsset) {
+        if (checkAsset && !checkAsset.error) {
 
             if (!lastDay || lastDay === null) {
                 lastDay = new Date()

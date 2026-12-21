@@ -1,6 +1,5 @@
-import { Body, Controller, Get, HttpException, HttpStatus, Param, Post, Req, UseGuards } from '@nestjs/common'
+import { Body, Controller, Get, HttpException, HttpStatus, Param, Post, Req } from '@nestjs/common'
 import { AssetListService } from './asset-list.service'
-import { AuthGuard } from '../auth/AuthGuard'
 import { AssetListBody, AssetListFileBody, AssetListFullBody, AssetListListQueryRes, AssetListQuery, CreateAssetBody, DashboardReqBody, DashboardReqDto, ListAssetReqDto, UpdateAssetBody, UpdateAssetDto, UploadAssetListDto } from './asset-list.dto'
 import { AssetListQueryService } from './asset-list-query.service'
 import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger'
@@ -18,7 +17,6 @@ export class AssetListController {
     @ApiOperation({ summary: 'Get by id' })
     @ApiResponse({ description: 'If save successful', status: 201, type: AssetListBody })
     @Get('one/:id')
-    @UseGuards(AuthGuard)
     async getById(@Param('id') id: string) {
         return await this.assetListService.getById(id)
     }
@@ -27,7 +25,6 @@ export class AssetListController {
     @ApiResponse({ description: 'If save successful', status: 201, type: AssetListBody })
     @ApiResponse({ description: 'If not save successful', status: 200, type: AssetListBody })
     @Get('code/:code')
-    @UseGuards(AuthGuard)
     async getByAssetCode(@Param('code') code: string, @Req() { user }: { user: JwtPayload }) {
         const data = await this.assetListService.getByAssetCode(code)
         return data
@@ -38,12 +35,11 @@ export class AssetListController {
     @ApiResponse({ description: 'If save successful', status: 201, type: AssetListBody })
     @ApiResponse({ description: 'If not save successful', status: 200, type: AssetListBody })
     @Post('create')
-    @UseGuards(AuthGuard)
     async create(@Body() createData: UpdateAssetDto, @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === false) {
             if (!user.departmentIds.includes(createData.deptId)) {
                throw new HttpException({ message: 'Department access denied' }, HttpStatus.FORBIDDEN)
-            } else if (!user.departmentIds.includes(createData.placeId)) {
+            } else if (!user.placeIds.includes(createData.placeId)) {
                 throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
             } else {
                 return await this.assetListService.create(createData, user.username)
@@ -57,12 +53,11 @@ export class AssetListController {
     @ApiBody({ type: UpdateAssetBody })
     @ApiResponse({ description: 'Return message only', status: 200, type: ReturnMsg })
     @Post('update')
-    @UseGuards(AuthGuard)
     async update(@Body() updateData: UpdateAssetDto, @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === false) {
             if (!user.departmentIds.includes(updateData.deptId)) {
                throw new HttpException({ message: 'Department access denied' }, HttpStatus.FORBIDDEN)
-            } else if (!user.departmentIds.includes(updateData.placeId)) {
+            } else if (!user.placeIds.includes(updateData.placeId)) {
                 throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
             } else {
                 return await this.assetListService.update(updateData)
@@ -76,18 +71,26 @@ export class AssetListController {
     @ApiBody({ type: AssetListQuery })
     @ApiResponse({ description: 'If successful', status: 201, type: [AssetListFullBody] })
     @Post('filter/list')
-    @UseGuards(AuthGuard)
     async listWithQuery(@Body() query: ListAssetReqDto, @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === true) {
             return await this.assetListService.listWithFilter(query)
         } else {
-            if ((query.deptIds ?? []).some(deptId => !user.departmentIds.includes(deptId))) {
-                throw new HttpException({ message: 'Department access denied' }, HttpStatus.FORBIDDEN)
-            } else if ((query.placeIds ?? []).some(placeId => !user.placeIds.includes(placeId))) {
-                throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
-            } else {
-                return await this.assetListService.listWithFilter(query)
+            const allowedDeptIds = user.departmentIds ?? []
+            const allowedPlaceIds = user.placeIds ?? []
+            if (allowedDeptIds.length === 0 || allowedPlaceIds.length === 0) {
+                throw new HttpException({ message: 'Access denied' }, HttpStatus.FORBIDDEN)
             }
+            if (query.deptIds?.length && query.deptIds.some(id => !allowedDeptIds.includes(id))) {
+                throw new HttpException({ message: 'Department access denied' }, HttpStatus.FORBIDDEN)
+            }
+            if (query.placeIds?.length && query.placeIds.some(id => !allowedPlaceIds.includes(id))) {
+                throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
+            }
+            return await this.assetListService.listWithFilter({
+                ...query,
+                deptIds: query.deptIds?.length ? query.deptIds : allowedDeptIds,
+                placeIds: query.placeIds?.length ? query.placeIds : allowedPlaceIds,
+            })
         }
     }
 
@@ -95,25 +98,32 @@ export class AssetListController {
     @ApiBody({ type: AssetListQuery })
     @ApiResponse({ description: 'If successful', status: 201, type: AssetListListQueryRes })
     @Post('list')
-    @UseGuards(AuthGuard)
     async listAndPage(@Body() query: ListAssetReqDto, @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === true) {
             return await this.assetListService.listPage(query)
         } else {
-            if ((query.deptIds ?? []).some(deptId => !user.departmentIds.includes(deptId))) {
-                throw new HttpException({ message: 'Department access denied' }, HttpStatus.FORBIDDEN)
-            } else if ((query.placeIds ?? []).some(placeId => !user.placeIds.includes(placeId))) {
-                throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
-            } else {
-                return await this.assetListService.listPage(query) 
+            const allowedDeptIds = user.departmentIds ?? []
+            const allowedPlaceIds = user.placeIds ?? []
+            if (allowedDeptIds.length === 0 || allowedPlaceIds.length === 0) {
+                throw new HttpException({ message: 'Access denied' }, HttpStatus.FORBIDDEN)
             }
+            if (query.deptIds?.length && query.deptIds.some(id => !allowedDeptIds.includes(id))) {
+                throw new HttpException({ message: 'Department access denied' }, HttpStatus.FORBIDDEN)
+            }
+            if (query.placeIds?.length && query.placeIds.some(id => !allowedPlaceIds.includes(id))) {
+                throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
+            }
+            return await this.assetListService.listPage({
+                ...query,
+                deptIds: query.deptIds?.length ? query.deptIds : allowedDeptIds,
+                placeIds: query.placeIds?.length ? query.placeIds : allowedPlaceIds,
+            })
         }
     }
 
     @ApiOperation({ summary: 'List all' })
     @ApiResponse({ description: 'If successful', status: 201, type: AssetListFullBody, isArray: true })
     @Get('list-all')
-    @UseGuards(AuthGuard)
     async listAndPageGet(@Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === true) {
             return await this.assetListService.listAllAsset()
@@ -125,15 +135,17 @@ export class AssetListController {
     @ApiOperation({ summary: 'Void one file by ID' })
     @ApiResponse({ description: 'Return message only', status: 200, type: ReturnMsg })
     @Get('file-remove/:id')
-    @UseGuards(AuthGuard)
-    async removeFile(@Param('id') id: string) {
-        return await this.assetListService.voidFileById(id)
+    async removeFile(@Param('id') id: string, @Req() { user }: { user: JwtPayload }) {
+        if (user.superAdmin === true || user.manager === true) {
+            return await this.assetListService.voidFileById(id)
+        } else {
+            throw new HttpException({ message: 'Access denied' }, HttpStatus.FORBIDDEN)
+        }
     }
 
     @ApiOperation({ summary: 'Load files by asset ID' })
     @ApiResponse({ description: 'If successful', status: 201, type: AssetListFileBody, isArray: true })
     @Get('load-file/:id')
-    @UseGuards(AuthGuard)
     async loadFile(@Param('id') id: string) {
         return await this.assetListService.loadFileByAssetId(id)
     }
@@ -141,7 +153,6 @@ export class AssetListController {
     @ApiOperation({ summary: 'Chart by data type' })
     @ApiBody({ type: DashboardReqBody })
     @Post('chart-query-data')
-    @UseGuards(AuthGuard)
     async chatQueryDate(@Body() query: DashboardReqDto) {
         return await this.assetListQueryService.queryMakerForData(query)
     }
@@ -149,7 +160,6 @@ export class AssetListController {
     @ApiOperation({ summary: 'Chart by date and data' })
     @ApiBody({ type: DashboardReqBody })
     @Post('chart-query-date')
-    @UseGuards(AuthGuard)
     async chatQueryData(@Body() query: DashboardReqDto) {
         return await this.assetListQueryService.queryMakerForDateAndData(query)
     }
@@ -158,7 +168,6 @@ export class AssetListController {
     @ApiBody({ type: CreateAssetBody, isArray: true })
     @ApiResponse({ description: 'If save successful', status: 201, type: AssetListBody, isArray: true })
     @Post('batch-create')
-    @UseGuards(AuthGuard)
     async importData(@Body() createDatas: UploadAssetListDto[], @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === true) {
             return await this.assetListService.importData(createDatas)

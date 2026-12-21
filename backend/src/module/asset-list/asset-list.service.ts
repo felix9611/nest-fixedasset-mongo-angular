@@ -3,7 +3,7 @@ import { ActionRecordService } from '../action-record/actionRecord.service'
 import { Model } from 'mongoose'
 import { InjectModel } from '@nestjs/mongoose'
 import { AssetList } from './asset-list.schame'
-import { AssetListFileDto, CreateAssetDto, ListAssetReqDto, UpdateAssetDto, UploadAssetListDto } from './asset-list.dto'
+import { AssetListFileDto, ListAssetReqDto, UpdateAssetDto, UploadAssetListDto } from './asset-list.dto'
 import { InvRecordService } from '../InvRecord/InvRecord.service'
 import { AssetListFile } from './asset-list-file.schame'
 import { TaxInformation } from '../tax-information/tax-information.schame'
@@ -14,7 +14,6 @@ import { AssetTypeService } from '../asset-type/assetType.service'
 import { TaxInformationService } from '../tax-information/tax-information.service'
 import { DepartmentService } from '../department/department.service'
 import { LocationService } from '../location/location.service'
-import { error } from 'console'
 
 
 @Injectable()
@@ -202,7 +201,7 @@ export class AssetListService {
         } else {
             await this.assetListModel.updateOne({ _id}, {
                 status: 0,
-                updateAt: new Date()
+                updatedAt: new Date()
             }).exec()
     
             await this.actionRecordService.saveRecord({
@@ -212,7 +211,7 @@ export class AssetListService {
                 actionData: {
                     _id,
                     status: 0,
-                    updateAt: new Date()
+                    updatedAt: new Date()
                 },
                 actionSuccess: 'Success',
                 createdAt: new Date()
@@ -564,7 +563,7 @@ export class AssetListService {
         if (check) {
             const res = await this.assetListFileModel.updateOne({ _id}, {
                 status: 0,
-                updateAt: new Date()
+                updatedAt: new Date()
             }).exec()
     
             if (res) {
@@ -575,7 +574,7 @@ export class AssetListService {
                     actionData: {
                         _id,
                         status: 0,
-                        updateAt: new Date()
+                        updatedAt: new Date()
                     },
                     actionSuccess: 'Success',
                     createdAt: new Date()
@@ -650,7 +649,7 @@ export class AssetListService {
                 const taxInfo = await this.taxInfoModel.findOne({ taxCode, countryCode: taxCountryCode }).exec()
 
                 if (taxInfo) {
-                    typeId = taxInfo._id.toString()
+                    taxInfofId = taxInfo._id.toString()
                 } else {
                     const createType: any = await this.taxInfoSerivce.create({ 
                         taxCode, 
@@ -664,7 +663,7 @@ export class AssetListService {
                         importRate: 0,
                         remark: ''
                     })
-                    typeId = createType._id.toString()
+                    taxInfofId = createType._id.toString()
                 }
             }
 
@@ -682,7 +681,7 @@ export class AssetListService {
                 }
             }
 
-            if (deptCode || deptCode) {
+            if (deptCode || deptName) {
                 const checkDepartment = await this.departmentModel.findOne({ 
                     ...deptCode? { deptCode } : {},
                     ...deptName? { deptName } : {}
@@ -696,7 +695,7 @@ export class AssetListService {
                 }
             }
 
-            if (placeCode || placeCode) {
+            if (placeCode || placeName) {
                 const checkLocation = await this.locationModel.findOne({ 
                     ...placeCode? { placeCode } : {},
                     ...placeName? { placeName } : {}
@@ -750,7 +749,7 @@ export class AssetListService {
             }
             
             if (typeof afterBeforeTax === 'string') {
-                afterBeforeTax = Number()
+                afterBeforeTax = Number(afterBeforeTax)
             }
 
             const finalData = {

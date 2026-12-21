@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common'
 import { InjectModel } from '@nestjs/mongoose'
 import { Budget } from './budget.schame'
 import { Model } from 'mongoose'
-import { CreateBudgetDto, ListBudgetRequestDto, UpdateBudgetDto, UploadBudgetDto } from './budget.dto'
+import { ListBudgetRequestDto, UpdateBudgetDto, UploadBudgetDto } from './budget.dto'
 import { ActionRecordService } from '../action-record/actionRecord.service'
 import { Department } from '../department/department.schame'
 import { Location } from '../location/location.schame'
@@ -139,7 +139,7 @@ export class BudgetService {
         } else {
                 await this.budgetModel.updateOne({ _id}, {
                     status: 0,
-                    updateAt: new Date()
+                    updatedAt: new Date()
                 }).exec()
         
                 await this.actionRecordService.saveRecord({
@@ -149,7 +149,7 @@ export class BudgetService {
                     actionData: {
                         _id,
                         status: 0,
-                        updateAt: new Date()
+                        updatedAt: new Date()
                     },
                     actionSuccess: 'Success',
                     createdAt: new Date()
@@ -332,10 +332,10 @@ export class BudgetService {
                 if (budgetAmount.includes('%')) {
                     budgetAmount = Number(budgetAmount.replace('%', '')) / 100
                 } else {
-                    budgetAmount = Number(budgetAmount) / 100
+                    budgetAmount = Number(budgetAmount)
                 }
             } else {
-                budgetAmount = Number(budgetAmount) / 100
+                budgetAmount = Number(budgetAmount)
             }
 
             let deptId, placeId

@@ -1,8 +1,7 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common'
 import { SysUserService } from '../sys-user/sysUser.service'
 import { JwtService } from '@nestjs/jwt'
-import { hashPassword, salt } from '../../tool/password-tools'
-import { InvalidApiAddress } from './auth.dto'
+import { verifyPassword } from '../../tool/password-tools'
 import { env } from 'process'
 import { isIP } from 'net'
 import { BlacklsitService } from '../blacklist/blacklist.service'
@@ -27,7 +26,7 @@ export class AuthService {
     const banIPcount: number = await this.blacklistService.blacklistLength()
 
     if (banIPcount > 0) {
-      banIP = await this.blacklistService.isBlocked(ipAddress)
+      banIP = await this.blacklistService.isBlocked(ip)
     }
 
     // Validate IP address and Ray ID
@@ -41,13 +40,13 @@ export class AuthService {
 
     const user = await this.usersService.findOneUserAllData(username)
 
-    // Validate user and password
-    const passwordString = hashPassword(password, salt)
-
-    if (!user || user.password !== passwordString) {
+    const { valid, needsRehash } = await verifyPassword(password, user?.password ?? '')
+    if (!user || !valid) {
       await this.usersService.saveLoginRecord(username, ip, 'Failed', ray)
-
       throw new UnauthorizedException('Not allowed to login!')
+    }
+    if (needsRehash) {
+      await this.usersService.updatePassword(user.username, password)
     }
 
     const payload = {

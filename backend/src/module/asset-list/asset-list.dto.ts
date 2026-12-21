@@ -1,10 +1,8 @@
 import { IsOptional } from "@nestjs/class-validator"
 import { ApiProperty } from "@nestjs/swagger"
-import { StringExpression } from "mongoose"
 import { AssetTypeBody } from "../asset-type/assetType.dto"
 import { DepartmentBody } from "../department/department.dto"
 import { LocationBody } from "../location/location.dto"
-import { VendorBody } from "../vendor/vendor.dto"
 import { CommonPageAndList, CommonPageAndListResponse } from "src/tool/open-api-body"
 
 export interface AssetListFileDto {

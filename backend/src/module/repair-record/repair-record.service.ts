@@ -5,7 +5,6 @@ import { Model } from 'mongoose'
 import { ActionRecordService } from '../action-record/actionRecord.service'
 import { CreateRepairRecordDto, ListRepairRecordDto, UpdateRepairRecordDto, UploadRepairRecordDto } from './repair-record.dto'
 import { AssetListService } from '../asset-list/asset-list.service'
-import { create } from 'domain'
 import { AssetList } from '../asset-list/asset-list.schame'
 
 @Injectable()
@@ -143,7 +142,7 @@ export class RepairRecordService {
          } else {
             const res = await this.repairRecordModel.updateOne({ _id}, {
                 status: 0,
-                updateAt: new Date()
+                updatedAt: new Date()
             }).exec()
         
             if (res.modifiedCount === 1) {
@@ -154,7 +153,7 @@ export class RepairRecordService {
                     actionData: {
                         _id,
                         status: 0,
-                        updateAt: new Date()
+                        updatedAt: new Date()
                     },
                     actionSuccess: 'Success',
                     createdAt: new Date()
@@ -194,7 +193,7 @@ export class RepairRecordService {
                                 $expr: { $eq: ['$_id', '$$assetIdStr'] }, 
                                 ...assetCode ? { assetCode} : {},
                                 ...typeIds && typeIds.length > 0 ? { typeId: { $in: typeIds }} : {},
-                                ...deptIds && deptIds.length > 0 ? { deptId: { $in: typeIds }} : {},
+                                ...deptIds && deptIds.length > 0 ? { deptId: { $in: deptIds }} : {},
                                 ...placeIds && placeIds.length > 0 ? { placeId: { $in: placeIds }} : {}
                             }
                         },
@@ -268,7 +267,7 @@ export class RepairRecordService {
                                 $expr: { $eq: ['$_id', '$$assetIdStr'] }, 
                                 ...assetCode ? { assetCode} : {},
                                 ...typeIds && typeIds.length > 0 ? { typeId: { $in: typeIds }} : {},
-                                ...deptIds && deptIds.length > 0 ? { deptId: { $in: typeIds }} : {},
+                                ...deptIds && deptIds.length > 0 ? { deptId: { $in: deptIds }} : {},
                                 ...placeIds && placeIds.length > 0 ? { placeId: { $in: placeIds }} : {}
                             }
                         },
@@ -322,7 +321,7 @@ export class RepairRecordService {
                                 $expr: { $eq: ['$_id', '$$assetIdStr'] }, 
                                 ...assetCode ? { assetCode} : {},
                                 ...typeIds && typeIds.length > 0 ? { typeId: { $in: typeIds }} : {},
-                                ...deptIds && deptIds.length > 0 ? { deptId: { $in: typeIds }} : {},
+                                ...deptIds && deptIds.length > 0 ? { deptId: { $in: deptIds }} : {},
                                 ...placeIds && placeIds.length > 0 ? { placeId: { $in: placeIds }} : {}
                             }
                         }
@@ -341,13 +340,13 @@ export class RepairRecordService {
             }
         ]).exec()
 
-        const counts = total[0].counts
+        const totalCount = total?.[0]?.counts?.[0]?.total ?? 0
 
         return {
-            total: counts[0].total,
+            total: totalCount,
             page,
             limit,
-            totalPages: Math.ceil(counts[0].total / limit),
+            totalPages: Math.ceil(totalCount / limit),
             lists,
         }
     }

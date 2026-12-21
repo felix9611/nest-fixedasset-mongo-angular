@@ -90,9 +90,9 @@ describe('DepartmentService', () => {
         expect(await service.invalidateDepartment(id)).toEqual(modifiedCount === 1
             ? { message: 'Void department successfully!' }
             : { error: 'Ooops! Something went wrong! Please try again!' })
-        expect(model.updateOne).toHaveBeenCalledWith({ _id: id }, { status: 0, updateAt: expect.any(Date) })
+        expect(model.updateOne).toHaveBeenCalledWith({ _id: id }, { status: 0, updatedAt: expect.any(Date) })
         if (modifiedCount === 1) {
-            expect(saveRecord).toHaveBeenCalledWith(expect.objectContaining({ actionName: 'Void Department', actionMethod: 'GET', actionSuccess: 'Success', actionData: { _id: id, status: 0, updateAt: expect.any(Date) } }))
+            expect(saveRecord).toHaveBeenCalledWith(expect.objectContaining({ actionName: 'Void Department', actionMethod: 'GET', actionSuccess: 'Success', actionData: { _id: id, status: 0, updatedAt: expect.any(Date) } }))
         } else {
             expect(saveRecord).not.toHaveBeenCalled()
         }

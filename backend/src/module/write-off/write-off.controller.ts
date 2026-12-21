@@ -1,7 +1,6 @@
-import { Body, Controller, HttpException, HttpStatus, Post, Req, UseGuards } from '@nestjs/common'
+import { Body, Controller, HttpException, HttpStatus, Post, Req } from '@nestjs/common'
 import { WriteOffService } from './write-off.service'
 import { CreateListWriteOffRecordBody, CreateWriteOffRecrod, ListWriteOffReqBody, ListWriteOffReqDto, WriteOffQueryRes, WriteOffRecordBody, WriteOffRecordFullBody } from './write-off.dto'
-import { AuthGuard } from '../auth/AuthGuard'
 import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger'
 import { ReturnMsg } from 'src/tool/open-api-body'
 import { JwtPayload } from '../auth/auth.dto'
@@ -15,25 +14,34 @@ export class WriteOffController {
     @ApiResponse({ description: 'If save successful', status: 201, type: WriteOffRecordBody })
     @ApiResponse({ description: 'If not save successful', status: 200, type: ReturnMsg })
     @Post('create')
-    @UseGuards(AuthGuard)
-    async create(@Body() createData: CreateWriteOffRecrod) {
-        return await this.writeOffService.create(createData)
+    async create(@Body() createData: CreateWriteOffRecrod, @Req() { user }: { user: JwtPayload }) {
+        if (user.superAdmin || user.manager) {
+            return await this.writeOffService.create(createData)
+        } else {
+            throw new HttpException({ message: 'Access denied' }, HttpStatus.FORBIDDEN)
+        }
     }
 
     @ApiOperation({ summary: 'List with filter'})
     @ApiBody({ type: ListWriteOffReqBody })
     @ApiResponse({ description: 'If successful', status: 201, type: [WriteOffRecordFullBody] })
     @Post('filter/list')
-    @UseGuards(AuthGuard)
     async listWithFilter(@Body() query: ListWriteOffReqDto, @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === true) {
              return await this.writeOffService.listWithFilter(query)
+
         } else {
-            if ((query.placeIds ?? []).some(placeId => !user.placeIds.includes(placeId))) {
-                throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
-            } else {
-                 return await this.writeOffService.listWithFilter(query)
+            const allowedPlaceIds = user.placeIds ?? []
+            if (allowedPlaceIds.length === 0) {
+                throw new HttpException({ message: 'Access denied' }, HttpStatus.FORBIDDEN)
             }
+            if (query.placeIds?.length && query.placeIds.some(id => !allowedPlaceIds.includes(id))) {
+                throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
+            }
+            return await this.writeOffService.listWithFilter({
+                ...query,
+                placeIds: query.placeIds?.length ? query.placeIds : allowedPlaceIds,
+            })
         }
     }
 
@@ -41,16 +49,21 @@ export class WriteOffController {
     @ApiBody({ type: ListWriteOffReqBody })
     @ApiResponse({ description: 'If successful', status: 201, type: WriteOffQueryRes })
     @Post('list')
-    @UseGuards(AuthGuard)
     async list(@Body() query: ListWriteOffReqDto, @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === true) {
             return await this.writeOffService.listAndPage(query)
         } else {
-            if ((query.placeIds ?? []).some(placeId => !user.placeIds.includes(placeId))) {
-                throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
-            } else {
-                return await this.writeOffService.listAndPage(query)
+            const allowedPlaceIds = user.placeIds ?? []
+            if (allowedPlaceIds.length === 0) {
+                throw new HttpException({ message: 'Access denied' }, HttpStatus.FORBIDDEN)
             }
+            if (query.placeIds?.length && query.placeIds.some(id => !allowedPlaceIds.includes(id))) {
+                throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
+            }
+            return await this.writeOffService.listAndPage({
+                ...query,
+                placeIds: query.placeIds?.length ? query.placeIds : allowedPlaceIds,
+            })
         }
     }
 }

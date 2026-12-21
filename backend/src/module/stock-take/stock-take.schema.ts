@@ -1,6 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose'
 import { HydratedDocument, SchemaTypes, Types } from 'mongoose'
-import { BaseSchema } from '../base/baseSchema'
 
 export type StockTakeDocument = HydratedDocument<StockTake>
 @Schema()
