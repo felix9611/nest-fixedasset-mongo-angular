@@ -44,9 +44,16 @@ export class SysUserController {
     @UseGuards(AuthGuard)
     async updatePasswordByUserSelf(@Body() updatePw: { password: string }, @Req() { user }: { user: JwtPayload }) {
         if (user.username) {
-            return await this.userService.updatePassword(user.username, updatePw.password)
+            const username = typeof user.username === 'string' ? user.username.trim() : ''
+            const password = typeof updatePw?.password === 'string' ? updatePw.password : ''
+
+            if (!username || password.length < 8) {
+                throw new HttpException({ error: 'Invalid username or password' }, HttpStatus.BAD_REQUEST)
+            }
+
+            return await this.userService.updatePassword(username, password)
         } else {
-            throw new HttpException({ message: 'Access denied' }, HttpStatus.FORBIDDEN)
+            throw new HttpException({ error: 'Access denied' }, HttpStatus.FORBIDDEN)
         }
     }
 
@@ -69,11 +76,17 @@ export class SysUserController {
     @Post('update-password')
     @UseGuards(AuthGuard)
     async updatePassword(@Body() updatePw: { password: string, username: string }, @Req() { user }: { user: JwtPayload }) {
-        if (user.username) {
-            return await this.userService.updatePassword(updatePw.username, updatePw.password)
-        } else {
+        if (!user.superAdmin) {
             throw new HttpException({ message: 'Access denied' }, HttpStatus.FORBIDDEN)
         }
+
+        const username = typeof updatePw?.username === 'string' ? updatePw.username.trim() : ''
+        const password = typeof updatePw?.password === 'string' ? updatePw.password : ''
+
+        if (!updatePw?.username?.trim() || !updatePw?.password || updatePw.password.length < 8) {
+            throw new HttpException({ message: 'Invalid username or password' }, HttpStatus.BAD_REQUEST)
+        }
+        return await this.userService.updatePassword(username, password)
     }
 
     @ApiOperation({ summary: 'Void One by Id' })
@@ -110,5 +123,4 @@ export class SysUserController {
     async listPage(@Body() requestBody: ListUserRequestDto, @Req() { user }: { user: JwtPayload }) {
         return await this.userService.listUser(requestBody)
     }
-
 }
