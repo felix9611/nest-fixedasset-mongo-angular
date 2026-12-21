@@ -62,7 +62,7 @@ export class AssetListController {
         if (user.superAdmin === false) {
             if (!user.departmentIds.includes(updateData.deptId)) {
                throw new HttpException({ message: 'Department access denied' }, HttpStatus.FORBIDDEN)
-            } else if (!user.departmentIds.includes(updateData.placeId)) {
+            } else if (!user.departmentIds.includes(updateData.deptId)) {
                 throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
             } else {
                 return await this.assetListService.update(updateData)
