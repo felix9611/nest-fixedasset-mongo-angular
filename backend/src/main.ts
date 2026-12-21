@@ -22,8 +22,8 @@ async function bootstrap() {
   if (process.env.PROD !== 'YES') {
     SwaggerModule.setup('api', app, documentFactory)
   }
-  app.use(bodyParser.json({ limit: '10mb' }));
-  app.use(bodyParser.urlencoded({ limit: '10mb', extended: true }))
+  app.use(bodyParser.json({ limit: '30mb' }));
+  app.use(bodyParser.urlencoded({ limit: '30mb', extended: true }))
   app.useGlobalPipes(new ValidationPipe({ transform: true }))
   await app.listen(process.env.PORT ?? 7350)
 }
