@@ -70,7 +70,7 @@ export class StaffMemberService {
                         remark: (remark || ''),
                         status: 1,
                         createdAt: new Date(),
-                        updatadAt: new Date()
+                        updatedAt: new Date()
                     }
 
                     const create = new this.staffMemberModel(finalData)
@@ -143,7 +143,7 @@ export class StaffMemberService {
                     ..._data,
                     deptId,
                     sysUserId,
-                    updatadAt: new Date(),
+                    updatedAt: new Date(),
                 }
 
                 const update = await this.staffMemberModel.updateOne({ _id }, finalData)
