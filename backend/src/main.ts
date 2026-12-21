@@ -20,11 +20,13 @@ async function bootstrap() {
   .addBearerAuth()
   .build();
   const documentFactory = () => SwaggerModule.createDocument(app, config)
-  process.env.PRODENV ?? SwaggerModule.setup('api', app, documentFactory)
-  process.env.PRODENV ?? mongoose.set('debug', true);
+  if (process.env.PROD !== 'YES') {
+    SwaggerModule.setup('api', app, documentFactory)
+    mongoose.set('debug', true)
+  }
   app.use(bodyParser.json({ limit: '10mb' }));
   app.use(bodyParser.urlencoded({ limit: '10mb', extended: true }))
-  app.useGlobalPipes(new ValidationPipe({ whitelist: true }))
+  app.useGlobalPipes(new ValidationPipe({ transform: true }))
   await app.listen(process.env.PORT ?? 7350)
 }
 bootstrap();
