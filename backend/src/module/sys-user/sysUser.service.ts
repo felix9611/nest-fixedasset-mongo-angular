@@ -25,7 +25,13 @@ export class SysUserService {
   async createUser(createUserRequest: CreateUserRequestDto) {
     const { key, userData } = createUserRequest
 
-    if (key === process.env.CreateUserKey) {
+    const envKey = process.env.CreateUserKey
+    if (!envKey) {
+      return {
+        error: 'Cannot without key!'
+      }
+    }
+    if (key === envKey) {
       const checkData = await this.sysUserModel.findOne({ username: userData.username, email: userData.email, status: 1 }).exec()
 
       if (checkData?.status === 1) {
