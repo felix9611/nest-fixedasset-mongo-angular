@@ -332,10 +332,10 @@ export class BudgetService {
                 if (budgetAmount.includes('%')) {
                     budgetAmount = Number(budgetAmount.replace('%', '')) / 100
                 } else {
-                    budgetAmount = Number(budgetAmount) / 100
+                    budgetAmount = Number(budgetAmount)
                 }
             } else {
-                budgetAmount = Number(budgetAmount) / 100
+                budgetAmount = Number(budgetAmount)
             }
 
             let deptId, placeId
