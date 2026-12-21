@@ -84,11 +84,17 @@ export class StockTakeController {
         if (user.superAdmin === true) {
             return await this.stockTakeService.listStockTakeForm(query)
         } else {
-            if ((query.placeIds ?? []).some(placeId => !user.placeIds.includes(placeId))) {
-                throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
-            } else {
-                return await this.stockTakeService.listStockTakeForm(query)
+            const allowedPlaceIds = user.placeIds ?? []
+            if (allowedPlaceIds.length === 0) {
+                throw new HttpException({ message: 'Access denied' }, HttpStatus.FORBIDDEN)
             }
+            if (query.placeIds?.length && query.placeIds.some(id => !allowedPlaceIds.includes(id))) {
+                throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
+            }
+            return await this.stockTakeService.listStockTakeForm({
+                ...query,
+                placeIds: query.placeIds?.length ? query.placeIds : allowedPlaceIds,
+            })
         }
     }
 
