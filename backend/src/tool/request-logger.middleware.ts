@@ -30,15 +30,13 @@ export class LoggerMiddleware implements NestMiddleware {
 
     const self = this
 
-    res.end = function (chunk: any) {
-      if (chunk) chunks.push(chunk);
+    res.end = function () {
 
-      const responseBody = Buffer.concat(chunks).toString('utf8');
-      const duration = Date.now() - start;
+      const duration = Date.now() - start
 
-      self.logger.log(`📤 [Response] ${method} ${originalUrl} - Status: ${res.statusCode} - Duration: ${duration}ms`);
+      self.logger.log(`📤 [Response] ${method} ${originalUrl} - Status: ${res.statusCode} - Duration: ${duration}ms`)
 
-      oldEnd.apply(res, arguments);
+      oldEnd.apply(res, arguments)
     }.bind(self);
 
     next();
