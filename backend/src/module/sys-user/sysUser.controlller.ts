@@ -83,7 +83,7 @@ export class SysUserController {
         const username = typeof updatePw?.username === 'string' ? updatePw.username.trim() : ''
         const password = typeof updatePw?.password === 'string' ? updatePw.password : ''
 
-        if (!updatePw?.username?.trim() || !updatePw?.password || updatePw.password.length < 8) {
+        if (!username || password.length < 8) {
             throw new HttpException({ message: 'Invalid username or password' }, HttpStatus.BAD_REQUEST)
         }
         return await this.userService.updatePassword(username, password)
