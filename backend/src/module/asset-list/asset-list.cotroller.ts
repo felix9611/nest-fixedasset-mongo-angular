@@ -18,7 +18,6 @@ export class AssetListController {
     @ApiOperation({ summary: 'Get by id' })
     @ApiResponse({ description: 'If save successful', status: 201, type: AssetListBody })
     @Get('one/:id')
-    @UseGuards(AuthGuard)
     async getById(@Param('id') id: string) {
         return await this.assetListService.getById(id)
     }
@@ -27,7 +26,6 @@ export class AssetListController {
     @ApiResponse({ description: 'If save successful', status: 201, type: AssetListBody })
     @ApiResponse({ description: 'If not save successful', status: 200, type: AssetListBody })
     @Get('code/:code')
-    @UseGuards(AuthGuard)
     async getByAssetCode(@Param('code') code: string, @Req() { user }: { user: JwtPayload }) {
         const data = await this.assetListService.getByAssetCode(code)
         return data
@@ -38,7 +36,6 @@ export class AssetListController {
     @ApiResponse({ description: 'If save successful', status: 201, type: AssetListBody })
     @ApiResponse({ description: 'If not save successful', status: 200, type: AssetListBody })
     @Post('create')
-    @UseGuards(AuthGuard)
     async create(@Body() createData: UpdateAssetDto, @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === false) {
             if (!user.departmentIds.includes(createData.deptId)) {
@@ -57,7 +54,6 @@ export class AssetListController {
     @ApiBody({ type: UpdateAssetBody })
     @ApiResponse({ description: 'Return message only', status: 200, type: ReturnMsg })
     @Post('update')
-    @UseGuards(AuthGuard)
     async update(@Body() updateData: UpdateAssetDto, @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === false) {
             if (!user.departmentIds.includes(updateData.deptId)) {
@@ -76,7 +72,6 @@ export class AssetListController {
     @ApiBody({ type: AssetListQuery })
     @ApiResponse({ description: 'If successful', status: 201, type: [AssetListFullBody] })
     @Post('filter/list')
-    @UseGuards(AuthGuard)
     async listWithQuery(@Body() query: ListAssetReqDto, @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === true) {
             return await this.assetListService.listWithFilter(query)
@@ -95,7 +90,6 @@ export class AssetListController {
     @ApiBody({ type: AssetListQuery })
     @ApiResponse({ description: 'If successful', status: 201, type: AssetListListQueryRes })
     @Post('list')
-    @UseGuards(AuthGuard)
     async listAndPage(@Body() query: ListAssetReqDto, @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === true) {
             return await this.assetListService.listPage(query)
@@ -113,7 +107,6 @@ export class AssetListController {
     @ApiOperation({ summary: 'List all' })
     @ApiResponse({ description: 'If successful', status: 201, type: AssetListFullBody, isArray: true })
     @Get('list-all')
-    @UseGuards(AuthGuard)
     async listAndPageGet(@Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === true) {
             return await this.assetListService.listAllAsset()
@@ -125,7 +118,6 @@ export class AssetListController {
     @ApiOperation({ summary: 'Void one file by ID' })
     @ApiResponse({ description: 'Return message only', status: 200, type: ReturnMsg })
     @Get('file-remove/:id')
-    @UseGuards(AuthGuard)
     async removeFile(@Param('id') id: string, @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === true || user.manager === true) {
             return await this.assetListService.voidFileById(id)
@@ -137,7 +129,6 @@ export class AssetListController {
     @ApiOperation({ summary: 'Load files by asset ID' })
     @ApiResponse({ description: 'If successful', status: 201, type: AssetListFileBody, isArray: true })
     @Get('load-file/:id')
-    @UseGuards(AuthGuard)
     async loadFile(@Param('id') id: string) {
         return await this.assetListService.loadFileByAssetId(id)
     }
@@ -145,7 +136,6 @@ export class AssetListController {
     @ApiOperation({ summary: 'Chart by data type' })
     @ApiBody({ type: DashboardReqBody })
     @Post('chart-query-data')
-    @UseGuards(AuthGuard)
     async chatQueryDate(@Body() query: DashboardReqDto) {
         return await this.assetListQueryService.queryMakerForData(query)
     }
@@ -153,7 +143,6 @@ export class AssetListController {
     @ApiOperation({ summary: 'Chart by date and data' })
     @ApiBody({ type: DashboardReqBody })
     @Post('chart-query-date')
-    @UseGuards(AuthGuard)
     async chatQueryData(@Body() query: DashboardReqDto) {
         return await this.assetListQueryService.queryMakerForDateAndData(query)
     }
@@ -162,7 +151,6 @@ export class AssetListController {
     @ApiBody({ type: CreateAssetBody, isArray: true })
     @ApiResponse({ description: 'If save successful', status: 201, type: AssetListBody, isArray: true })
     @Post('batch-create')
-    @UseGuards(AuthGuard)
     async importData(@Body() createDatas: UploadAssetListDto[], @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === true) {
             return await this.assetListService.importData(createDatas)

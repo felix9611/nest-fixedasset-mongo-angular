@@ -15,7 +15,6 @@ export class AssetTypeController {
   @ApiResponse({ description: 'If save successful', status: 201, type: AssetTypeBody  })
   @ApiResponse({ description: 'If not save successful', status: 200, type: ReturnMsg })
   @Post('create')
-  @UseGuards(AuthGuard)
   async create(@Body() createData: AssetTypeUpdateDto, @Req() { user }: { user: JwtPayload }) {
     if (user.superAdmin === true) {
       return this.assetTypeService.create(createData)
@@ -28,7 +27,6 @@ export class AssetTypeController {
   @ApiBody({ type: UpdateAssetTypeBody })
   @ApiResponse({ description: 'If not save successful', status: 200, type: ReturnMsg })
   @Post('update')
-  @UseGuards(AuthGuard)
   async update(@Body() createData: AssetTypeUpdateDto, @Req() { user }: { user: JwtPayload }) {
     if (user.superAdmin === true) {
       return this.assetTypeService.update(createData)
@@ -52,7 +50,6 @@ export class AssetTypeController {
   @ApiOperation({ summary: 'Get all data'})
   @ApiResponse({ description: 'If successful', status: 201, type: [AssetTypeBody] })
   @Get('getAll')
-  @UseGuards(AuthGuard)
   async getAll(@Req() { user }: { user: JwtPayload }) {
     return this.assetTypeService.findAll()
   }
@@ -61,7 +58,6 @@ export class AssetTypeController {
   @ApiBody({ type: AssetTypeQuery })
   @ApiResponse({ description: 'If successful', status: 201, type: [AssetTypeBody] })
   @Post('filter/list')
-  @UseGuards(AuthGuard)
   async listWithFilter(@Body() req: AssetTypeListSearchDto, @Req() { user }: { user: JwtPayload }) {
     return this.assetTypeService.listAssetTypesh(req)
   }
@@ -70,7 +66,6 @@ export class AssetTypeController {
   @ApiBody({ type: AssetTypeQuery })
   @ApiResponse({ description: 'If successful', status: 201, type: ListAssetTypeQueryRes })
   @Post('list')
-  @UseGuards(AuthGuard)
   async listAndPage(@Body() req: AssetTypeListSearchDto, @Req() { user }: { user: JwtPayload }) {
     return this.assetTypeService.listAssetTypeBySearch(req)
   }
@@ -78,7 +73,6 @@ export class AssetTypeController {
   @ApiOperation({ summary: 'Void data by Id'})
   @ApiResponse({ description: 'Return message only', status: 200, type: ReturnMsg })
   @Get('remove/:id')
-  @UseGuards(AuthGuard)
   async remove(@Param('id') id: string, @Req() { user }: { user: JwtPayload }) {
     if (user.superAdmin === true) {
       return this.assetTypeService.voidOne(id)
@@ -92,7 +86,6 @@ export class AssetTypeController {
   @ApiResponse({ description: 'If save successful', status: 201, type: AssetTypeBody  })
   @ApiResponse({ description: 'If not save successful', status: 200, type: ReturnMsg })
   @Post('batch-create')
-  @UseGuards(AuthGuard)
   async importData(@Body() createDatas: AssetTypeUploadDto[], @Req() { user }: { user: JwtPayload }) {
     if (user.superAdmin === true) {
       return this.assetTypeService.importData(createDatas)

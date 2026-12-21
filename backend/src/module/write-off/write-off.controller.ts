@@ -15,7 +15,6 @@ export class WriteOffController {
     @ApiResponse({ description: 'If save successful', status: 201, type: WriteOffRecordBody })
     @ApiResponse({ description: 'If not save successful', status: 200, type: ReturnMsg })
     @Post('create')
-    @UseGuards(AuthGuard)
     async create(@Body() createData: CreateWriteOffRecrod) {
         return await this.writeOffService.create(createData)
     }
@@ -24,7 +23,6 @@ export class WriteOffController {
     @ApiBody({ type: ListWriteOffReqBody })
     @ApiResponse({ description: 'If successful', status: 201, type: [WriteOffRecordFullBody] })
     @Post('filter/list')
-    @UseGuards(AuthGuard)
     async listWithFilter(@Body() query: ListWriteOffReqDto, @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === true) {
              return await this.writeOffService.listWithFilter(query)
@@ -41,7 +39,6 @@ export class WriteOffController {
     @ApiBody({ type: ListWriteOffReqBody })
     @ApiResponse({ description: 'If successful', status: 201, type: WriteOffQueryRes })
     @Post('list')
-    @UseGuards(AuthGuard)
     async list(@Body() query: ListWriteOffReqDto, @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === true) {
             return await this.writeOffService.listAndPage(query)
