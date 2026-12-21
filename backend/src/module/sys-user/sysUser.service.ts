@@ -4,7 +4,6 @@ import { SysUser } from './sysUser.schame'
 import { Model } from 'mongoose'
 import { InjectModel } from '@nestjs/mongoose'
 import { CreateUserRequestDto, ListUserRequestDto, UpdateUserDto } from './sysUser.dto'
-import { createUserKey } from './constants'
 import { hashPassword } from '../../tool/password-tools'
 import { SysRoleService } from '../sys-role/role.service'
 import { Department } from '../department/department.schame'
@@ -26,7 +25,7 @@ export class SysUserService {
   async createUser(createUserRequest: CreateUserRequestDto) {
     const { key, userData } = createUserRequest
 
-    if (key === createUserKey) {
+    if (key === process.env.CreateUserKey) {
       const checkData = await this.sysUserModel.findOne({ username: userData.username, email: userData.email, status: 1 }).exec()
 
       if (checkData?.status === 1) {
