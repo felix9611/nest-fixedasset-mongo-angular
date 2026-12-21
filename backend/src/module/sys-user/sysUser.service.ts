@@ -5,7 +5,7 @@ import { Model } from 'mongoose'
 import { InjectModel } from '@nestjs/mongoose'
 import { CreateUserDto, CreateUserRequestDto, ListUserRequestDto, UpdateUserDto } from './sysUser.dto'
 import { createUserKey } from './constants'
-import { hashPassword, salt } from '../../tool/password-tools'
+import { hashPassword } from '../../tool/password-tools'
 import { SysRole } from '../sys-role/role.schame'
 import { SysRoleService } from '../sys-role/role.service'
 import { Department } from '../department/department.schame'
@@ -41,12 +41,11 @@ export class SysUserService {
             error: 'PRESET PASSWORD variable is not configured!'
           }
         }
-
-        const newPasswordString = hashPassword(preset, salt)
+        const hashed = await hashPassword(preset)
 
         const finalData: any = {
           username: userData.username,
-          password: newPasswordString,
+          password: hashed,
           avatarBase64: userData.avatarBase64,
           email: userData.email,
           deptIds: userData.deptIds,
@@ -114,9 +113,9 @@ export class SysUserService {
     const checkData = await this.sysUserModel.findOne({ username }).exec()
 
     if (checkData?.status === 1) {
-      const newPasswordSting = hashPassword(password, salt)
+      const hashed = await hashPassword(password)
 
-      const res = await this.sysUserModel.updateOne({ username, status: 1 }, { password: newPasswordSting }).exec()
+      const res = await this.sysUserModel.updateOne({ username, status: 1 }, { password: hashed }).exec()
 
       if (res.modifiedCount === 1) {
         return {
