@@ -43,7 +43,7 @@ export class AssetListController {
         if (user.superAdmin === false) {
             if (!user.departmentIds.includes(createData.deptId)) {
                throw new HttpException({ message: 'Department access denied' }, HttpStatus.FORBIDDEN)
-            } else if (!user.departmentIds.includes(createData.placeId)) {
+            } else if (!user.departmentIds.includes(createData.deptId)) {
                 throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
             } else {
                 return await this.assetListService.create(createData, user.username)
@@ -62,7 +62,7 @@ export class AssetListController {
         if (user.superAdmin === false) {
             if (!user.departmentIds.includes(updateData.deptId)) {
                throw new HttpException({ message: 'Department access denied' }, HttpStatus.FORBIDDEN)
-            } else if (!user.departmentIds.includes(updateData.deptId)) {
+            } else if (!user.placeIds.includes(updateData.placeId)) {
                 throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
             } else {
                 return await this.assetListService.update(updateData)
