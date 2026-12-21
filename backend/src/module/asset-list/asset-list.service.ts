@@ -3,7 +3,7 @@ import { ActionRecordService } from '../action-record/actionRecord.service'
 import { Model } from 'mongoose'
 import { InjectModel } from '@nestjs/mongoose'
 import { AssetList } from './asset-list.schame'
-import { AssetListFileDto, CreateAssetDto, ListAssetReqDto, UpdateAssetDto, UploadAssetListDto } from './asset-list.dto'
+import { AssetListFileDto, ListAssetReqDto, UpdateAssetDto, UploadAssetListDto } from './asset-list.dto'
 import { InvRecordService } from '../InvRecord/InvRecord.service'
 import { AssetListFile } from './asset-list-file.schame'
 import { TaxInformation } from '../tax-information/tax-information.schame'
@@ -14,7 +14,6 @@ import { AssetTypeService } from '../asset-type/assetType.service'
 import { TaxInformationService } from '../tax-information/tax-information.service'
 import { DepartmentService } from '../department/department.service'
 import { LocationService } from '../location/location.service'
-import { error } from 'console'
 
 
 @Injectable()

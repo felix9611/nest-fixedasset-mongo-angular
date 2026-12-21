@@ -1,7 +1,6 @@
-import { Body, Controller, Delete, Get, HttpException, HttpStatus, Param, Post, Req, UseGuards } from '@nestjs/common'
+import { Body, Controller, Delete, Get, HttpException, HttpStatus, Param, Post, Req } from '@nestjs/common'
 import { AssetTypeService } from './assetType.service'
 import { AssetTypeBody, AssetTypeCreateDto, AssetTypeListSearchDto, AssetTypeUpdateDto, AssetTypeQuery, CreateAssetTypeBody, ListAssetTypeQueryRes, UpdateAssetTypeBody, ImportAssetTypeBody, AssetTypeUploadDto } from './assetType.dto'
-import { AuthGuard } from '../auth/AuthGuard'
 import { ReturnMsg } from '../../tool/open-api-body'
 import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger'
 import { JwtPayload } from '../auth/auth.dto'

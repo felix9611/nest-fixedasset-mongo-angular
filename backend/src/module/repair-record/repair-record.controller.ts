@@ -1,7 +1,6 @@
-import { Body, Controller, Param, Post, UseGuards, Get, Req, HttpException, HttpStatus } from '@nestjs/common'
+import { Body, Controller, Param, Post, Get, Req, HttpException, HttpStatus } from '@nestjs/common'
 import { RepairRecordService } from './repair-record.service'
 import { CreateRepairRecordDto, UpdateRepairRecordDto, ListRepairRecordDto, CreateRepairRecordBody, RepairRecordBody, ListRepairRecordQuery, ListRepairRecordQueryRes, UpdateRepairRecordBody, UploadRepairRecordBody, UploadRepairRecordDto } from './repair-record.dto'
-import { AuthGuard } from '../auth/AuthGuard'
 import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger'
 import { ReturnMsg } from 'src/tool/open-api-body'
 import { JwtPayload } from '../auth/auth.dto'

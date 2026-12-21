@@ -1,7 +1,6 @@
 import { IsOptional } from "@nestjs/class-validator"
 import { ApiProperty } from "@nestjs/swagger"
-import { AssetList } from "../asset-list/asset-list.schame"
-import { AssetListBody, AssetListFullBody } from "../asset-list/asset-list.dto"
+import { AssetListFullBody } from "../asset-list/asset-list.dto"
 import { LocationBody } from "../location/location.dto"
 import { CommonPageAndList, CommonPageAndListResponse } from "src/tool/open-api-body"
 

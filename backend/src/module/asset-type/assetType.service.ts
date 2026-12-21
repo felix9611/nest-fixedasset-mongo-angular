@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common'
 import { Model } from 'mongoose'
 import { InjectModel } from '@nestjs/mongoose'
 import { AssetType } from './assetType.schame'
-import { AssetTypeCreateDto, AssetTypeListSearchDto, AssetTypeUpdateDto, AssetTypeUploadDto } from './assetType.dto'
+import { AssetTypeListSearchDto, AssetTypeUpdateDto, AssetTypeUploadDto } from './assetType.dto'
 import { ActionRecordService } from '../action-record/actionRecord.service'
 
 @Injectable()

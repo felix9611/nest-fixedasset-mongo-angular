@@ -1,7 +1,6 @@
 import { Body, Controller, Delete, Get, HttpException, HttpStatus, Param, Post, Req, UseGuards } from "@nestjs/common"
 import { StaffMemberService } from "./staff-member.service"
 import { ApiOperation, ApiResponse } from "@nestjs/swagger"
-import { AuthGuard } from "../auth/AuthGuard"
 import { JwtPayload } from "../auth/auth.dto"
 import { StaffMember } from "./staff-member.schema"
 import { CreateStaffMember, StaffMemberListReq } from "./staff-member.dto"

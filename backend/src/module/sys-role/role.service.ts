@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common'
 import { SysRole } from './role.schame'
 import { Model, Types } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose'
-import { CreateSysRoleDto, ListRoleRequestDto, UpdateSysRoleDto } from './role.dto';
+import { ListRoleRequestDto, UpdateSysRoleDto } from './role.dto';
 import { ActionRecordService } from '../action-record/actionRecord.service';
 
 @Injectable()

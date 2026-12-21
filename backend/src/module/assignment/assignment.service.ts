@@ -7,7 +7,6 @@ import { ActionRecordService } from '../action-record/actionRecord.service'
 import { AssetListService } from '../asset-list/asset-list.service'
 import { StaffMemberService } from '../staff-member/staff-member.service'
 import { AssignedAssetReqDto, CreateAssignment } from './assignment.dto'
-import { error } from 'node:console'
 import { JwtPayload } from '../auth/auth.dto'
 
 @Injectable()

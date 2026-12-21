@@ -1,7 +1,6 @@
-import { Body, Controller, Delete, Get, HttpException, HttpStatus, Param, Post, Req, UseGuards } from '@nestjs/common'
+import { Body, Controller, Delete, Get, HttpException, HttpStatus, Param, Post, Req } from '@nestjs/common'
 import { AssignmentService } from './assignment.service'
 import { ApiOperation, ApiResponse } from '@nestjs/swagger'
-import { AuthGuard } from '../auth/AuthGuard'
 import { AssignedAssetReqDto, CreateAssignment } from './assignment.dto'
 import { JwtPayload } from '../auth/auth.dto'
 import { Assignment } from './assignment.schema'

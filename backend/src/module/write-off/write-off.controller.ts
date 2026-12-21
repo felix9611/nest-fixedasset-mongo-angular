@@ -1,7 +1,6 @@
-import { Body, Controller, HttpException, HttpStatus, Post, Req, UseGuards } from '@nestjs/common'
+import { Body, Controller, HttpException, HttpStatus, Post, Req } from '@nestjs/common'
 import { WriteOffService } from './write-off.service'
 import { CreateListWriteOffRecordBody, CreateWriteOffRecrod, ListWriteOffReqBody, ListWriteOffReqDto, WriteOffQueryRes, WriteOffRecordBody, WriteOffRecordFullBody } from './write-off.dto'
-import { AuthGuard } from '../auth/AuthGuard'
 import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger'
 import { ReturnMsg } from 'src/tool/open-api-body'
 import { JwtPayload } from '../auth/auth.dto'

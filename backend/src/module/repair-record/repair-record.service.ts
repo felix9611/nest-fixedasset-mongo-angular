@@ -5,7 +5,6 @@ import { Model } from 'mongoose'
 import { ActionRecordService } from '../action-record/actionRecord.service'
 import { CreateRepairRecordDto, ListRepairRecordDto, UpdateRepairRecordDto, UploadRepairRecordDto } from './repair-record.dto'
 import { AssetListService } from '../asset-list/asset-list.service'
-import { create } from 'domain'
 import { AssetList } from '../asset-list/asset-list.schame'
 
 @Injectable()

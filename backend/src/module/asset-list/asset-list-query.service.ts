@@ -4,7 +4,6 @@ import { Model } from 'mongoose'
 import { AssetList } from './asset-list.schame'
 import { InjectModel } from '@nestjs/mongoose'
 import { DashboardReqDto, DashboardReqFilterDto } from './asset-list.dto'
-import { groupBy } from 'rxjs'
 
 @Injectable()
 export class AssetListQueryService {

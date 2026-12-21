@@ -1,7 +1,6 @@
 import { Body, Controller, Delete, Get, HttpException, HttpStatus, Param, Post, Req, UseGuards } from '@nestjs/common'
 import { SysUserService } from './sysUser.service'
-import { CreateUserRequestDto, CreateUserDto, ListUserRequestDto, UpdateUserDto, CreateUserBody, FullUserBody, UpdateUserBody, SelfUpdatePasswordBody, UpdateAvatarBody, UpdatePasswordBody, SysRoleQueryRes, ListSysUserQuery } from './sysUser.dto'
-import { AuthGuard } from '../auth/AuthGuard'
+import { CreateUserRequestDto, ListUserRequestDto, UpdateUserDto, CreateUserBody, FullUserBody, UpdateUserBody, SelfUpdatePasswordBody, UpdateAvatarBody, UpdatePasswordBody, SysRoleQueryRes, ListSysUserQuery } from './sysUser.dto'
 import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { ReturnMsg } from 'src/tool/open-api-body';
 import { JwtPayload } from '../auth/auth.dto';

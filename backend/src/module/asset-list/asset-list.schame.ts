@@ -1,7 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose'
 import { HydratedDocument, SchemaTypes, Types } from 'mongoose'
 import { BaseSchema } from '../base/baseSchema'
-import { Type } from '@nestjs/common'
 import { AssetListFile } from './asset-list-file.schame'
 
 export type AssetListDocument = HydratedDocument<AssetList>

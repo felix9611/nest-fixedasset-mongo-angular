@@ -1,6 +1,5 @@
-import { Body, Controller, Get, HttpException, HttpStatus, Param, Post, Req, UseGuards } from '@nestjs/common'
+import { Body, Controller, Get, HttpException, HttpStatus, Param, Post, Req } from '@nestjs/common'
 import { StockTakeService } from './stock-take.service'
-import { AuthGuard } from '../auth/AuthGuard'
 import { CreateStockTakeFormBody, FullStockTakeBody, ListRecordReqBody, ListStockTakeBody, ListStockTakeDto, StockTakeBody, StockTakeForm, StockTakeItemBody, StockTakeItemDto, StockTakeItemDtoSubmit, SubmitStockTakeItemBody, UpdateStockTakeForm, UpdateStockTakeFormBody } from './stock-take.dto'
 import { ReturnMsg } from 'src/tool/open-api-body'
 import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger'
