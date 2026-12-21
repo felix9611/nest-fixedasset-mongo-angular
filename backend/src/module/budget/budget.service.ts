@@ -139,7 +139,7 @@ export class BudgetService {
         } else {
                 await this.budgetModel.updateOne({ _id}, {
                     status: 0,
-                    updateAt: new Date()
+                    updatedAt: new Date()
                 }).exec()
         
                 await this.actionRecordService.saveRecord({
@@ -149,7 +149,7 @@ export class BudgetService {
                     actionData: {
                         _id,
                         status: 0,
-                        updateAt: new Date()
+                        updatedAt: new Date()
                     },
                     actionSuccess: 'Success',
                     createdAt: new Date()

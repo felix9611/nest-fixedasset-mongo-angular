@@ -53,7 +53,7 @@ export class SysUserService {
           roles: userData.roles,
           status: 1,
           createdAt: new Date(),
-          updateAt: new Date(),
+          updatedAt: new Date(),
           superAdmin: userData.superAdmin,
           manager: userData.manager
         }
@@ -89,7 +89,7 @@ export class SysUserService {
     } else {
       return await this.sysUserModel.updateOne({ _id: userData._id, status: 1 }, {
         ...userData,
-        updateAt: new Date()
+        updatedAt: new Date()
       }).exec()
     }
   }
@@ -104,7 +104,7 @@ export class SysUserService {
     } else {
       const res = await this.sysUserModel.updateOne({ _id, status: 1 }, {
         status: 0,
-        updateAt: new Date()
+        updatedAt: new Date()
       }).exec()
 
       if (res.modifiedCount === 1) {
@@ -312,7 +312,7 @@ export class SysUserService {
     } else {
       return await this.sysUserModel.updateOne({ _id: checkData._id, status: 1 }, {
         avatarBase64: photo,
-        updateAt: new Date()
+        updatedAt: new Date()
       })
     }
   }

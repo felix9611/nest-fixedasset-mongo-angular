@@ -129,7 +129,7 @@ export class AssetTypeService {
         } else {
             const res = await this.assetTypeModel.updateOne({ _id}, {
                 status: 0,
-                updateAt: new Date()
+                updatedAt: new Date()
             }).exec()
 
             await this.actionRecordService.saveRecord({
@@ -139,7 +139,7 @@ export class AssetTypeService {
                 actionData: {
                     _id,
                     status: 0,
-                updateAt: new Date()
+                updatedAt: new Date()
                 },
                 actionSuccess: 'Success',
                 createdAt: new Date()

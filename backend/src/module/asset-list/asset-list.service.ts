@@ -202,7 +202,7 @@ export class AssetListService {
         } else {
             await this.assetListModel.updateOne({ _id}, {
                 status: 0,
-                updateAt: new Date()
+                updatedAt: new Date()
             }).exec()
     
             await this.actionRecordService.saveRecord({
@@ -212,7 +212,7 @@ export class AssetListService {
                 actionData: {
                     _id,
                     status: 0,
-                    updateAt: new Date()
+                    updatedAt: new Date()
                 },
                 actionSuccess: 'Success',
                 createdAt: new Date()
@@ -564,7 +564,7 @@ export class AssetListService {
         if (check) {
             const res = await this.assetListFileModel.updateOne({ _id}, {
                 status: 0,
-                updateAt: new Date()
+                updatedAt: new Date()
             }).exec()
     
             if (res) {
@@ -575,7 +575,7 @@ export class AssetListService {
                     actionData: {
                         _id,
                         status: 0,
-                        updateAt: new Date()
+                        updatedAt: new Date()
                     },
                     actionSuccess: 'Success',
                     createdAt: new Date()
