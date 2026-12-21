@@ -1,1 +1,1 @@
-export const createUserKey = '9@0UtWV:;}m@HkjHyVU='
+export const createUserKey = process.env.CreateUserKey

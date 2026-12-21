@@ -35,7 +35,14 @@ export class SysUserService {
           msg: 'The user already exist! Please check again!'
         }
       } else {
-        const newPasswordString = hashPassword('888888', salt)
+        const preset = process.env.PRESET_PW
+        if (!preset) {
+          return {
+            error: 'PRESET PASSWORD variable is not configured!'
+          }
+        }
+
+        const newPasswordString = hashPassword(preset, salt)
 
         const finalData: any = {
           username: userData.username,
