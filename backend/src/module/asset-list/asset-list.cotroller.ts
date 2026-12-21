@@ -126,8 +126,12 @@ export class AssetListController {
     @ApiResponse({ description: 'Return message only', status: 200, type: ReturnMsg })
     @Get('file-remove/:id')
     @UseGuards(AuthGuard)
-    async removeFile(@Param('id') id: string) {
-        return await this.assetListService.voidFileById(id)
+    async removeFile(@Param('id') id: string, @Req() { user }: { user: JwtPayload }) {
+        if (user.superAdmin === true || user.manager === true) {
+            return await this.assetListService.voidFileById(id)
+        } else {
+            throw new HttpException({ message: 'Access denied' }, HttpStatus.FORBIDDEN)
+        }
     }
 
     @ApiOperation({ summary: 'Load files by asset ID' })
