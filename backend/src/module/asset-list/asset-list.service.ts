@@ -682,7 +682,7 @@ export class AssetListService {
                 }
             }
 
-            if (deptCode || deptCode) {
+            if (deptCode || deptName) {
                 const checkDepartment = await this.departmentModel.findOne({ 
                     ...deptCode? { deptCode } : {},
                     ...deptName? { deptName } : {}
@@ -750,7 +750,7 @@ export class AssetListService {
             }
             
             if (typeof afterBeforeTax === 'string') {
-                afterBeforeTax = Number()
+                afterBeforeTax = Number(afterBeforeTax)
             }
 
             const finalData = {
