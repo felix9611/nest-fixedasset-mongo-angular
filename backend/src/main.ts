@@ -22,7 +22,6 @@ async function bootstrap() {
   const documentFactory = () => SwaggerModule.createDocument(app, config)
   if (process.env.PROD !== 'YES') {
     SwaggerModule.setup('api', app, documentFactory)
-    mongoose.set('debug', true)
   }
   app.use(bodyParser.json({ limit: '10mb' }));
   app.use(bodyParser.urlencoded({ limit: '10mb', extended: true }))

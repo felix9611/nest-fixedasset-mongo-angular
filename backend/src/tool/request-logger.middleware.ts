@@ -6,10 +6,11 @@ export class LoggerMiddleware implements NestMiddleware {
   private readonly logger = new Logger('HTTP');
 
   constructor() {
-    // Enable Mongoose Debugging
-    mongoose.set('debug', (collectionName, method, query, rawResponse) => {
-      this.logger.log(`📦 [MongoDB] ${collectionName}.${method} - Query: ${JSON.stringify(query)}`);
-    });
+    if (process.env.PROD !== 'YES') {
+      mongoose.set('debug', (collectionName, method, query, rawResponse) => {
+        this.logger.log(`📦 [MongoDB] ${collectionName}.${method} - Query: ${JSON.stringify(query)}`);
+      })
+    }
   }
 
   use(req: Request, res: Response, next: NextFunction) {
