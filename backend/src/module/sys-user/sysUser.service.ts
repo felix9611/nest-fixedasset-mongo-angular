@@ -58,7 +58,17 @@ export class SysUserService {
           manager: userData.manager
         }
 
-        return await this.sysUserModel.create(finalData)
+        const res = await this.sysUserModel.create(finalData)
+
+        if (!res) {
+          return {
+            error: 'Create failure! Please try again!'
+          }
+        }
+
+        return {
+          message: res._id
+        }
       }
 
     } else {
