@@ -86,7 +86,7 @@ export class AssetListController {
             if (query.placeIds?.length && query.placeIds.some(id => !allowedPlaceIds.includes(id))) {
                 throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
             }
-            return await this.assetListService.listPage({
+            return await this.assetListService.listWithFilter({
                 ...query,
                 deptIds: query.deptIds?.length ? query.deptIds : allowedDeptIds,
                 placeIds: query.placeIds?.length ? query.placeIds : allowedPlaceIds,

@@ -60,7 +60,7 @@ export class WriteOffController {
             if (query.placeIds?.length && query.placeIds.some(id => !allowedPlaceIds.includes(id))) {
                 throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
             }
-            return await this.writeOffService.listWithFilter({
+            return await this.writeOffService.listAndPage({
                 ...query,
                 placeIds: query.placeIds?.length ? query.placeIds : allowedPlaceIds,
             })
