@@ -8,7 +8,7 @@ import { ValidationPipe } from '@nestjs/common'
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, { logger: ['log', 'error', 'warn', 'debug'] })
   app.enableCors({
-    origin: process.env.PROD === 'YES' ? process.env.PROD_PATH : process.env.LOCAL_PATH, 
+    origin: process.env.PROD === 'YES' ? process.env.PROD_PATH : process.env.LOCAL_PATH || false, 
     methods: 'GET,POST,DELETE,PATCH',
     allowedHeaders: 'Content-Type,Authorization'
   })
