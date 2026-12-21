@@ -75,13 +75,22 @@ export class AssetListController {
         if (user.superAdmin === true) {
             return await this.assetListService.listWithFilter(query)
         } else {
-            if ((query.deptIds ?? []).some(deptId => !user.departmentIds.includes(deptId))) {
-                throw new HttpException({ message: 'Department access denied' }, HttpStatus.FORBIDDEN)
-            } else if ((query.placeIds ?? []).some(placeId => !user.placeIds.includes(placeId))) {
-                throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
-            } else {
-                return await this.assetListService.listWithFilter(query)
+            const allowedDeptIds = user.departmentIds ?? []
+            const allowedPlaceIds = user.placeIds ?? []
+            if (allowedDeptIds.length === 0 || allowedPlaceIds.length === 0) {
+                throw new HttpException({ message: 'Access denied' }, HttpStatus.FORBIDDEN)
             }
+            if (query.deptIds?.length && query.deptIds.some(id => !allowedDeptIds.includes(id))) {
+                throw new HttpException({ message: 'Department access denied' }, HttpStatus.FORBIDDEN)
+            }
+            if (query.placeIds?.length && query.placeIds.some(id => !allowedPlaceIds.includes(id))) {
+                throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
+            }
+            return await this.assetListService.listPage({
+                ...query,
+                deptIds: query.deptIds?.length ? query.deptIds : allowedDeptIds,
+                placeIds: query.placeIds?.length ? query.placeIds : allowedPlaceIds,
+            })
         }
     }
 
@@ -93,13 +102,22 @@ export class AssetListController {
         if (user.superAdmin === true) {
             return await this.assetListService.listPage(query)
         } else {
-            if ((query.deptIds ?? []).some(deptId => !user.departmentIds.includes(deptId))) {
-                throw new HttpException({ message: 'Department access denied' }, HttpStatus.FORBIDDEN)
-            } else if ((query.placeIds ?? []).some(placeId => !user.placeIds.includes(placeId))) {
-                throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
-            } else {
-                return await this.assetListService.listPage(query) 
+            const allowedDeptIds = user.departmentIds ?? []
+            const allowedPlaceIds = user.placeIds ?? []
+            if (allowedDeptIds.length === 0 || allowedPlaceIds.length === 0) {
+                throw new HttpException({ message: 'Access denied' }, HttpStatus.FORBIDDEN)
             }
+            if (query.deptIds?.length && query.deptIds.some(id => !allowedDeptIds.includes(id))) {
+                throw new HttpException({ message: 'Department access denied' }, HttpStatus.FORBIDDEN)
+            }
+            if (query.placeIds?.length && query.placeIds.some(id => !allowedPlaceIds.includes(id))) {
+                throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
+            }
+            return await this.assetListService.listPage({
+                ...query,
+                deptIds: query.deptIds?.length ? query.deptIds : allowedDeptIds,
+                placeIds: query.placeIds?.length ? query.placeIds : allowedPlaceIds,
+            })
         }
     }
 
