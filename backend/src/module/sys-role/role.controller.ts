@@ -1,7 +1,6 @@
 import { Body, Controller, Delete, Get, HttpException, HttpStatus, Param, Post, Req, UseGuards } from '@nestjs/common'
 import { SysRoleService } from './role.service';
-import { CreateSysRole, CreateSysRoleDto, ListPermissionBody, ListRoleRequestDto, ListSysRoleQuery, SysRoleBody, SysRoleBodyWithMenu, SysRoleQueryRes, UpdateRoleMenuPermissionBody, UpdateSysRole, UpdateSysRoleDto } from './role.dto';
-import { AuthGuard } from '../auth/AuthGuard';
+import { CreateSysRole, ListPermissionBody, ListRoleRequestDto, ListSysRoleQuery, SysRoleBody, SysRoleBodyWithMenu, SysRoleQueryRes, UpdateRoleMenuPermissionBody, UpdateSysRole, UpdateSysRoleDto } from './role.dto';
 import { ReturnMsg } from 'src/tool/open-api-body';
 import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { JwtPayload } from '../auth/auth.dto';

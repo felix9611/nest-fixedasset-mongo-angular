@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, HttpException, HttpStatus, Param, Post, Req, UseGuards } from "@nestjs/common"
+import { Body, Controller, Delete, Get, HttpException, HttpStatus, Param, Post, Req } from "@nestjs/common"
 import { StaffMemberService } from "./staff-member.service"
 import { ApiOperation, ApiResponse } from "@nestjs/swagger"
 import { JwtPayload } from "../auth/auth.dto"
