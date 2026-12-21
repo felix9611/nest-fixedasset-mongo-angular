@@ -696,7 +696,7 @@ export class AssetListService {
                 }
             }
 
-            if (placeCode || placeCode) {
+            if (placeCode || placeName) {
                 const checkLocation = await this.locationModel.findOne({ 
                     ...placeCode? { placeCode } : {},
                     ...placeName? { placeName } : {}
