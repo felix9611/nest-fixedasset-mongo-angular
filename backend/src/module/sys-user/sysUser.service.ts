@@ -149,6 +149,8 @@ export class SysUserService {
   async getUserInfo(_id: string) {
     const answer: any = await this.sysUserModel.findOne({ _id, status: 1 }).exec()
 
+    if (!answer) return null
+
     const roleLists = await this.sysRoleService.getRolelistsByIds(answer.roles)
 
     let departments: any[] = []
@@ -229,6 +231,8 @@ export class SysUserService {
 
   async findOneUserAllData(username: string) {
     const answer: any = await this.sysUserModel.findOne({ username, status: 1 }).exec()
+
+    if (!answer) return null
 
     const roleLists = await this.sysRoleService.getRolelistsByIds(answer.roles)
 
