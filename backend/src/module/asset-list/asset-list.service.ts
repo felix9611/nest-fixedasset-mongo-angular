@@ -650,7 +650,7 @@ export class AssetListService {
                 const taxInfo = await this.taxInfoModel.findOne({ taxCode, countryCode: taxCountryCode }).exec()
 
                 if (taxInfo) {
-                    typeId = taxInfo._id.toString()
+                    taxInfofId = taxInfo._id.toString()
                 } else {
                     const createType: any = await this.taxInfoSerivce.create({ 
                         taxCode, 
@@ -664,7 +664,7 @@ export class AssetListService {
                         importRate: 0,
                         remark: ''
                     })
-                    typeId = createType._id.toString()
+                    taxInfofId = createType._id.toString()
                 }
             }
 
