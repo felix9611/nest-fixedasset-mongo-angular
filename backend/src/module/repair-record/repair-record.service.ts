@@ -268,7 +268,7 @@ export class RepairRecordService {
                                 $expr: { $eq: ['$_id', '$$assetIdStr'] }, 
                                 ...assetCode ? { assetCode} : {},
                                 ...typeIds && typeIds.length > 0 ? { typeId: { $in: typeIds }} : {},
-                                ...deptIds && deptIds.length > 0 ? { deptId: { $in: typeIds }} : {},
+                                ...deptIds && deptIds.length > 0 ? { deptId: { $in: deptIds }} : {},
                                 ...placeIds && placeIds.length > 0 ? { placeId: { $in: placeIds }} : {}
                             }
                         },
@@ -341,13 +341,13 @@ export class RepairRecordService {
             }
         ]).exec()
 
-        const counts = total ? total[0].counts : 0
+        const totalCount = total?.[0]?.counts?.[0]?.total ?? 0
 
         return {
-            total: counts[0].total,
+            total: totalCount,
             page,
             limit,
-            totalPages: Math.ceil(counts[0].total / limit),
+            totalPages: Math.ceil(totalCount / limit),
             lists,
         }
     }
