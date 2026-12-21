@@ -17,7 +17,7 @@ export class JobDashboardService {
 
         let userFilter: any = {}
 
-        if (!user.superAdmin || !user.manager) {
+        if (!(user.superAdmin || user.manager)) {
             userFilter = {
                 ...userFilter,
                 $or: [
