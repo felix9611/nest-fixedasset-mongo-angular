@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot } from '@angular/router';
 import { UserStoreService } from './user.service';
 import { findMenuItemByPath } from '../app/component/tool-function';
-import { Observable } from 'rxjs';
+import { firstValueFrom } from 'rxjs';
 import { map, take } from 'rxjs/operators';
 
 @Injectable({
@@ -14,18 +14,18 @@ export class AccessGuard implements CanActivate {
         private router: Router
     ) {}
 
-    canActivate(
+    async canActivate(
         route: ActivatedRouteSnapshot,
         state: RouterStateSnapshot
     ) {
-        if (!this.userStoreService.isAuthenticated()) {
+        if (!await this.userStoreService.isAuthenticated()) {
             this.router.navigate(['/login'])
             return false
         }
 
         const urlPath = route.url[0]?.path || ''
         
-        return this.userStoreService.menuRole$.pipe(
+        return await firstValueFrom(this.userStoreService.menuRole$.pipe(
             take(1), // Only take one
             map((menuData: any) => {
                 const hasAccess = !!findMenuItemByPath(menuData, urlPath);
@@ -34,6 +34,6 @@ export class AccessGuard implements CanActivate {
                 }
                 return hasAccess
             })
-        )
+        ))
     }
 }
