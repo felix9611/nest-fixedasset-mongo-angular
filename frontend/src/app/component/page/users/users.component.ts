@@ -164,7 +164,6 @@ export class UsersComponent {
             avatarBase64: this.avatarUrl ? this.avatarUrl : this.editForm.avatarBase64,
             ...this.editForm
         } : {
-            key: '9@0UtWV:;}m@HkjHyVU=',
             userData: {
                 avatarBase64: this.avatarUrl,
                 ...this.editForm

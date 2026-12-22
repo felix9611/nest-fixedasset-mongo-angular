@@ -23,66 +23,52 @@ export class SysUserService {
   ) {}
 
   async createUser(createUserRequest: CreateUserRequestDto) {
-    const { key, userData } = createUserRequest
+    const { userData } = createUserRequest
 
-    const envKey = process.env.CreateUserKey
-    if (!envKey) {
+    const orConditions: any[] = [{ username: userData.username }]
+    if (userData.email) orConditions.push({ email: userData.email })
+    const checkData = await this.sysUserModel.findOne({ $or: orConditions, status: 1 }).exec()
+
+    if (checkData?.status === 1) {
       return {
-        error: 'Cannot without key!'
+        msg: 'The user already exist! Please check again!'
       }
-    }
-    if (timingSafeCompare(key, envKey)) {
-      const orConditions: any[] = [{ username: userData.username }]
-      if (userData.email) orConditions.push({ email: userData.email })
-      const checkData = await this.sysUserModel.findOne({ $or: orConditions, status: 1 }).exec()
-
-      if (checkData?.status === 1) {
-        return {
-          msg: 'The user already exist! Please check again!'
-        }
-      } else {
-        const preset = process.env.PRESET_PW
-        if (!preset) {
-          return {
-            error: 'PRESET PASSWORD variable is not configured!'
-          }
-        }
-        const hashed = await hashPassword(preset)
-
-        const finalData: any = {
-          username: userData.username,
-          password: hashed,
-          avatarBase64: userData.avatarBase64,
-          email: userData.email,
-          deptIds: userData.deptIds,
-          placeIds: userData.placeIds,
-          roles: userData.roles,
-          status: 1,
-          createdAt: new Date(),
-          updatedAt: new Date(),
-          superAdmin: userData.superAdmin,
-          manager: userData.manager
-        }
-
-        const res = await this.sysUserModel.create(finalData)
-
-        if (!res) {
-          return {
-            error: 'Create failure! Please try again!'
-          }
-        }
-
-        return {
-          message: res._id
-        }
-      }
-
     } else {
+      const preset = process.env.PRESET_PW
+      if (!preset) {
+        return {
+          error: 'PRESET PASSWORD variable is not configured!'
+        }
+      }
+      const hashed = await hashPassword(preset)
+
+      const finalData: any = {
+        username: userData.username,
+        password: hashed,
+        avatarBase64: userData.avatarBase64,
+        email: userData.email,
+        deptIds: userData.deptIds,
+        placeIds: userData.placeIds,
+        roles: userData.roles,
+        status: 1,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        superAdmin: userData.superAdmin,
+        manager: userData.manager
+      }
+
+      const res = await this.sysUserModel.create(finalData)
+
+      if (!res) {
+        return {
+          error: 'Create failure! Please try again!'
+        }
+      }
+
       return {
-        error: 'Key not match! Please contact admin!'
+        message: res._id
       }
     }
-
   }
 
   async updateUser(userData: UpdateUserDto) {
