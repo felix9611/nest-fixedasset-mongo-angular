@@ -39,7 +39,7 @@ import { FilterListApiSmall, ListOption } from '../../components/filter-list-sma
     templateUrl: './dashboard.component.html',
     styleUrl: './dashboard.component.css',
 })
-export class DashboardComponent implements OnInit {
+export class DashboardComponent {
     private rightSubscription: Subscription
     private userRightSubscription: Subscription
     constructor(

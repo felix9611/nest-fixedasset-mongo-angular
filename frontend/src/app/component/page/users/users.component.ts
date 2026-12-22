@@ -54,9 +54,9 @@ export class UsersComponent {
             const answer = findMenuItem(data, 'User', 'users')
             this.userRightInside = {
                 read: answer?.read ?? false,
-                write: answer.write ?? false,
-                update: answer.update ?? false,
-                delete: answer.delete ?? false
+                write: answer?.write ?? false,
+                update: answer?.update ?? false,
+                delete: answer?.delete ?? false
                  // keep default value
             }
         })
