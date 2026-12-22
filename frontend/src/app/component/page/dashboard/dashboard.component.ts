@@ -79,15 +79,15 @@ export class DashboardComponent implements OnInit {
 
     async runSearch() {
         await Promise.all([
-            await this.getByDeptAndDateOfCosts(),
-            await this.getByDeptAndDateOfCount(),
-            await this.getByTypeAndDateOfCount(),
-            await this.getByPlaceAndDateOfCount(),
-            await this.getByPlaceAndDateOfCosts(),
-            await this.getByTypeAndDateOfCosts(),
-            await this.getByPlaceCosts(),
-            await this.getByTypeCosts(),
-            await this.getByDeptCosts(),
+            this.getByDeptAndDateOfCosts(),
+            this.getByDeptAndDateOfCount(),
+            this.getByTypeAndDateOfCount(),
+            this.getByPlaceAndDateOfCount(),
+            this.getByPlaceAndDateOfCosts(),
+            this.getByTypeAndDateOfCosts(),
+            this.getByPlaceCosts(),
+            this.getByTypeCosts(),
+            this.getByDeptCosts(),
 //        await this.getByTotalCost(),
   //      await this.getByTotalCount(),
         ])
