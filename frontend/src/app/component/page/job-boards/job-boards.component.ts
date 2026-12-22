@@ -552,11 +552,15 @@ export class JobBoardsComponent  {
         this.savingMove = true
 
       try {
-          await postApiWithAuth('/tasks/change-status', {
+          const res = await postApiWithAuth('/tasks/change-status', {
             _id: moved._id,
             status,
             sortOrder
           })
+          if (res?.error) {
+            this.failNotify(res.error)
+            return
+          }
           this.loadJobLists()
           this.notify('Updated successfully')
       } catch (error) {
