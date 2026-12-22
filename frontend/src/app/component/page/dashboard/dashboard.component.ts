@@ -73,10 +73,6 @@ export class DashboardComponent implements OnInit {
         read: false
     }
 
-    ngOnInit(): void {
-        this.runSearch()
-    }
-
     async runSearch() {
         await Promise.all([
             this.getByDeptAndDateOfCosts(),
