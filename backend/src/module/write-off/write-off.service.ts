@@ -93,7 +93,7 @@ export class WriteOffService {
 
         const finalFilter: any = {
             status: 1,
-            ...(dateRange && dateRange.length > 0 ? { createdAt: { $gte: dateRange[0], $lte: dateRange[1] } } : {}),
+            ...(dateRange && dateRange.length > 0 ? { createdAt: { $gte: new Date(dateRange[0]), $lte: new Date(dateRange[1]) } } : {}),
             ...(placeIds && placeIds.length > 0 ? { lastPlaceId: { $in: placeIds } } : {})
         }
 
@@ -165,7 +165,7 @@ export class WriteOffService {
 
         const finalFilter: any = {
             status: 1,
-            ...(dateRange && dateRange.length > 0 ? { createdAt: { $gte: dateRange[0], $lte: dateRange[1] } } : {}),
+            ...(dateRange && dateRange.length > 0 ? { createdAt: { $gte: new Date(dateRange[0]), $lte: new Date(dateRange[1]) } } : {}),
             ...(placeIds && placeIds.length > 0 ? { lastPlaceId: { $in: placeIds } } : {})
         }
 
