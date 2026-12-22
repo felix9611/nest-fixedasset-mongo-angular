@@ -1,16 +1,13 @@
 import { Component, HostListener, OnInit } from '@angular/core'
 import { CommonModule } from '@angular/common'
 import { Router, RouterLink, RouterModule } from '@angular/router'
-
 import { MatIconModule } from '@angular/material/icon'
 import { MatButtonModule } from '@angular/material/button'
-import { TooltipModule } from 'primeng/tooltip'
-import path from 'path'
 import { UserStoreService } from '../../../state/user.service'
 
 @Component({
   selector: 'app-menu',
-  imports: [CommonModule, RouterLink, RouterModule, MatIconModule, MatButtonModule, TooltipModule],
+  imports: [CommonModule, RouterLink, RouterModule, MatIconModule, MatButtonModule],
   templateUrl: './menu.component.html',
   styleUrl: './menu.component.css'
 })
