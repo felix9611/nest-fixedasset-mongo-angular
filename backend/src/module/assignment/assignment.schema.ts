@@ -8,10 +8,10 @@ export class Assignment extends BaseSchema {
     @Prop({ type: Types.ObjectId, required: true, ref: 'Departments' })
     deptId!: Types.ObjectId
     
-    @Prop({ type: Types.ObjectId, required: true, ref: 'Sysusers' })
+    @Prop({ type: Types.ObjectId, required: true, ref: 'Sysusers', index: true })
     staffId!: Types.ObjectId
 
-    @Prop({ type: Types.ObjectId, required: true, ref: 'Assetlists' })
+    @Prop({ type: Types.ObjectId, required: true, ref: 'Assetlists', index: true })
     assetId!: Types.ObjectId
 
     @Prop({ type: SchemaTypes.Date})

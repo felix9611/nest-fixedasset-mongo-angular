@@ -6,7 +6,7 @@ export type InvRecordDocument = HydratedDocument<InvRecord>
 export class InvRecord {
     _id!: Types.ObjectId
 
-    @Prop({ type: SchemaTypes.String, required: true, ref: 'AssetList' })
+    @Prop({ type: SchemaTypes.String, required: true, ref: 'AssetList', index: true })
     assetCode!: string
 
     @Prop({ type: Types.ObjectId, ref: 'Location' })
@@ -15,7 +15,7 @@ export class InvRecord {
     @Prop({ type: Types.ObjectId, ref: 'Location' })
     placeTo!: string
 
-    @Prop({ type: SchemaTypes.Date, default: Date.now })
+    @Prop({ type: SchemaTypes.Date, default: Date.now, index: true })
     createdAt!: Date
 }
 

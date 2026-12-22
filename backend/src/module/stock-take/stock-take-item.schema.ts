@@ -7,10 +7,10 @@ export type StockTakeItemDocument = HydratedDocument<StockTakeItem >
 export class StockTakeItem {
     _id!: Types.ObjectId
 
-    @Prop({ type: Types.ObjectId, required: true, ref: 'StockTake' })
+    @Prop({ type: Types.ObjectId, required: true, ref: 'StockTake', index: true })
     stockTakeId!: string
     
-    @Prop({ type: Types.ObjectId, required: true, ref: 'AssetList' })
+    @Prop({ type: Types.ObjectId, required: true, ref: 'AssetList', index: true })
     assetId!: string 
 
     @Prop({ type: SchemaTypes.String, required: true })

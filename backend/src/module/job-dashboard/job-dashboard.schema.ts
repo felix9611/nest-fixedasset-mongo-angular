@@ -6,7 +6,7 @@ export type JobDashboardDocument = HydratedDocument<JobDashboard>
 
 @Schema()
 export class JobDashboard extends BaseSchema {
-    @Prop({ type: SchemaTypes.String, required: true })
+    @Prop({ type: SchemaTypes.String, required: true, index: true })
     number!: string
 
     @Prop({ type: SchemaTypes.String, required: true })
@@ -56,7 +56,7 @@ export class JobDashboard extends BaseSchema {
 }
 
 export const JobDashboardSchema = SchemaFactory.createForClass(JobDashboard)
-
+JobDashboardSchema.index({ status: 1, jobValid: 1, sortOrder: 1 })
 
 export interface CheckList {
     name: string
