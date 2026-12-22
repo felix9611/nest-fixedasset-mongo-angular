@@ -72,6 +72,33 @@ export async function apiFromOutside(method: 'GET' | 'POST' | 'PUT' | 'DELETE', 
   }
 }
 
+export const getApiFromOutside = async (url: string, headers?: any) => {
+    const rawResponse = await fetch(url, {
+        method: 'GET'
+    })
+
+    if (rawResponse.status === 401) {
+        try {
+        return await rawResponse.json()
+        } catch {
+        return { error: 'Unauthorized', statusCode: 401 }
+        }
+    }
+
+    if (rawResponse.status === 204) {
+        return null
+    }
+
+    try {
+        return await rawResponse.json()
+    } catch {
+        return {
+        error: rawResponse.statusText || 'Invalid server response',
+        statusCode: rawResponse.status,
+        }
+    }
+}
+
 export const postApi = (url: string, data: any) => request('POST', url, data)
 export const getApi = (url: string) => request('GET', url)
 export const deleteApi = (url: string) => request('DELETE', url)

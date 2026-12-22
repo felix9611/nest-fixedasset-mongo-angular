@@ -4,7 +4,7 @@ import { Router } from '@angular/router'
 import { NglModule } from 'ng-lightning'
 import { FormsModule } from '@angular/forms'
 import { UserStoreService } from '../../../../state/user.service'
-import { postApi, apiFromOutside } from '../../../../tool/httpRequest-public'
+import { postApi, getApiFromOutside } from '../../../../tool/httpRequest-public'
 import { NzMessageService } from 'ng-zorro-antd/message'
 
 @Component({
@@ -65,7 +65,7 @@ export class LoginComponent implements OnInit{
     }
 
     async getIpAdress() {
-        const res = await apiFromOutside('GET', 'https://geolocation-db.com/json/')
+        const res = await getApiFromOutside('https://geolocation-db.com/json/')
         this.loginForm.ipAddress = res.IPv4
     }
 }
