@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core'
 import { CommonModule } from '@angular/common'
 import { Router } from '@angular/router'
-import { NglModule } from 'ng-lightning'
 import { FormsModule } from '@angular/forms'
 import { UserStoreService } from '../../../../state/user.service'
 import { postApi, getApiFromOutside } from '../../../../tool/httpRequest-public'
@@ -10,7 +9,7 @@ import { NzMessageService } from 'ng-zorro-antd/message'
 @Component({
     // selector: 'app-footer',
     standalone: true,
-    imports: [CommonModule, NglModule, FormsModule],
+    imports: [CommonModule, FormsModule],
     templateUrl: './login.component.html',
     styleUrl: './login.component.scss',
 })
