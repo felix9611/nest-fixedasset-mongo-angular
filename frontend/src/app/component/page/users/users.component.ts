@@ -165,8 +165,8 @@ export class UsersComponent {
             ...this.editForm
         } : {
             userData: {
-                avatarBase64: this.avatarUrl,
-                ...this.editForm
+                ...this.editForm,
+                avatarBase64: this.avatarUrl
             }
         })
 
