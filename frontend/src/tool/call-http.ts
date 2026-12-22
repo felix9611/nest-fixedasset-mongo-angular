@@ -1,4 +1,4 @@
-import { environment } from '../environments/environment.development'
+import { environment } from '../environments/environment'
 const requestHeaders = new Headers()
 const contentType = 'application/json;charset=UTF-8'
 

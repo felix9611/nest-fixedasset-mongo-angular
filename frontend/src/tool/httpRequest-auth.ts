@@ -1,4 +1,4 @@
-import { environment } from "../environments/environment.development"
+import { environment } from "../environments/environment"
 
 const contentType = 'application/json;charset=UTF-8'
 
