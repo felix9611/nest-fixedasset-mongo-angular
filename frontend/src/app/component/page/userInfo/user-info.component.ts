@@ -60,18 +60,25 @@ export class UserInfoComponent implements OnInit {
     }
 
     async submitForm() {
-        if (this.resetPwForm.newPassword === this.resetPwForm.againNewPassword) {
-            const res = await postApiWithAuth('/sys/user/user-self/update-password', {  password: this.resetPwForm.newPassword })
+        const newPassword = typeof this.resetPwForm.newPassword === 'string' ? this.resetPwForm.newPassword.trim() : ''
+        const againNewPassword = typeof this.resetPwForm.againNewPassword === 'string' ? this.resetPwForm.againNewPassword : ''
 
-            if (res.renew === true) {
-                this.message.info(res.message)
-                this.closeResetPWDialog()
-            } else {
-                this.message.error(res.error)
-            }
-            
+        if (!newPassword || againNewPassword.length < 8) {
+            this.message.error('Password must length 8 digits or over!')
         } else {
-            this.message.error('Two passwords are inconsistent!')
+            if (this.resetPwForm.newPassword === this.resetPwForm.againNewPassword) {
+                const res = await postApiWithAuth('/sys/user/user-self/update-password', {  password: newPassword })
+
+                if (res.renew === true) {
+                    this.message.info(res.message)
+                    this.closeResetPWDialog()
+                } else {
+                    this.message.error(res.error)
+                }
+                
+            } else {
+                this.message.error('Two passwords are inconsistent!')
+            }
         }
     }
 
