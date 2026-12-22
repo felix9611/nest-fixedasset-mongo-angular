@@ -219,7 +219,6 @@ export class WriteOffFormComponent implements OnInit {
 
     removeDialog: boolean = false
 
-
     async goToWriteOff() {
         const finalForm = {
             assetId: this.editForm._id,
@@ -257,7 +256,12 @@ export class WriteOffFormComponent implements OnInit {
         const yearGap = event.getFullYear() - oldDate.getFullYear()
         this.editForm.yearNumber = yearGap
 
-        const todayValue = (this.editForm.cost * typeData.depreciationRate) / yearGap
+        let todayValue = 0
+        if (yearGap > 0) {
+            todayValue = (this.editForm.cost * typeData.depreciationRate) / yearGap
+        } else {
+            todayValue = (this.editForm.cost * typeData.depreciationRate)
+        }
         this.editForm.remainingValue = todayValue
     }
 
