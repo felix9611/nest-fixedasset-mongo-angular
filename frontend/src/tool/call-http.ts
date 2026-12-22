@@ -9,7 +9,7 @@ export async function callPostApi(url: string, data: any) {
 
     if (localStorage.getItem('accessToken')) {
         const accessToken = localStorage.getItem('accessToken')
-        requestHeaders.set('Content-Type', accessToken || '')
+        requestHeaders.set('Authorization', accessToken || '')
     }
     const rawResponse = await fetch(finalUrl, {
         method: 'POST',
