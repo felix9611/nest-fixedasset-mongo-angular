@@ -59,10 +59,10 @@ export class AssetListComponent {
             const answer = findMenuItem(data, 'Asset List', 'asset-list')
             this.userRightInside = {
                 read: answer?.read ?? false,
-                write: answer.write ?? false,
-                update: answer.update ?? false,
-                delete: answer.delete ?? false,
-                upload: answer.upload ?? false
+                write: answer?.write ?? false,
+                update: answer?.update ?? false,
+                delete: answer?.delete ?? false,
+                upload: answer?.upload ?? false
                  // keep default value
             }
             this.excelFileSetting.code = answer?.excelFunctionCode ?? ''
@@ -150,7 +150,7 @@ export class AssetListComponent {
 
     qrCodeDialog: boolean = false
     qrCodeString: string = ''
-    qrCodeRandomHtml: string = ''
+    qrCodeDetails: { label: string; value: string }[] = []
 
     openQrCodeDialog(data: any) {
         this.qrCodeDialog = true
@@ -158,19 +158,17 @@ export class AssetListComponent {
         const qrCodeString = `${data.assetCode}|${data.assetName}|${this.dateFormat(data.purchaseDate)}|${data.assettype.typeCode}|${data.assettype.typeName}|${data.location.placeCode}|${data.location.placeName}|${data.department.deptCode}|${data.department.deptName}`
         this.qrCodeString = qrCodeString
 
-        this.qrCodeRandomHtml = `
-            <div class="px-3 text-left grid grid-cols-1">
-                <div><span class="font-bold">Asset Code:</span>${data.assetCode}</div>
-                <div><span class="font-bold">Asset Name:</span> ${data.assetName}</div>
-                <div><span class="font-bold">Purchase Date:</span> ${this.dateFormat(data.purchaseDate)}</div>
-                <div><span class="font-bold">Type Code:</span> ${data.assettype.typeCode}</div>
-                <div><span class="font-bold">Type Name:</span> ${data.assettype.typeName}</div>
-                <div><span class="font-bold">Location Code:</span> ${data.location.placeCode}</div>
-                <div><span class="font-bold">Location Name:</span> ${data.location.placeName}</div>
-                <div><span class="font-bold">Department Code:</span> ${data.department.deptCode}</div>
-                <div><span class="font-bold">Department Code:</span> ${data.department.deptName}</div>
-            </div>
-        `
+        this.qrCodeDetails = [
+            { label: 'Asset Code', value: data.assetCode ?? '' },
+            { label: 'Asset Name', value: data.assetName ?? '' },
+            { label: 'Purchase Date', value: this.dateFormat(data.purchaseDate) },
+            { label: 'Type Code', value: data.assettype?.typeCode ?? '' },
+            { label: 'Type Name', value: data.assettype?.typeName ?? '' },
+            { label: 'Location Code', value: data.location?.placeCode ?? '' },
+            { label: 'Location Name', value: data.location?.placeName ?? '' },
+            { label: 'Department Code', value: data.department?.deptCode ?? '' },
+            { label: 'Department Name', value: data.department?.deptName ?? '' },
+        ]
     }
 
     openQrCodeDialogClose(event: any) {

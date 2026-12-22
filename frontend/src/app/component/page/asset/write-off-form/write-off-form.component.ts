@@ -59,10 +59,10 @@ export class WriteOffFormComponent implements OnInit {
             const answer = findMenuItem(data, 'Asset List', 'asset-lists')
             this.userRightInside = {
                 read: answer?.read ?? false,
-                write: answer.write ?? false,
-                update: answer.update ?? false,
-                delete: answer.delete ?? false,
-                upload: answer.upload ?? false
+                write: answer?.write ?? false,
+                update: answer?.update ?? false,
+                delete: answer?.delete ?? false,
+                upload: answer?.upload ?? false
                  // keep default value
             }
         })
@@ -214,11 +214,10 @@ export class WriteOffFormComponent implements OnInit {
     }
 
     backTo() {
-        this.routeTo.navigate(['/asset-list'])
+        this.routeTo.navigate(['/asset-lists'])
     }
 
     removeDialog: boolean = false
-
 
     async goToWriteOff() {
         const finalForm = {
@@ -257,7 +256,12 @@ export class WriteOffFormComponent implements OnInit {
         const yearGap = event.getFullYear() - oldDate.getFullYear()
         this.editForm.yearNumber = yearGap
 
-        const todayValue = (this.editForm.cost * typeData.depreciationRate) / yearGap
+        let todayValue = 0
+        if (yearGap > 0) {
+            todayValue = (this.editForm.cost * typeData.depreciationRate) / yearGap
+        } else {
+            todayValue = (this.editForm.cost * typeData.depreciationRate)
+        }
         this.editForm.remainingValue = todayValue
     }
 

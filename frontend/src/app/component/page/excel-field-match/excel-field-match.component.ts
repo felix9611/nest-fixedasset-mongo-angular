@@ -42,15 +42,14 @@ export class ExcelFieldMatchComponent {
     ) {
 
         this.userStoreService.menuRole$.subscribe((data: any) => {
-        const answer = findMenuItem(data, 'Excel Field Match', 'excel-field-matchs')
-                            
+            const answer = findMenuItem(data, 'Excel Field Match', 'excel-field-matchs')
+                                
             this.userRightInside = {
-                read: answer.read,
-                write: answer.write,
-                update: answer.update,
-                delete: answer.delete
+                read: answer?.read ?? false,
+                write: answer?.write ?? false,
+                update: answer?.update ?? false,
+                delete: answer?.delete ?? false
             }
-            console.log(this.userRightInside, 'answer')
         })
     }
 

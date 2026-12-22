@@ -25,8 +25,7 @@ import { uploadImgToBase64 } from '../../../../../tool/imageUpload'
 import { FileViewComponent } from '../../../components/file-view-dialog/file-view-dialog.component'
 import { findMenuItem } from '../../../tool-function'
 import { UserStoreService } from '../../../../../state/user.service'
-import { FilterListApiSmall, ListOption } from '../../../components/filter-list-small/filter-list.component'
-import { FilterListApi } from '../../../components/filter-list/filter-list.component'
+import { FilterListApi, ListOption } from '../../../components/filter-list/filter-list.component'
 // import { UploadComponentComponent } from '../../../components/upload-component/upload-component.component'
 
 @Component({
@@ -52,7 +51,6 @@ import { FilterListApi } from '../../../components/filter-list/filter-list.compo
         NzIconModule,
         NzModalModule,
         FileViewComponent,
-        FilterListApiSmall,
         FilterListApi
     ],
     templateUrl: './asset-form.component.html',
@@ -74,10 +72,10 @@ export class AssetFormComponent implements OnInit {
             const answer = findMenuItem(data, 'Asset List', 'asset-lists')
             this.userRightInside = {
                 read: answer?.read ?? false,
-                write: answer.write ?? false,
-                update: answer.update ?? false,
-                delete: answer.delete ?? false,
-                upload: answer.upload ?? false
+                write: answer?.write ?? false,
+                update: answer?.update ?? false,
+                delete: answer?.delete ?? false,
+                upload: answer?.upload ?? false
                  // keep default value
             }
         })
@@ -322,7 +320,7 @@ export class AssetFormComponent implements OnInit {
         body: Record<string, unknown>,
     ): Promise<ListOption[]> => {
         const payload = {
-          ...this.vendorSearchForm,
+          ...this.taxListSearchForm,
           ...body,
         }
     
@@ -416,7 +414,7 @@ export class AssetFormComponent implements OnInit {
 
         switch(event) {
             case true:
-                this.editForm.afterBeforeTax = Number((cost * (1 - taxRate)).toFixed(2))
+                this.editForm.afterBeforeTax = Number((cost / (1 + taxRate)).toFixed(2))
             break
             case false:
                 this.editForm.afterBeforeTax = Number((cost * (1 + taxRate)).toFixed(2))
@@ -433,7 +431,7 @@ export class AssetFormComponent implements OnInit {
         if (!res.error) {
             this.message.info('Data save successfully!')
             timer(2500).subscribe(() => {
-                this.routeTo.navigate(['/asset-list'])
+                this.routeTo.navigate(['/asset-lists'])
             })
         } else {
             this.message.error(res.error)

@@ -54,10 +54,10 @@ export class StockTakeListComponent implements OnInit {
             const answer = findMenuItem(data, 'Stock Take', 'stock-takes')
             this.userRightInside = {
                 read: answer?.read ?? false,
-                write: answer.write ?? false,
-                update: answer.update ?? false,
-                delete: answer.delete ?? false,
-                upload: answer.upload ?? false
+                write: answer?.write ?? false,
+                update: answer?.update ?? false,
+                delete: answer?.delete ?? false,
+                upload: answer?.upload ?? false
                  // keep default value
             }
         })
@@ -186,10 +186,10 @@ export class StockTakeListComponent implements OnInit {
         if (res.finished) {
             this.message.success(res.message)
             this.loadStockTakeLists()
-            this.closeFinishDialog()
+            this.closeCancelDialog()
         } else {
             this.message.error(res.error)
-            this.closeFinishDialog()
+            this.closeCancelDialog()
         }
     }
 

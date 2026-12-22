@@ -15,10 +15,7 @@ import { NzInputNumberModule } from 'ng-zorro-antd/input-number'
 import { UserStoreService } from '../../../../../state/user.service'
 import { findMenuItem } from '../../../tool-function'
 import { Subscription } from 'rxjs'
-import { formatJson, readExcelFile } from '../../../../../tool/excel-helper'
 import { NzUploadModule } from 'ng-zorro-antd/upload'
-import { DownloadExcelTemplateComponent } from '../../../components/download-template-component/download-template-component.component'
-import { UploadDialogComponent } from '../../../components/upload-dialog-component/upload-dialog-component.component'
 import { DownloadExcelDataComponent } from '../../../components/download-excel-component/download-excel-data-component.component'
 
 @Component({
@@ -35,8 +32,6 @@ import { DownloadExcelDataComponent } from '../../../components/download-excel-c
         NzPaginationModule,
         NzInputNumberModule,
         NzUploadModule,
-        DownloadExcelTemplateComponent,
-        UploadDialogComponent,
         DownloadExcelDataComponent
     ],
     templateUrl: './asset-type.component.html',
@@ -52,10 +47,10 @@ export class AssetTypeComponent {
             const answer = findMenuItem(data, 'Asset Type', 'asset-type')
             this.userRightInside = {
                 read: answer?.read ?? false,
-                write: answer.write ?? false,
-                update: answer.update ?? false,
-                delete: answer.delete ?? false,
-                upload: answer.upload ?? false
+                write: answer?.write ?? false,
+                update: answer?.update ?? false,
+                delete: answer?.delete ?? false,
+                upload: answer?.upload ?? false
                  // keep default value
             }
             this.excelFileSetting.code = answer?.excelFunctionCode ?? ''

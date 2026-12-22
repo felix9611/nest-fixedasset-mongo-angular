@@ -51,10 +51,10 @@ export class StaffMemberListComponent implements OnInit {
             const answer = findMenuItem(data, 'Staff Member', 'staff-member')
             this.userRightInside = {
                 read: answer?.read ?? false,
-                write: answer.write ?? false,
-                update: answer.update ?? false,
-                delete: answer.delete ?? false,
-                upload: answer.upload ?? false
+                write: answer?.write ?? false,
+                update: answer?.update ?? false,
+                delete: answer?.delete ?? false,
+                upload: answer?.upload ?? false
                          // keep default value
             }
             // this.excelFileSetting.code = answer?.excelFunctionCode ?? ''
@@ -274,7 +274,7 @@ export class StaffMemberListComponent implements OnInit {
         body: Record<string, unknown>,
     ): Promise<ListOption[]> => {
         const payload = {
-          ...this.placeSearchForm,
+          ...this.userSearchForm,
           ...body,
         }
     

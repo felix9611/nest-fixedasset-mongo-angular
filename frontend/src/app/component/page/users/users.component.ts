@@ -54,9 +54,9 @@ export class UsersComponent {
             const answer = findMenuItem(data, 'User', 'users')
             this.userRightInside = {
                 read: answer?.read ?? false,
-                write: answer.write ?? false,
-                update: answer.update ?? false,
-                delete: answer.delete ?? false
+                write: answer?.write ?? false,
+                update: answer?.update ?? false,
+                delete: answer?.delete ?? false
                  // keep default value
             }
         })
@@ -161,13 +161,12 @@ export class UsersComponent {
         const url = this.editForm._id === '' ? '/sys/user/create-user' : `/sys/user/update-uesr`
 
         const res = await postApiWithAuth(url, this.editForm._id? {
+            ...this.editForm,
             avatarBase64: this.avatarUrl ? this.avatarUrl : this.editForm.avatarBase64,
-            ...this.editForm
         } : {
-            key: '9@0UtWV:;}m@HkjHyVU=',
             userData: {
-                avatarBase64: this.avatarUrl,
-                ...this.editForm
+                ...this.editForm,
+                avatarBase64: this.avatarUrl ? this.avatarUrl : this.editForm.avatarBase64,
             }
         })
 

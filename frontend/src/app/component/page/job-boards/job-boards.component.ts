@@ -54,7 +54,7 @@ export class JobBoardsComponent  {
   columns = [
     { id: 1, name: 'To Do List', en: 'To do', color: '#8b91a1', key: 'toDoList' },
     { id: 2, name: 'In Progress', en: 'In progress', color: '#6c5ce7', key: 'inProgressList' },
-    { id: 3, name: 'Pending Review', en: 'Pending review', color: '#e5a345', key: 'inReviewList' },
+    { id: 3, name: 'Pending Review', en: 'Pending review', color: '#e5a345', key: 'pendingReviewList' },
     { id: 4, name: 'In Review', en: 'In review', color: '#ff5e00', key: 'inReviewList' },
     { id: 5, name: 'Completed', en: 'Done', color: '#39a982', key: 'completedList' },
   ]
@@ -427,16 +427,16 @@ export class JobBoardsComponent  {
 
   async open(jobId?: string, job?: Job) {
     if (jobId) {
-      this.selected = await getApiWithAuth(`/tasks/get-one/${jobId}`);
-     // this.tagText =  job.tags.join(', ');
-    //  this.labelText = job.labels.join(', ');
+      this.selected = await getApiWithAuth(`/tasks/get-one/${jobId}`)
+      // this.tagText =  job.tags.join(', ')
+      // this.labelText = job.labels.join(', ')
     } else if (job) {
-       this.selected = structuredClone(job);
+       this.selected = structuredClone(job)
     }
-    this.tab = 'details';
-    this.error = '';
-    this.comment = '';
-    this.checklist = '';
+    this.tab = 'details'
+    this.error = ''
+    this.comment = ''
+    this.checklist = ''
   }
 
   create(status = 1) {
@@ -523,7 +523,7 @@ export class JobBoardsComponent  {
       const previous = target[event.currentIndex - 1];
       const next = target[event.currentIndex + 1];
 
-      if (!(this.yourUserData.superAdmin || this.yourUserData.manager) && (status > 3 || target[0].status === 4 || target[0].status === 5)) {
+      if (!(this.yourUserData.superAdmin || this.yourUserData.manager) && (status > 3 || moved.status > 3)) {
         this.failNotify('You are not allowed to move this task')
       } else {
         let sortOrder: number;
@@ -552,11 +552,15 @@ export class JobBoardsComponent  {
         this.savingMove = true
 
       try {
-          await postApiWithAuth('/tasks/change-status', {
+          const res = await postApiWithAuth('/tasks/change-status', {
             _id: moved._id,
             status,
             sortOrder
           })
+          if (res?.error) {
+            this.failNotify(res.error)
+            return
+          }
           this.loadJobLists()
           this.notify('Updated successfully')
       } catch (error) {
