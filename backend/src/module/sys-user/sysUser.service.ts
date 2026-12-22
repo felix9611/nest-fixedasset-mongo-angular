@@ -266,7 +266,7 @@ export class SysUserService {
     }
   }
 
-  async listUser(request: ListUserRequestDto) {
+  async listUser(request: ListUserRequestDto, admin: boolean) {
     const { page, limit, username, roleIds, deptIds, email } = request
 
     const skip = (page - 1) * limit
@@ -292,9 +292,17 @@ export class SysUserService {
       },
       { $unwind: { path: '$department', preserveNullAndEmptyArrays: true } },
       { 
-        $project: { 
-          password: 0
-        } 
+        ... admin ? {
+          $project: { 
+            password: 0
+          } 
+        } : {
+          $project: { 
+            _id: 1,
+            username: 1,
+            avatarBase64: 1
+          } 
+        }
       },
       { $skip: skip },
       { $limit: limit },

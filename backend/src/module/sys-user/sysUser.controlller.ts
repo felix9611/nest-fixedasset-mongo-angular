@@ -113,9 +113,9 @@ export class SysUserController {
     @Post('list')
     async listPage(@Body() requestBody: ListUserRequestDto, @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === true) {
-            return await this.userService.listUser(requestBody)
+            return await this.userService.listUser(requestBody, true)
         } else {
-            throw new HttpException({ message: 'Access denied' }, HttpStatus.FORBIDDEN)
+            return await this.userService.listUser(requestBody, false)
         }
     }
 }
