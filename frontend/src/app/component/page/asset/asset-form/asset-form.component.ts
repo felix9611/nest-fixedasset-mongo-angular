@@ -414,7 +414,7 @@ export class AssetFormComponent implements OnInit {
 
         switch(event) {
             case true:
-                this.editForm.afterBeforeTax = Number((cost * (1 - taxRate)).toFixed(2))
+                this.editForm.afterBeforeTax = Number((cost / (1 + taxRate)).toFixed(2))
             break
             case false:
                 this.editForm.afterBeforeTax = Number((cost * (1 + taxRate)).toFixed(2))
