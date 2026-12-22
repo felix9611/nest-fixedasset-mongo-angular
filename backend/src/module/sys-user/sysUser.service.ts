@@ -1,5 +1,5 @@
 
-import { Injectable } from '@nestjs/common'
+import { HttpException, HttpStatus, Injectable } from '@nestjs/common'
 import { SysUser } from './sysUser.schame'
 import { Model } from 'mongoose'
 import { InjectModel } from '@nestjs/mongoose'
@@ -79,10 +79,13 @@ export class SysUserService {
         msg: 'This user has been invalidated! Please contact admin!'
       }
     } else {
-      return await this.sysUserModel.updateOne({ _id: userData._id, status: 1 }, {
+      const res = await this.sysUserModel.updateOne({ _id: userData._id, status: 1 }, {
         ...userData,
         updatedAt: new Date()
       }).exec()
+      
+      if (!res) throw new HttpException({ message: 'Access denied' }, HttpStatus.BAD_REQUEST)
+      return res
     }
   }
 
