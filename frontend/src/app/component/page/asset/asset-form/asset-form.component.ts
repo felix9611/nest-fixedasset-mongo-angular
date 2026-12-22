@@ -320,7 +320,7 @@ export class AssetFormComponent implements OnInit {
         body: Record<string, unknown>,
     ): Promise<ListOption[]> => {
         const payload = {
-          ...this.vendorSearchForm,
+          ...this.taxListSearchForm,
           ...body,
         }
     

@@ -274,7 +274,7 @@ export class StaffMemberListComponent implements OnInit {
         body: Record<string, unknown>,
     ): Promise<ListOption[]> => {
         const payload = {
-          ...this.placeSearchForm,
+          ...this.userSearchForm,
           ...body,
         }
     
