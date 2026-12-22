@@ -73,7 +73,7 @@ export class UserInfoComponent implements OnInit {
                     this.message.info(res.message)
                     this.closeResetPWDialog()
                 } else {
-                    this.message.error(res.error)
+                    this.message.error(res.error || res.message)
                 }
                 
             } else {
