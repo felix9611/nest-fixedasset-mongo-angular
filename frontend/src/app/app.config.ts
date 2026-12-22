@@ -15,7 +15,6 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }), 
     provideRouter(routes, withComponentInputBinding()), 
     provideClientHydration(withEventReplay()),
-    provideAnimationsAsync(),
     provideNzI18n(en_US), importProvidersFrom(FormsModule), provideAnimationsAsync(), provideHttpClient()
    // StoreModule.forRoot({
    //   promotion: promotionStateoReducer
