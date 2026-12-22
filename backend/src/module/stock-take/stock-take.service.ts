@@ -243,7 +243,7 @@ export class StockTakeService {
             { $limit: limit },
         ]).exec()
 
-        const total = await this.stockTakeItemModel.find(finalFilter).countDocuments().exec()
+        const total = await this.stockTakeModel.find(finalFilter).countDocuments().exec()
     
         return {
             total,
@@ -252,13 +252,9 @@ export class StockTakeService {
             totalPages: Math.ceil(total / limit),
             lists,
         }
-    
     }
 
-
     //// stcok take item //////
-
-
     async stockTakeItemSubmit(data: StockTakeItemDtoSubmit) {
 
         const finalData = {
