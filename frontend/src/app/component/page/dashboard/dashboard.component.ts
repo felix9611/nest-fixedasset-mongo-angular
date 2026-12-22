@@ -55,59 +55,42 @@ export class DashboardComponent implements OnInit {
         })
 
         this.userRightSubscription = this.userStoreService.user$.subscribe((data: any) => {
-            if (!(data.superAdmin || data.admin)) {
-                this.globalFilter.deptIds = data.deptIds
-                this.globalFilter.placeIds = data.placeIds
-                this.getByDeptAndDateOfCosts()
-                this.getByDeptAndDateOfCount()
-                this.getByTypeAndDateOfCosts()
-                this.getByTypeAndDateOfCount()
-                this.getByPlaceAndDateOfCount()
-                this.getByPlaceAndDateOfCosts()
-                this.getByPlaceCosts()
-                this.getByTypeCosts()
-                this.getByDeptCosts()
+            if (!data?._id) return
+            if (!(data.superAdmin || data.manager)) {
+                this.globalFilter.deptIds = data.deptIds ?? []
+                this.globalFilter.placeIds = data.placeIds ?? []
             }
+            this.runSearch()
         })
     }
 
     ngOnDestroy() {
-        if (this.userStoreService.menuRole$) {
-            this.rightSubscription.unsubscribe()
-        }
+        this.rightSubscription?.unsubscribe()
+        this.userRightSubscription?.unsubscribe()
     }
-
 
     userRightInside = {
         read: false
     }
 
     ngOnInit(): void {
-        this.getByDeptAndDateOfCosts()
-        this.getByDeptAndDateOfCount()
-        this.getByTypeAndDateOfCosts()
-        this.getByTypeAndDateOfCount()
-        this.getByPlaceAndDateOfCount()
-        this.getByPlaceAndDateOfCosts()
-        this.getByPlaceCosts()
-        this.getByTypeCosts()
-        this.getByDeptCosts()
-        
+        this.runSearch()
     }
 
     async runSearch() {
-        await this.getByDeptAndDateOfCosts()
-        await this.getByDeptAndDateOfCount()
-        
-        await this.getByTypeAndDateOfCount()
-        await this.getByPlaceAndDateOfCount()
-        await this.getByPlaceAndDateOfCosts()
-        await this.getByTypeAndDateOfCosts()
-        await this.getByPlaceCosts()
-        await this.getByTypeCosts()
-        await this.getByDeptCosts()
-//        await this.getByTotalCost()
-  //      await this.getByTotalCount()
+        await Promise.all([
+            await this.getByDeptAndDateOfCosts(),
+            await this.getByDeptAndDateOfCount(),
+            await this.getByTypeAndDateOfCount(),
+            await this.getByPlaceAndDateOfCount(),
+            await this.getByPlaceAndDateOfCosts(),
+            await this.getByTypeAndDateOfCosts(),
+            await this.getByPlaceCosts(),
+            await this.getByTypeCosts(),
+            await this.getByDeptCosts(),
+//        await this.getByTotalCost(),
+  //      await this.getByTotalCount(),
+        ])
     }
 
     globalFilter: DashboardReqFilterDto = {
