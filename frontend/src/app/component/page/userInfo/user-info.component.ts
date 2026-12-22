@@ -45,9 +45,7 @@ export class UserInfoComponent implements OnInit {
 
     ngOnInit() {
         this.userService.user$.subscribe(user => {
-            console.log(user)
             this.userInfo = user
-            
         })
     } 
 
