@@ -431,7 +431,7 @@ export class AssetFormComponent implements OnInit {
         if (!res.error) {
             this.message.info('Data save successfully!')
             timer(2500).subscribe(() => {
-                this.routeTo.navigate(['/asset-list'])
+                this.routeTo.navigate(['/asset-listss'])
             })
         } else {
             this.message.error(res.error)

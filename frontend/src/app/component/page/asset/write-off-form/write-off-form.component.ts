@@ -214,7 +214,7 @@ export class WriteOffFormComponent implements OnInit {
     }
 
     backTo() {
-        this.routeTo.navigate(['/asset-list'])
+        this.routeTo.navigate(['/asset-lists'])
     }
 
     removeDialog: boolean = false
