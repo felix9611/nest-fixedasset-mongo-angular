@@ -50,13 +50,8 @@ export class UserStoreService {
 
     async isAuthenticated(): Promise<boolean> {
         const token = this.getAccessToken()
-        const check = await this.verifyToken()
-        if (check) {
-            return !!token // Returns true if token exists
-        } else {
-            this.router.navigate(['/login'])
-            return false
-        }
+        if (!token) return false
+        return await this.verifyToken()
     }
 
     setAccessToken(token: string): void {
@@ -114,10 +109,10 @@ export class UserStoreService {
     }
 
     async verifyToken(): Promise<boolean> {
-        const result: { status: boolean } = await getApiWithAuth('/auth/verify-token')
-        if (result.status) {
-            return true
-        } else {
+        try {
+            const result: { status?: boolean } = await getApiWithAuth('/auth/verify-token')
+            return result?.status === true
+        } catch {
             return false
         }
     }
