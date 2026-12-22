@@ -6,7 +6,7 @@ import { AssetListFile } from './asset-list-file.schame'
 export type AssetListDocument = HydratedDocument<AssetList>
 @Schema()
 export class AssetList extends BaseSchema {
-    @Prop({ type: SchemaTypes.String, required: true})
+    @Prop({ type: SchemaTypes.String, required: true, index: true })
     assetCode!: string
 
     @Prop({ type: SchemaTypes.String, required: true})
@@ -110,3 +110,5 @@ export class AssetList extends BaseSchema {
 }
 
 export const AssetListSchema = SchemaFactory.createForClass(AssetList)
+AssetListSchema.index({ status: 1, deptId: 1, placeId: 1 })
+AssetListSchema.index({ status: 1, purchaseDate: -1 })

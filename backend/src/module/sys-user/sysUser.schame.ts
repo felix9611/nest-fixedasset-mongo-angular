@@ -6,7 +6,7 @@ import { BaseSchema } from '../base/baseSchema'
 export type SysUserDocument = HydratedDocument<SysUser>
 @Schema()
 export class SysUser extends BaseSchema {
-    @Prop({ type: SchemaTypes.String, required: true })
+    @Prop({ type: SchemaTypes.String, required: true, index: true })
     username!: string
 
     @Prop({ type: SchemaTypes.String, required: true })

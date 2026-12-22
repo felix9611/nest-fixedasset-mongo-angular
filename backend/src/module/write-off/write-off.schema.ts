@@ -6,7 +6,7 @@ import { BaseSchema } from '../base/baseSchema'
 export type WriteOffDocument = HydratedDocument<WriteOff>
 @Schema()
 export class WriteOff extends BaseSchema {
-    @Prop({ type: Types.ObjectId, required: true, ref: 'AssetList' })
+    @Prop({ type: Types.ObjectId, required: true, ref: 'AssetList', index: true })
     assetId!: string
 
     @Prop({ type: Types.ObjectId, required: true, ref: 'Location' })

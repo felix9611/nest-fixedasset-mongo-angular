@@ -11,7 +11,7 @@ export class Budget extends BaseSchema {
     @Prop({ type: Types.ObjectId, required: true, ref: 'Location' })
     placeId!: Types.ObjectId
 
-    @Prop({ type: SchemaTypes.String, required: true })
+    @Prop({ type: SchemaTypes.String, required: true, index: true })
     budgetNo!: string
 
     @Prop({ type: SchemaTypes.String, required: true })

@@ -5,7 +5,7 @@ import { BaseSchema } from '../base/baseSchema'
 export type RepairRecordDocument = HydratedDocument<RepairRecord>
 @Schema()
 export class RepairRecord extends BaseSchema {
-    @Prop({ type: Types.ObjectId, required: true })
+    @Prop({ type: Types.ObjectId, required: true, index: true })
     assetId!: Types.ObjectId
 
     @Prop({ type: SchemaTypes.String, required: true })

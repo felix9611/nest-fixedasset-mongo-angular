@@ -14,7 +14,7 @@ export class StaffMember extends BaseSchema {
     @Prop({ type: Types.ObjectId, required: true, ref: 'Sysuser' })
     sysUserId!: Types.ObjectId
 
-    @Prop({ type: SchemaTypes.String, required: true })
+    @Prop({ type: SchemaTypes.String, required: true, index: true })
     staffNumber!: string
 
     @Prop({ type: SchemaTypes.String, required: true })
