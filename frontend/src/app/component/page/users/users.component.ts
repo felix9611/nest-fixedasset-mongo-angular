@@ -161,12 +161,12 @@ export class UsersComponent {
         const url = this.editForm._id === '' ? '/sys/user/create-user' : `/sys/user/update-uesr`
 
         const res = await postApiWithAuth(url, this.editForm._id? {
+            ...this.editForm,
             avatarBase64: this.avatarUrl ? this.avatarUrl : this.editForm.avatarBase64,
-            ...this.editForm
         } : {
             userData: {
                 ...this.editForm,
-                avatarBase64: this.avatarUrl
+                avatarBase64: this.avatarUrl ? this.avatarUrl : this.editForm.avatarBase64,
             }
         })
 
