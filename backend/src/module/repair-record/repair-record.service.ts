@@ -117,8 +117,6 @@ export class RepairRecordService {
                 error: 'This record has been voided! Please contact admin!'
             }
         }
-
-        
     }
 
     async invalidate(_id: string) {
@@ -168,7 +166,7 @@ export class RepairRecordService {
                     error: 'Ooops! Something went wrong! Please try again!'
                 }
             }
-         }
+        }
     }
 
     async listWithFilter(query: ListRepairRecordDto) {
@@ -176,7 +174,7 @@ export class RepairRecordService {
 
         const finalFilter = {
             status: 1,
-            ... dateRange && dateRange.length > 0 ? { createdAt: { $gte: dateRange[0], $lte: dateRange[1]} } : {},
+            ... dateRange && dateRange.length > 0 ? { createdAt: { $gte: new Date(dateRange[0]), $lte: new Date(dateRange[1])} } : {},
         }
 
         const lists = await this.repairRecordModel.aggregate([
@@ -250,7 +248,7 @@ export class RepairRecordService {
 
         const finalFilter = {
             status: 1,
-            ... dateRange && dateRange.length > 0 ? { createdAt: { $gte: dateRange[0], $lte: dateRange[1]} } : {}
+            ... dateRange && dateRange.length > 0 ? { createdAt: { $gte: new Date(dateRange[0]), $lte: new Date(dateRange[1])} } : {},
         }
 
         const lists = await this.repairRecordModel.aggregate([

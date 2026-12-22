@@ -36,7 +36,7 @@ export class InvRecordService {
         const { assetCode, dateRange } = query
 
         const finalFilter: any = {
-            ... dateRange && dateRange.length > 0 ? { createdAt: { $gte: dateRange[0], $lte: dateRange[1] } } : {},
+            ... dateRange && dateRange.length > 0 ? { createdAt: { $gte: new Date(dateRange[0]), $lte: new Date(dateRange[1]) } } : {},
             ... assetCode? { assetCode } : {}
         }
 
@@ -96,7 +96,7 @@ export class InvRecordService {
         const skip = (page - 1) * limit
 
         const finalFilter: any = {
-            ... dateRange && dateRange.length > 0 ? { createdAt: { $gte: dateRange[0], $lte: dateRange[1] } } : {},
+            ... dateRange && dateRange.length > 0 ? { createdAt: { $gte: new Date(dateRange[0]), $lte: new Date(dateRange[1]) } } : {},
             ... assetCode? { assetCode } : {}
         }
 
