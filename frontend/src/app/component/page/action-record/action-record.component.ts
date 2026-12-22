@@ -30,7 +30,7 @@ export class ActionRecordComponent {
         this.rightSubscription = this.userStoreService.menuRole$.subscribe((data: any) => {
             const answer = findMenuItem(data, 'Action Log', 'action-record')
             this.userRightInside = {
-                read: answer.read ?? false // keep default value
+                read: answer?.read ?? false // keep default value
             }
         })
     }
