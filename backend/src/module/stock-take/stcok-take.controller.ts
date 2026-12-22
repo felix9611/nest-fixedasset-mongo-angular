@@ -19,7 +19,7 @@ export class StockTakeController {
     async getOneById(@Param('id') id: string, @Req() { user }: { user: JwtPayload }) {
         const data = await this.stockTakeService.getOneStockTake(id)
         if (user.superAdmin === false) {
-            if (!data.actionPlaceId || !user.placeIds.includes(data.actionPlaceId)) {
+            if (!data.actionPlaceId || !user.placeIds.includes(data.actionPlaceId.toString())) {
                 throw new HttpException({ message: 'Location access denied' }, HttpStatus.FORBIDDEN)
             } else {
                 return data
