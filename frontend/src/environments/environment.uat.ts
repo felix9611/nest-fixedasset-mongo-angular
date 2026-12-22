@@ -1,4 +1,4 @@
 export const environment = {
     production: true,
-    apiUrl: 'http://localhost:7350'
+    apiUrl: process.env["API_URL"]
 }
