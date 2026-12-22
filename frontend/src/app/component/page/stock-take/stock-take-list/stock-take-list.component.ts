@@ -186,10 +186,10 @@ export class StockTakeListComponent implements OnInit {
         if (res.finished) {
             this.message.success(res.message)
             this.loadStockTakeLists()
-            this.closeFinishDialog()
+            this.closeCancelDialog()
         } else {
             this.message.error(res.error)
-            this.closeFinishDialog()
+            this.closeCancelDialog()
         }
     }
 
