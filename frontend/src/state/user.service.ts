@@ -131,8 +131,6 @@ export class UserStoreService {
             return
         }
         const data = await postApiWithAuth('/sys/menu/user/tree-menu', { ids: menuIds })
-        
-        if (!data) return
 
         this.setMenu(Array.isArray(data) ? data : [])
     }
@@ -144,8 +142,6 @@ export class UserStoreService {
             return
         }
         const data = await postApiWithAuth('/sys/role/list-permission', { roleIds: user.roles })
-
-        if (!data) return
 
         this.setMenuRole(Array.isArray(data) ? data : [])
     }

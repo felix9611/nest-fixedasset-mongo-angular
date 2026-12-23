@@ -51,8 +51,6 @@ export class LoginComponent implements OnInit{
         } else if (!res.accessToken) {
             this.message.error(res.message)
         }
-        
-       
     }
 
     cleanForm() {
