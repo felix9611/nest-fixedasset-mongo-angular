@@ -37,7 +37,7 @@ export class LoginComponent implements OnInit{
 
         const res = await postApi('/auth/login', this.loginForm)
 
-        if (res.accessToken) {
+        if (res?.accessToken) {
             this.userStoreService.setAccessToken(res.accessToken)
             const checkpoint = await this.userStoreService.isAuthenticated()
             if (checkpoint) {
@@ -51,8 +51,6 @@ export class LoginComponent implements OnInit{
         } else if (!res.accessToken) {
             this.message.error(res.message)
         }
-        
-       
     }
 
     cleanForm() {
