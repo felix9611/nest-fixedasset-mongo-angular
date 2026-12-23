@@ -74,12 +74,12 @@ export class UserInfoComponent implements OnInit {
         } else {
             const res = await postApiWithAuth('/sys/user/user-self/update-password', {  password: newPassword })
 
-            if (res.renew === true) {
+            if (res?.renew === true) {
                 this.message.info(res.message)
                 this.closeResetPWDialog()
             } else {
-                this.message.error(res.error || res.message)
-            }  
+                this.message.error(res?.error || res?.message || 'Update failed')
+            }   
         }
     }
 
