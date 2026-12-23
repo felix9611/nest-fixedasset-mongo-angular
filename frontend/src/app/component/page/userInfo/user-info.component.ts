@@ -51,11 +51,7 @@ export class UserInfoComponent implements OnInit {
             .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe(user => {
                 this.userInfo = user
-        })
-    } 
-
-    ngOnDestroy() {
-        this.userService.user$.
+            })
     }
 
     openResetPWDialog() {
