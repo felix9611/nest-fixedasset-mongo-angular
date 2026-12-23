@@ -1,9 +1,10 @@
-import { Component, HostListener, OnInit } from '@angular/core'
+import { Component, DestroyRef, HostListener, inject, OnInit } from '@angular/core'
 import { CommonModule } from '@angular/common'
 import { Router, RouterLink, RouterModule } from '@angular/router'
 import { MatIconModule } from '@angular/material/icon'
 import { MatButtonModule } from '@angular/material/button'
 import { UserStoreService } from '../../../state/user.service'
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 
 @Component({
   selector: 'app-menu',
@@ -12,6 +13,7 @@ import { UserStoreService } from '../../../state/user.service'
   styleUrl: './menu.component.css'
 })
 export class MenuComponent implements OnInit{
+    private destroyRef = inject(DestroyRef)
     constructor(private router: Router, private userService: UserStoreService) {
      //   let currentRoute = this.router.url.split('?')[0]
 
@@ -33,8 +35,10 @@ export class MenuComponent implements OnInit{
 
 
     ngOnInit() {
-        this.userService.menu$.subscribe(menuItems => {
-            this.menuItems = menuItems
+        this.userService.menu$
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe(menuItems => {
+                this.menuItems = menuItems
         })
     }
 
@@ -43,7 +47,6 @@ export class MenuComponent implements OnInit{
     activeParent: any = null
     activeChild: any = null
     expandedMenus: any[] = []
-
 
     toggleMenu(item: any) {
         if (this.expandedMenus.includes(item)) {
