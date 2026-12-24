@@ -423,7 +423,7 @@ export class AssetListService {
             { $limit: limit }, 
         ]).exec()
 
-        const total = await this.assetListModel.find(filters).countDocuments().exec()
+        const total = await this.assetListModel.countDocuments(filters).exec()
 
         return {
             total,

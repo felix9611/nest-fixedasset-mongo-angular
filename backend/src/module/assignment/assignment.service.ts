@@ -218,7 +218,7 @@ export class AssignmentService {
             { $limit: limit }, 
         ]).exec()
 
-        const total = await this.assignmentModel.find(filters).countDocuments().exec()
+        const total = await this.assignmentModel.countDocuments(filters).exec()
 
         return {
             total,

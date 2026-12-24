@@ -240,7 +240,7 @@ export class TaxInformationService {
             .skip(skip)
             .limit(limit)
             .exec()
-        const total = await this.taxInformationModel.find(filters).countDocuments().exec()
+        const total = await this.taxInformationModel.countDocuments(filters).exec()
 
         return {
             total,

@@ -252,7 +252,7 @@ export class BudgetService {
                 { $unwind: { path: '$department', preserveNullAndEmptyArrays: false } } // Avoids errors if no match
               ]).skip(skip)
               .limit(limit).exec()
-            const total = await this.budgetModel.find(filters).countDocuments().exec()
+            const total = await this.budgetModel.countDocuments(filters).exec()
     
             return {
                 total,
