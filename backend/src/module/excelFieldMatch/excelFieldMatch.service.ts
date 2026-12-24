@@ -58,7 +58,7 @@ export class ExcelFieldMatchService {
         } else {
                 await this.excelFieldMatchModel.updateOne({ _id}, {
                     status: 0,
-                    updatedAt: new Date()
+                    updateAt: new Date()
                 }).exec()
         
                 await this.actionRecordService.saveRecord({
@@ -68,14 +68,14 @@ export class ExcelFieldMatchService {
                     actionData: {
                         _id,
                         status: 0,
-                        updatedAt: new Date()
+                        updateAt: new Date()
                     },
                     actionSuccess: 'Success',
                     createdAt: new Date()
                 })
 
                 return {
-                  message: 'Void successfully!'
+                    message: 'Invalidate successfully!'
                 }
 
         }
@@ -160,10 +160,9 @@ export class ExcelFieldMatchService {
             })
 
             return {
-                message: 'This record has been voided! Please contact admin!'
+               error: 'This record has been voided! Please contact admin!'
             }
         }
-
     }
 
     async listAndPage(req: ExcelFieldMatchListRequestDto) {
@@ -173,10 +172,10 @@ export class ExcelFieldMatchService {
 
         const filters = {
             ... name ? { $or: [
-                { funcationCode: { $regex: name, $options: 'i'} },
-                { funcationName: { $regex: name, $options: 'i'} }
+                { functionCode: { $regex: name, $options: 'i'} },
+                { functionName: { $regex: name, $options: 'i'} }
             ] } : {},
-            ...type ? { funcationType: type } : {},
+            ...type ? { functionType: type } : {},
             status: 1
         }
 
