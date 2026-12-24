@@ -201,39 +201,37 @@ export class TaxInformationService {
         }).exec()
     }
 
+    filterMaker(nameCode?: string, tax?: string) {
+        const andList: any[] = []
+        if (nameCode) {
+            andList.push({
+                $or: [
+                    { nationCode: { $regex: nameCode, $options: 'i' } },
+                    { nationName: { $regex: nameCode, $options: 'i' } },
+                    { countryCode: { $regex: nameCode, $options: 'i' } },
+                    { countryName: { $regex: nameCode, $options: 'i' } },
+                ]
+            })
+        }
+        if (tax) {
+            andList.push({
+                $or: [
+                    { taxCode: { $regex: tax, $options: 'i' } },
+                    { taxName: { $regex: tax, $options: 'i' } },
+                ]
+            })
+        }
+        return {
+            ...(andList.length ? { $and: andList } : {}),
+            status: 1
+        }
+    }
+
     async listTaxInfoBySearch(req: TaxInformationListSearchDto) {
         const { nameCode, tax, page, limit } = req
         const skip = (page - 1) * limit
 
-        const filters: any = {
-            ...nameCode? {
-                $or: [
-                    {
-                        nationCode: { $regex: nameCode, $options: 'i' }
-                    },
-                    {
-                        nationName: { $regex: nameCode, $options: 'i' }
-                    },
-                    {
-                        countryCode: { $regex: nameCode, $options: 'i' }
-                    },
-                    {
-                        countryName: { $regex: nameCode, $options: 'i' }
-                    }
-                ]
-            } : {},
-            ...tax ? {
-                $or: [
-                    {
-                        taxCode: { $regex: tax, $options: 'i' }        
-                    },
-                    {
-                        taxName: { $regex: tax, $options: 'i' }
-                    }
-                ]
-            } : {},
-            status: 1
-        }
+        const filters: any = this.filterMaker(nameCode, tax)
 
         const lists: TaxInformation[] = await this.taxInformationModel
             .find(filters)
@@ -255,31 +253,7 @@ export class TaxInformationService {
     async listTaxInfoBySearchWithoutPage(req: TaxInformationListSearchDto) {
         const { nameCode, tax } = req
 
-        const filters: any = {
-            ...nameCode? {
-                $or: [
-                    {
-                        nationCode: { $regex: nameCode, $options: 'i' }
-                    },
-                    {
-                        nationName: { $regex: nameCode, $options: 'i' }
-                    },
-                    {
-                        countryCode: { $regex: nameCode, $options: 'i' }
-                    },
-                    {
-                        countryName: { $regex: nameCode, $options: 'i' }
-                    },
-                    {
-                        taxCode: { $regex: nameCode, $options: 'i' }
-                    },
-                    {
-                        taxName: { $regex: nameCode, $options: 'i' }
-                    }
-                ]
-            } : {},
-            status: 1
-        }
+        const filters: any = this.filterMaker(nameCode, tax)
 
         const lists: TaxInformation[] = await this.taxInformationModel
             .find(filters)
