@@ -1,6 +1,6 @@
-import { Body, Controller, Get, HttpException, HttpStatus, Param, Post, Req } from '@nestjs/common'
+import { Body, Controller, Delete, Get, HttpException, HttpStatus, Param, Post, Req } from '@nestjs/common'
 import { TaxInformationService } from './tax-information.service'
-import { UpdateDtoTaxInformation, TaxInformationListSearchDto, TaxInformationImportDto, TaxInformationBody, TaxInformationCreateBody, TaxInformationUpdateBody, TaxInformationListQuery, TaxInformationListQueryRes } from './tax-information.dto'
+import { UpdateDtoTaxInformation, TaxInformationListSearchDto, TaxInformationImportDto, TaxInformationBody, TaxInformationCreateBody, TaxInformationUpdateBody, TaxInformationListQuery, TaxInformationListQueryRes, TaxInfoForSalePoint } from './tax-information.dto'
 import { ReturnMsg } from 'src/tool/open-api-body'
 import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger'
 import { TaxInformation } from './tax-information.schame'
@@ -19,7 +19,7 @@ export class TaxInformationController {
     if (user.superAdmin === true) {
       return this.taxInformationService.create(createData)
     } else {
-      throw new HttpException({message: 'Access denied'}, HttpStatus.FORBIDDEN)
+      throw new HttpException({error: 'Access denied'}, HttpStatus.FORBIDDEN)
     }
   }
 
@@ -31,7 +31,7 @@ export class TaxInformationController {
     if (user.superAdmin === true) {
       return this.taxInformationService.update(createData)
     } else {
-      throw new HttpException({message: 'Access denied'}, HttpStatus.FORBIDDEN)
+      throw new HttpException({error: 'Access denied'}, HttpStatus.FORBIDDEN)
     }
   }
 
@@ -54,15 +54,15 @@ export class TaxInformationController {
   @ApiResponse({ description: 'If successful', status: 201, type: TaxInformationListQueryRes })
   @Post('list')
   async listAndPage(@Body() req: TaxInformationListSearchDto) {
-    return this.taxInformationService.listTaxInfoBySearch(req)
+    return this.taxInformationService.listPage(req)
   }
 
-  @ApiOperation({ summary: 'List with paging'})
+  @ApiOperation({ summary: 'Page and list'})
   @ApiBody({ type: TaxInformationListQuery })
   @ApiResponse({ description: 'If successful', status: 201, type: [TaxInformation] })
   @Post('filter/list')
   async listTaxInfoBySearchWithoutPage(@Body() req: TaxInformationListSearchDto) {
-    return this.taxInformationService.listTaxInfoBySearchWithoutPage(req)
+    return this.taxInformationService.listWithFilter(req)
   }
 
   @ApiOperation({ summary: 'Void one by ID' })
@@ -72,7 +72,7 @@ export class TaxInformationController {
     if (user.superAdmin === true) {
       return this.taxInformationService.voidOne(id)
     } else {
-      throw new HttpException({message: 'Access denied'}, HttpStatus.FORBIDDEN)
+      throw new HttpException({error: 'Access denied'}, HttpStatus.FORBIDDEN)
     }
   }
 
@@ -85,7 +85,15 @@ export class TaxInformationController {
     if (user.superAdmin === true) {
       return this.taxInformationService.importData(importData)
     } else {
-      throw new HttpException({message: 'Access denied'}, HttpStatus.FORBIDDEN)
+      throw new HttpException({error: 'Access denied'}, HttpStatus.FORBIDDEN)
     }
+  }
+
+  @ApiOperation({ summary: 'Found tax information for sale point' })
+  @ApiResponse({ description: 'If save successful', status: 201, type: TaxInformationBody, isArray: true })
+  @ApiResponse({ description: 'If not save successful', status: 200, type: ReturnMsg })
+  @Post('sales-point')
+  async findTaxInfoForSalePoint(@Body() req: TaxInfoForSalePoint) {
+    return this.taxInformationService.findTaxInfoForSalePoint(req)
   }
 }

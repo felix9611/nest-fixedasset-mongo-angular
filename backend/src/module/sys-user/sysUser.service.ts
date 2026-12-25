@@ -272,11 +272,14 @@ export class SysUserService {
 
     const skip = (page - 1) * limit
 
-    const filters = {
-      ...username || email ? { $or: [{ username: { $regex: username, $options: 'i' } }, { email: { $regex: email, $options: 'i' } }] } : {},
-      ...roleIds && roleIds.length > 0 ? { roles: { $in: roleIds} } : {},
-      ...deptIds && deptIds.length > 0  ? { deptId: { $in: deptIds} } : {},
-      status: 1
+    const orFilters: any[] = []
+    if (username) orFilters.push({ username: { $regex: username, $options: 'i' } })
+    if (admin && email) orFilters.push({ email: { $regex: email, $options: 'i' } })
+    const filters: any = {
+      ...(orFilters.length > 0 ? { $or: orFilters } : {}),
+      ...(admin && roleIds?.length ? { roles: { $in: roleIds } } : {}),
+      ...(admin && deptIds?.length ? { deptIds: { $in: deptIds } } : {}),
+      status: 1,
     }
 
     const lists = await this.sysUserModel.aggregate([

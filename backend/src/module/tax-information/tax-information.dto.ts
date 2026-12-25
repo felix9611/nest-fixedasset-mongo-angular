@@ -39,6 +39,11 @@ export interface TaxInformationImportDto {
     remark: string
 }
 
+export interface TaxInfoForSalePoint {
+    taxType: string
+    countryCode: string
+}
+
 export class TaxInformationCreateBody {
     @ApiProperty({ description: 'Nation Code' })
     nationCode?: string
@@ -103,3 +108,10 @@ export class TaxInformationListQueryRes extends CommonPageAndListResponse {
     lists?: TaxInformationBody[]
 }
 
+export class TaxInfoForSalePointBody {
+    @ApiProperty({ description: 'Tax Type' }) 
+    taxType?: string
+
+    @ApiProperty({ description: 'Country Code' })
+    countryCode?: string
+}

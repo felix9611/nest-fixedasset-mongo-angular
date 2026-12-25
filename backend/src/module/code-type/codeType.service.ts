@@ -95,7 +95,7 @@ export class CodeTypeService {
             })
 
             return {
-                error: 'This code type has been voided! Please contact admin!'
+                error: 'This code type has been invalidated! Please contact admin!'
             }
         }
     }
@@ -107,7 +107,7 @@ export class CodeTypeService {
             return data
         } else {
             return {
-                error: 'This code type has been voided! Please contact admin!'
+                error: 'This code type has been invalidated! Please contact admin!'
             }
         }
     }
@@ -152,11 +152,22 @@ export class CodeTypeService {
                 })
 
                 return {
-                    message: 'Invalidate successfully!'
+                  message: 'void successfully!'
                 }
             } else {
+                await this.actionRecordService.saveRecord({
+                    actionName: 'Void Code Type',
+                    actionMethod: 'GET',
+                    actionFrom: 'Code Type',
+                    actionData: {
+                        _id
+                    },
+                    actionSuccess: 'FAILURE',
+                    createdAt: new Date()
+                })
+
                 return {
-                    error: 'Ooops! Something went wrong! Please try again!'
+                  error: 'Ooops! Something went wrong! Please try again!'
                 }
             }
         }
@@ -169,10 +180,10 @@ export class CodeTypeService {
         }).exec()
     }
 
-    async getDatas(request: ListCodeTypeRequestDto) {
-        const { name } = request
-
-        const filters = {
+    async listWithFilter(request: ListCodeTypeRequestDto) {
+            const { name } = request
+    
+            const filters = {
                 ...name ? {
                     $or: [
                         {
@@ -187,11 +198,11 @@ export class CodeTypeService {
                     ],
                 } : {}, 
                 status: 1
-        }
-
-        const lists = await this.codeTypeModel.find(filters).exec()
-
-        return lists
+            }
+    
+            const lists = await this.codeTypeModel.find(filters).exec()
+    
+            return lists
     }
 
     async listPage(request: ListCodeTypeRequestDto) {

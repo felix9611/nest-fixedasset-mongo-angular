@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common'
 import { Model } from 'mongoose'
 import { InjectModel } from '@nestjs/mongoose'
 import { TaxInformation } from './tax-information.schame'
-import { UpdateDtoTaxInformation, TaxInformationListSearchDto, TaxInformationImportDto } from './tax-information.dto'
+import { UpdateDtoTaxInformation, TaxInformationListSearchDto, TaxInformationImportDto, TaxInfoForSalePoint } from './tax-information.dto'
 import { ActionRecordService } from '../action-record/actionRecord.service'
 
 @Injectable()
@@ -45,7 +45,7 @@ export class TaxInformationService {
             })
 
             return {
-                message: 'This tax information is updated from an old data!'
+                error: 'This tax information is updated old data!'
             }
         } else {
             const finalData = {
@@ -165,11 +165,11 @@ export class TaxInformationService {
 
 
                 return {
-                  message: 'Void successfully!'
+                    message: 'Void tax information successfully!'
                 }
             } else {
                 return {
-                  error: 'Ooops! Something went wrong! Please try again!'
+                    error: 'Ooops! Something went wrong! Please try again!'
                 }
             }
         }
@@ -227,7 +227,17 @@ export class TaxInformationService {
         }
     }
 
-    async listTaxInfoBySearch(req: TaxInformationListSearchDto) {
+    async listWithFilter(req: TaxInformationListSearchDto) {
+        const { nameCode, tax } = req
+
+        const filters: any = this.filterMaker(nameCode, tax)
+
+        const lists: TaxInformation[] = await this.taxInformationModel.find(filters).exec()
+
+        return lists
+    }
+
+    async listPage(req: TaxInformationListSearchDto) {
         const { nameCode, tax, page, limit } = req
         const skip = (page - 1) * limit
 
@@ -250,17 +260,12 @@ export class TaxInformationService {
 
     }
 
-    async listTaxInfoBySearchWithoutPage(req: TaxInformationListSearchDto) {
-        const { nameCode, tax } = req
-
-        const filters: any = this.filterMaker(nameCode, tax)
-
-        const lists: TaxInformation[] = await this.taxInformationModel
-            .find(filters)
-            .exec()
-
-        return lists
-
+    async findTaxInfoForSalePoint(req: TaxInfoForSalePoint) {
+        return this.taxInformationModel.findOne({ 
+            taxType: req.taxType, 
+            countryCode: req.countryCode , 
+            status: 1 
+        }).exec()
     }
 
     async importData(importData: TaxInformationImportDto[]) {
