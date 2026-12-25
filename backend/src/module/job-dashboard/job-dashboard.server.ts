@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common'
 import { JobDashboard } from './job-dashboard.schema'
 import { InjectModel } from '@nestjs/mongoose'
 import { ActionRecordService } from '../action-record/actionRecord.service'
-import { Model } from 'mongoose'
+import { Model, Types } from 'mongoose'
 import { ListJobDashboardRequestDto, UpdateJobDashboardStatusDto } from './job-dashboard.dto'
 import { JwtPayload } from '../auth/auth.dto'
 
@@ -21,7 +21,7 @@ export class JobDashboardService {
             userFilter = {
                 ...userFilter,
                 $or: [
-                    { userIds: { $in: [user.sub] } },
+                    { userIds: { $in: [new Types.ObjectId(user.sub)] } },
                     { createdBy: user.username }
                 ],
                 jobValid: true,
