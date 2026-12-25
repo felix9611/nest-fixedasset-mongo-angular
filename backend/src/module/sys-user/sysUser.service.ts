@@ -79,10 +79,20 @@ export class SysUserService {
         msg: 'This user has been invalidated! Please contact admin!'
       }
     } else {
-      const res = await this.sysUserModel.updateOne({ _id: userData._id, status: 1 }, {
-        ...userData,
-        updatedAt: new Date()
-      }).exec()
+      const res = await this.sysUserModel.updateOne(
+        { _id: userData._id, status: 1 }, 
+        {
+          username: userData?.username,
+          email: userData?.email,
+          superAdmin: userData?.superAdmin,
+          manager: userData?.manager,
+          avatarBase64: userData?.avatarBase64,
+          roles: userData?.roles,
+          deptIds: userData?.deptIds,
+          placeIds: userData?.placeIds,
+          updatedAt: new Date()
+        }
+      ).exec()
       
       if (!res) throw new HttpException({ message: 'Access denied' }, HttpStatus.BAD_REQUEST)
       return res
@@ -177,7 +187,8 @@ export class SysUserService {
     const answer = await this.sysUserModel.aggregate([
       {
         $match: {
-          username
+          username,
+          status: 1
         }
       },
       {
@@ -216,6 +227,7 @@ export class SysUserService {
     const loginRecords = await this.loginRecordModel.find({ username }).sort({ loginTime: -1 }).limit(15).exec()
   
     const finalUserData = answer[0]
+    if (!finalUserData) return null
     delete finalUserData.password
 
     return {
@@ -260,11 +272,14 @@ export class SysUserService {
 
     const skip = (page - 1) * limit
 
-    const filters = {
-      ...username || email ? { $or: [{ username: { $regex: username, $options: 'i' } }, { email: { $regex: email, $options: 'i' } }] } : {},
-      ...roleIds && roleIds.length > 0 ? { roles: { $in: roleIds} } : {},
-      ...deptIds && deptIds.length > 0  ? { deptId: { $in: deptIds} } : {},
-      status: 1
+    const orFilters: any[] = []
+    if (username) orFilters.push({ username: { $regex: username, $options: 'i' } })
+    if (admin && email) orFilters.push({ email: { $regex: email, $options: 'i' } })
+    const filters: any = {
+      ...(orFilters.length > 0 ? { $or: orFilters } : {}),
+      ...(admin && roleIds?.length ? { roles: { $in: roleIds } } : {}),
+      ...(admin && deptIds?.length ? { deptIds: { $in: deptIds } } : {}),
+      status: 1,
     }
 
     const lists = await this.sysUserModel.aggregate([
@@ -289,7 +304,7 @@ export class SysUserService {
     ])
     .exec()
 
-    const total = await this.sysUserModel.find(filters).countDocuments().exec()
+    const total = await this.sysUserModel.countDocuments(filters).exec()
 
     return {
       total,

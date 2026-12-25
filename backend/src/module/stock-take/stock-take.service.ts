@@ -215,7 +215,6 @@ export class StockTakeService {
         }
     }
 
-
     async listStockTakeForm(query: ListStockTakeDto) {
         const { page, limit, name, placeIds } = query
 
@@ -243,7 +242,7 @@ export class StockTakeService {
             { $limit: limit },
         ]).exec()
 
-        const total = await this.stockTakeModel.find(finalFilter).countDocuments().exec()
+        const total = await this.stockTakeModel.countDocuments(finalFilter).exec()
     
         return {
             total,

@@ -219,7 +219,7 @@ export class AssetTypeService {
             .skip(skip)
             .limit(limit)
             .exec()
-        const total = await this.assetTypeModel.find(filters).countDocuments().exec()
+        const total = await this.assetTypeModel.countDocuments(filters).exec()
 
         return {
             total,

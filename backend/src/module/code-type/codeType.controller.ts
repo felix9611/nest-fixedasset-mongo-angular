@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpException, HttpStatus, Param, Post, Req } from '@nestjs/common'
+import { Body, Controller, Delete, Get, HttpException, HttpStatus, Param, Post, Req } from '@nestjs/common'
 import { CreateCodeTypeBody, ListCodeTypeRequestDto, UpdateCodeTypeDto, CodeTypeBody, ListCodeTypeQuery, ListCodeTypeQueryRes, UpdateCodeTypeBody } from './codeType.dto'
 import { CodeTypeService } from './codeType.service'
 import { ApiBody, ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger'
@@ -75,7 +75,7 @@ export class CodeTypeController {
     @Post('filter/list')
     async listWithFilter(@Body() req: ListCodeTypeRequestDto, @Req() { user }: { user: JwtPayload }) {
         if (user.superAdmin === true) {
-            return this.codeTypeService.getDatas(req)
+            return this.codeTypeService.listWithFilter(req)
         } else {
             throw new HttpException({message: 'Access denied'}, HttpStatus.FORBIDDEN)
         }

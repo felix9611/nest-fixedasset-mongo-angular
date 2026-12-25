@@ -217,7 +217,7 @@ export class WriteOffService {
             { $limit: limit },
         ]).exec()
 
-        const total = await this.writeOffModel.find(finalFilter).countDocuments()
+        const total = await this.writeOffModel.countDocuments(finalFilter).exec()
 
         return {
             total,

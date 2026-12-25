@@ -58,7 +58,7 @@ export class ExcelFieldMatchService {
         } else {
                 await this.excelFieldMatchModel.updateOne({ _id}, {
                     status: 0,
-                    updateAt: new Date()
+                    updatedAt: new Date()
                 }).exec()
         
                 await this.actionRecordService.saveRecord({
@@ -68,7 +68,7 @@ export class ExcelFieldMatchService {
                     actionData: {
                         _id,
                         status: 0,
-                        updateAt: new Date()
+                        updatedAt: new Date()
                     },
                     actionSuccess: 'Success',
                     createdAt: new Date()
@@ -182,7 +182,7 @@ export class ExcelFieldMatchService {
         const lists = await this.excelFieldMatchModel.find(filters).skip(skip)
                 .limit(limit)
                 .exec()
-        const total = await this.excelFieldMatchModel.find(filters).countDocuments().exec()
+        const total = await this.excelFieldMatchModel.countDocuments(filters).exec()
     
         return {
             total,

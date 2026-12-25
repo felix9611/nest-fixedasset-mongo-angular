@@ -16,16 +16,16 @@ export class TaxInformation extends BaseSchema {
     countryCode!: string
 
     @Prop({ type: SchemaTypes.String })
-    countryName?: string
+    countryName!: string
 
     @Prop({ type: SchemaTypes.String })
-    taxType?: string
+    taxType!: string
 
     @Prop({ type: SchemaTypes.String, required: true, index: true })
     taxCode!: string
 
     @Prop({ type: SchemaTypes.String })
-    taxName?: string
+    taxName!: string
 
     @Prop({ type: SchemaTypes.Double, required: true })
     taxRate?: number

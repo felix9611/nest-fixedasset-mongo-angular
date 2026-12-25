@@ -20,7 +20,7 @@ export interface UpdateDtoTaxInformation extends TaxInformationCreateDto{
 }
 
 export interface TaxInformationListSearchDto {
-    nameCode?: string,
+    nameCode: string,
     tax: string,
     page: number,
     limit: number
@@ -37,6 +37,11 @@ export interface TaxInformationImportDto {
     taxRate: number | string
     importRate: number | string
     remark: string
+}
+
+export interface TaxInfoForSalePoint {
+    taxType: string
+    countryCode: string
 }
 
 export class TaxInformationCreateBody {
@@ -103,3 +108,10 @@ export class TaxInformationListQueryRes extends CommonPageAndListResponse {
     lists?: TaxInformationBody[]
 }
 
+export class TaxInfoForSalePointBody {
+    @ApiProperty({ description: 'Tax Type' }) 
+    taxType?: string
+
+    @ApiProperty({ description: 'Country Code' })
+    countryCode?: string
+}

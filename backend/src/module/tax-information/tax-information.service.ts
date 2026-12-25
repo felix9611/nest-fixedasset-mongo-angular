@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common'
 import { Model } from 'mongoose'
 import { InjectModel } from '@nestjs/mongoose'
 import { TaxInformation } from './tax-information.schame'
-import { UpdateDtoTaxInformation, TaxInformationListSearchDto, TaxInformationImportDto } from './tax-information.dto'
+import { UpdateDtoTaxInformation, TaxInformationListSearchDto, TaxInformationImportDto, TaxInfoForSalePoint } from './tax-information.dto'
 import { ActionRecordService } from '../action-record/actionRecord.service'
 
 @Injectable()
@@ -45,7 +45,7 @@ export class TaxInformationService {
             })
 
             return {
-                message: 'This tax information is updated from an old data!'
+                error: 'This tax information is updated old data!'
             }
         } else {
             const finalData = {
@@ -165,11 +165,11 @@ export class TaxInformationService {
 
 
                 return {
-                  message: 'Void successfully!'
+                    message: 'Void tax information successfully!'
                 }
             } else {
                 return {
-                  error: 'Ooops! Something went wrong! Please try again!'
+                    error: 'Ooops! Something went wrong! Please try again!'
                 }
             }
         }
@@ -201,46 +201,54 @@ export class TaxInformationService {
         }).exec()
     }
 
-    async listTaxInfoBySearch(req: TaxInformationListSearchDto) {
+    filterMaker(nameCode?: string, tax?: string) {
+        const andList: any[] = []
+        if (nameCode) {
+            andList.push({
+                $or: [
+                    { nationCode: { $regex: nameCode, $options: 'i' } },
+                    { nationName: { $regex: nameCode, $options: 'i' } },
+                    { countryCode: { $regex: nameCode, $options: 'i' } },
+                    { countryName: { $regex: nameCode, $options: 'i' } },
+                ]
+            })
+        }
+        if (tax) {
+            andList.push({
+                $or: [
+                    { taxCode: { $regex: tax, $options: 'i' } },
+                    { taxName: { $regex: tax, $options: 'i' } },
+                ]
+            })
+        }
+        return {
+            ...(andList.length ? { $and: andList } : {}),
+            status: 1
+        }
+    }
+
+    async listWithFilter(req: TaxInformationListSearchDto) {
+        const { nameCode, tax } = req
+
+        const filters: any = this.filterMaker(nameCode, tax)
+
+        const lists: TaxInformation[] = await this.taxInformationModel.find(filters).exec()
+
+        return lists
+    }
+
+    async listPage(req: TaxInformationListSearchDto) {
         const { nameCode, tax, page, limit } = req
         const skip = (page - 1) * limit
 
-        const filters: any = {
-            ...nameCode? {
-                $or: [
-                    {
-                        nationCode: { $regex: name, $options: 'i' }
-                    },
-                    {
-                        nationName: { $regex: name, $options: 'i' }
-                    },
-                    {
-                        countryCode: { $regex: name, $options: 'i' }
-                    },
-                    {
-                        countryName: { $regex: name, $options: 'i' }
-                    }
-                ]
-            } : {},
-            ...tax ? {
-                $or: [
-                    {
-                        taxCode: { $regex: name, $options: 'i' }
-                    },
-                    {
-                        taxName: { $regex: name, $options: 'i' }
-                    }
-                ]
-            } : {},
-            status: 1
-        }
+        const filters: any = this.filterMaker(nameCode, tax)
 
         const lists: TaxInformation[] = await this.taxInformationModel
             .find(filters)
             .skip(skip)
             .limit(limit)
             .exec()
-        const total = await this.taxInformationModel.find(filters).countDocuments().exec()
+        const total = await this.taxInformationModel.countDocuments(filters).exec()
 
         return {
             total,
@@ -252,41 +260,12 @@ export class TaxInformationService {
 
     }
 
-    async listTaxInfoBySearchWithoutPage(req: TaxInformationListSearchDto) {
-        const { nameCode, tax } = req
-
-        const filters: any = {
-            ...nameCode? {
-                $or: [
-                    {
-                        nationCode: { $regex: nameCode, $options: 'i' }
-                    },
-                    {
-                        nationName: { $regex: nameCode, $options: 'i' }
-                    },
-                    {
-                        countryCode: { $regex: nameCode, $options: 'i' }
-                    },
-                    {
-                        countryName: { $regex: nameCode, $options: 'i' }
-                    },
-                    {
-                        taxCode: { $regex: nameCode, $options: 'i' }
-                    },
-                    {
-                        taxName: { $regex: nameCode, $options: 'i' }
-                    }
-                ]
-            } : {},
-            status: 1
-        }
-
-        const lists: TaxInformation[] = await this.taxInformationModel
-            .find(filters)
-            .exec()
-
-        return lists
-
+    async findTaxInfoForSalePoint(req: TaxInfoForSalePoint) {
+        return this.taxInformationModel.findOne({ 
+            taxType: req.taxType, 
+            countryCode: req.countryCode , 
+            status: 1 
+        }).exec()
     }
 
     async importData(importData: TaxInformationImportDto[]) {
@@ -308,10 +287,10 @@ export class TaxInformationService {
                 if (importRate.includes('%')) {
                     importRate = Number(importRate.replace('%', '')) / 100
                 } else {
-                    importRate = Number(taxRate) / 100
+                    importRate = Number(importRate) / 100
                 }
             } else {
-                importRate = Number(taxRate)
+                importRate = Number(importRate)
             }
 
             const checkData = await this.findCheckData(taxCode, taxName, nationCode, nationName, countryCode, countryName)

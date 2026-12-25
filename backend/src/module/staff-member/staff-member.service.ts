@@ -241,7 +241,7 @@ export class StaffMemberService {
             { $limit: limit }, 
         ])
 
-        const total = await this.staffMemberModel.find(filters).countDocuments().exec()
+        const total = await this.staffMemberModel.countDocuments(filters).exec()
         
         return {
             total,
